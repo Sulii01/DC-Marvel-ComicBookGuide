@@ -468,14 +468,19 @@ img { max-width: 100%; display: block; }
   font-family: 'Bangers', var(--display), cursive;
 }
 .navbar .brand {
-  text-decoration: none; white-space: nowrap; line-height: 70px;
-  font-size: clamp(24px, 3vw, 34px); letter-spacing: .05em;
-  background: linear-gradient(135deg, #fff 30%, var(--accent) 75%, var(--accent-2));
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 18px var(--glow));
-  transition: filter .3s;
+  display: inline-flex; align-items: center; gap: 12px;
+  color: var(--text); text-decoration: none; white-space: nowrap; line-height: 70px;
+  font-size: clamp(22px, 2.6vw, 30px); letter-spacing: .06em;
+  transition: color .25s;
 }
-.navbar .brand:hover { filter: drop-shadow(0 0 26px var(--accent)); }
+.navbar .brand::before {   /* barevný čtvereček jako značka webu */
+  content: ""; width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 18px var(--glow);
+  transition: transform .3s;
+}
+.navbar .brand:hover { color: var(--accent); }
+.navbar .brand:hover::before { transform: rotate(12deg) scale(1.08); }
 .navbar nav { margin-left: auto; min-width: 0; }
 .navbar ul {
   display: flex; align-items: center; gap: 4px; margin: 0; padding: 4px; list-style: none;

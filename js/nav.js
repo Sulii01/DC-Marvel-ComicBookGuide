@@ -30,7 +30,7 @@ function logo(key) {
 const bar = document.querySelector('.topbar');
 if (bar) {
   bar.classList.add('navbar');
-  const brand = link('index.html', 'JAN ŠULÁK', { cls: 'brand', title: t('nav.home') });
+  const brand = link('index.html', 'Comic Book Guide', { cls: 'brand', title: t('nav.home') });
   const items = [];
   if (u) {
     const other = u === 'marvel' ? 'dc' : 'marvel';
@@ -40,8 +40,6 @@ if (bar) {
       link(`events.html?u=${u}`, t('nav.events')),
       link(`universe.html?u=${other}`, LABELS[other], { cls: 'other', title: t('nav.switch', { u: LABELS[other] }) }),
     );
-  } else {
-    items.push(link('universe.html?u=marvel', 'Marvel'), link('universe.html?u=dc', 'DC'));
   }
   const ul = document.createElement('ul');
   for (const a of items) {
