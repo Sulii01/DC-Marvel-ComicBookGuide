@@ -741,6 +741,14 @@ def _short(text, n=40):
     return text if len(text) <= n else text[:n].rsplit(" ", 1)[0] + "…"
 
 
+def _page_tag(c, avoid=""):
+    """Dovětek podle stránky na Fandomu: „Lightning (Marvel Boy) (Earth-616)“ -> Marvel Boy, u DC i realita (New Earth)."""
+    for p in reversed(re.findall(r"\(([^()]*)\)", c.get("fandom") or "")):
+        if p != "Earth-616" and p.lower() not in avoid.lower():
+            return p
+    return ""
+
+
 def disambiguate(chars):
     """Postavy se stejným jménem (Batman, Black Widow…) rozliší dovětkem v závorce.
     Hlavní postava (článek na Wikipedii se stejným názvem) jméno nemění."""
@@ -781,11 +789,16 @@ def disambiguate(chars):
                 tag = base
             elif c.get("realName") and c["realName"] != (primary or {}).get("realName"):
                 tag = c["realName"]
+            elif c.get("fandom") and re.sub(r"\s*\([^()]*\)$", "", c["fandom"]).lower() != c["name"].lower():
+                # podle stránky na Fandomu: „Carnage (Symbiote) (Earth-616)“ -> Symbiote, „Extrembiote (Earth-616)“ -> Extrembiote
+                page = re.sub(r"\s*\([^()]*\)$", "", c["fandom"])
+                inner = re.search(r"\(([^()]*)\)$", page)
+                tag = inner.group(1) if inner and page.lower().startswith(c["name"].lower()) else page
             elif c.get("desc"):
                 m = re.search(r"in (?:the )?(.+?)(?: [Uu]niverse)?$", c["desc"])
                 tag = _short(m.group(1) if m and "alternate" in c["desc"] else c["desc"])
             else:
-                tag = str(c.get("year") or c["id"])
+                tag = str(c.get("year") or _page_tag(c) or "2")
             c["baseName"] = c["name"]
             c["name"] = f'{c["name"]} ({tag})'
             if c.get("nameCs"):
@@ -795,8 +808,10 @@ def disambiguate(chars):
         for c in same:
             seen.setdefault(c["name"].lower(), []).append(c)
         for lst in seen.values():
-            for c in lst[1:]:
-                c["name"] = f'{c["name"][:-1]}, {c.get("year") or c["id"]})' if c["name"].endswith(")") else f'{c["name"]} ({c.get("year") or c["id"]})'
+            for n, c in enumerate(lst[1:], 2):
+                # rok debutu, jinak realita z Fandomu (Prime Earth / New Earth…), jinak pořadové číslo
+                extra = str(c.get("year") or _page_tag(c, c["name"]) or f"#{n}")
+                c["name"] = f'{c["name"][:-1]}, {extra})' if c["name"].endswith(")") else f'{c["name"]} ({extra})'
     chars.sort(key=lambda c: c["name"].lower())
 
 

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- obrázky z Fandomu (static.wikia.nocookie.net) se s cizím referrerem nenačtou -->
+  <meta name="referrer" content="no-referrer">
+  <title>Hlavní události – Comic Book Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar"></header>
+  <main class="wrap">
+    <div class="universe-head">
+      <h1 id="title"></h1>
+      <span class="count" id="count"></span>
+    </div>
+    <p class="lead events-lead" data-i18n="ev.lead">Velké crossovery, které změnily celý komiksový svět. Ke každé události najdeš shrnutí příběhu a seznam komiksů, ve kterých se odehrála.</p>
+    <div id="state" class="state" data-i18n="ev.loading">Načítám události…</div>
+    <div class="event-grid" id="grid"></div>
+  </main>
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/events.js"></script>
+</body>
+</html>

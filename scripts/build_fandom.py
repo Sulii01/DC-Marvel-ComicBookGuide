@@ -220,7 +220,14 @@ def merge(chars, key, conf):
         if not c.get("fandom"):
             unmapped.setdefault(nn(c.get("baseName") or c["name"]), []).append(c)
 
-    added = enriched = 0
+    # stejná postava ve dvou hlavních realitách DC (New Earth × Prime Earth…) jen jednou:
+    # přednost má postava, kterou už databáze má, jinak verze s víc výskyty
+    def person(t):
+        return re.sub(r"\s*\([^()]*\)$", "", t)
+    persons = {person(c["fandom"]) for c in chars if c.get("fandom")}
+    keep = sorted(keep, key=lambda t: (t not in by_page, -size.get(t, 0)))
+
+    added = enriched = skipped = 0
     for t in keep:
         rec = details.get(t, {})
         c = by_page.get(t)
@@ -235,8 +242,12 @@ def merge(chars, key, conf):
                 by_page[t] = c
         if c is None and VARIANT.search(t):
             continue          # klon, LMD, Heroes Reborn… jako samostatná postava jen překáží
+        if c is None and person(t) in persons:
+            skipped += 1
+            continue
         if c is None:
             c = {"id": f"F{rec.get('pageid') or members.get(t)}", "name": display_name(t, rec), "fandom": t}
+            persons.add(person(t))
             chars.append(c)
             added += 1
         else:
@@ -258,12 +269,13 @@ def merge(chars, key, conf):
             c["firstApp"] = rec["firstF"]
         for k in [k for k, v in c.items() if v in (None, "", [])]:
             del c[k]
-    print(f"[{key}] přidáno {added} nových postav, doplněno {enriched} stávajících", flush=True)
+    print(f"[{key}] přidáno {added} nových postav, doplněno {enriched} stávajících, "
+          f"vynecháno {skipped} druhých verzí z jiné hlavní reality", flush=True)
 
 
 # ---------------------------------------------------------------- výstup: index + detaily po částech
 
-INDEX_KEYS = ("id", "name", "nameCs", "img", "align", "year", "realName", "aliases", "alias", "apps")
+INDEX_KEYS = ("id", "name", "nameCs", "head", "img", "align", "year", "realName", "aliases", "alias", "apps")
 
 
 def shard_of(cid):
@@ -323,6 +335,42 @@ def clean_media(data):
     print(f"    vyřazeno chybných děl: {removed}", flush=True)
 
 
+OFFICIAL = ROOT / "data" / "official"
+# oficiální jméno na dc.com -> jméno postavy v našich datech (kde se liší)
+OFFICIAL_ALIASES = {"Green Lantern": "Hal Jordan", "Arsenal": "Roy Harper", "Mister Freeze": "Mr. Freeze",
+                    "Zod": "General Zod", "Mary Bromfield": "Mary Marvel", "Reverse-Flash": "Eobard Thawne",
+                    "Wizard Shazam": "Shazam"}
+
+
+def apply_official(chars, key):
+    """Ikony hlav z oficiálního webu (www.dc.com/characters) – jako v původní verzi webu.
+    Přiřadí se postavě se stejným jménem (při shodě víc postav té s nejvíc výskyty)."""
+    f = OFFICIAL / f"{key}.json"
+    if not f.exists():
+        return
+    def n(x):
+        return re.sub(r"[^a-z0-9]", "", re.sub(r"^the ", "", (x or "").lower()))
+    by, by_real = {}, {}
+    for c in chars:
+        for k in {c["name"], c.get("baseName") or "", re.sub(r"\s*\(.*\)$", "", c["name"]), c.get("alias") or ""}:
+            if k:
+                by.setdefault(n(k), []).append(c)
+        if c.get("realName"):
+            by_real.setdefault(n(c["realName"]), []).append(c)
+    done = 0
+    for v in json.loads(f.read_text()).values():
+        want = n(OFFICIAL_ALIASES.get(v["name"], v["name"]))
+        cs = by.get(want) or by_real.get(want)
+        if not cs:
+            continue
+        exact = [c for c in cs if n(c["name"]) == want]
+        best = max(exact or cs, key=lambda c: c.get("apps", 0))
+        if not best.get("head"):
+            best["head"] = v["img"]
+            done += 1
+    print(f"[{key}] oficiální ikony hlav: {done}", flush=True)
+
+
 def main():
     data = {}
     for key, conf in WIKIS.items():
@@ -332,6 +380,7 @@ def main():
         data[key] = chars
     clean_media(data)
     for key, chars in data.items():
+        apply_official(chars, key)
         write(chars, key)
 
 

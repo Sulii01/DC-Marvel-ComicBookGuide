@@ -1,0 +1,926 @@
+{
+"/characters/alan-scott": {
+"name": "Alan Scott",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_AlanScott_5fb82459209669.21120396.jpg"
+},
+"/characters/alfred-pennyworth": {
+"name": "Alfred Pennyworth",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_AlfredPennyworth_5c40ddc7b0e397.70092314.jpg"
+},
+"/characters/amanda-waller": {
+"name": "Amanda Waller",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_AmandaWaller_5c40df31e06e32.83836467.jpg"
+},
+"/characters/amethyst": {
+"name": "Amethyst",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Amethyst_5c40e299329fa8.64612837.jpg"
+},
+"/characters/anarky": {
+"name": "Anarky",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Anarky_56a828beda2873.94689757.jpg"
+},
+"/characters/anti-monitor": {
+"name": "Anti-Monitor",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_AntiMonitor_5df04dc35f66b3.45008668.jpg"
+},
+"/characters/antiope": {
+"name": "Antiope",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Antiope_5efcf761a6d6c1.75705997.jpg"
+},
+"/characters/aquaman": {
+"name": "Aquaman",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Aquaman_5c411a95e70ff5.50429372.jpg"
+},
+"/characters/ares": {
+"name": "Ares",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Ares_5c40e61e645bd7.00544343.jpg"
+},
+"/characters/arsenal": {
+"name": "Arsenal",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Arsenal_5c4112b0d08271.33719915.jpg"
+},
+"/characters/atlanna": {
+"name": "Atlanna",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Atlanna_5c411b2c679cb0.01941866.jpg"
+},
+"/characters/atom": {
+"name": "Atom",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Atom_5d7845c24cf931.57331689.jpg"
+},
+"/characters/atom-smasher": {
+"name": "Atom Smasher",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_AtomSmasher_63473c541d1d84.00880415.jpg"
+},
+"/characters/atrocitus": {
+"name": "Atrocitus",
+"img": "https://static.dc.com/dc/files/default_images/atrocitus_192x291_53c586992f0725.03097814.jpg"
+},
+"/characters/bane": {
+"name": "Bane",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Bane_5c410f07428e44.78856363.jpg"
+},
+"/characters/batgirl": {
+"name": "Batgirl",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Batgirl_5c410fd9aa14d0.53215721.jpg"
+},
+"/characters/batman": {
+"name": "Batman",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Batman_20190116_5c3fc4b40fae42.85141247.jpg"
+},
+"/characters/batwoman": {
+"name": "Batwoman",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Batwoman_5c4111746bf769.13954525.jpg"
+},
+"/characters/beast-boy": {
+"name": "Beast Boy",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_BeastBoy_5c411282c5c040.32747717.jpg"
+},
+"/characters/big-barda": {
+"name": "Big Barda",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_BirBarda_574495f48e4075.27470755.jpg"
+},
+"/characters/birds-of-prey": {
+"name": "Birds of Prey",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_BirdsOfPrey_5c41140e8617b9.11656357.jpg"
+},
+"/characters/bizarro": {
+"name": "Bizarro",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Bizarro_5c4114e7bebbf3.79574128.jpg"
+},
+"/characters/black-adam": {
+"name": "Black Adam",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_BlackAdam_5c4116746eea88.12548444.jpg"
+},
+"/characters/black-canary": {
+"name": "Black Canary",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_BlackCanary_5c41184e20ee69.98463239.jpg"
+},
+"/characters/black-lightning": {
+"name": "Black Lightning",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_BlackLightning_5c5b2efb1ae191.72597470.jpg"
+},
+"/characters/black-manta": {
+"name": "Black Manta",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_BlackManta_5c1023f0360dc3.11295654.jpg"
+},
+"/characters/black-mask": {
+"name": "Black Mask",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_BlackMask__5e5ddc51d6d655.05136324.jpg"
+},
+"/characters/blackguard": {
+"name": "Blackguard",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Blackguard_610b65210401e7.22154223.jpg"
+},
+"/characters/bloodsport": {
+"name": "Bloodsport",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Bloodsport_61085b0f4f5dc0.55770461.jpg"
+},
+"/characters/blue-beetle": {
+"name": "Blue Beetle",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_BlueBeetle_5c4118a71474e2.43949452.jpg"
+},
+"/characters/booster-gold": {
+"name": "Booster Gold",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_BoosterGold_5c411938e61ab5.56452822.jpg"
+},
+"/characters/brainiac": {
+"name": "Brainiac",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Brainiac_5d7844ba704f97.83305344.jpg"
+},
+"/characters/bumblebee": {
+"name": "Bumblebee",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_BumbleBee_5f470b68d7cc92.33815110.jpg"
+},
+"/characters/calendar-man": {
+"name": "Calendar Man",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_CalendarMan_60d39942591b97.30732712.jpg"
+},
+"/characters/captain-boomerang": {
+"name": "Captain Boomerang",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_CaptainBoomerang_5c47c75f492368.02277336.jpg"
+},
+"/characters/captain-cold": {
+"name": "Captain Cold",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_CaptainCold_5c47c824a317e8.16111790.jpg"
+},
+"/characters/captain-marvel-jr": {
+"name": "Captain Marvel Jr.",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_CaptainMarvelJR_5ca81decc796e3.60776207.jpg"
+},
+"/characters/carmine-falcone": {
+"name": "Carmine Falcone",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_CarmineFalcone_60cc32479d60f7.37529290.jpg"
+},
+"/characters/cassandra-cain": {
+"name": "Cassandra Cain",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_CassandraCain_Orphan__5e325dd440c320.16027457.jpg"
+},
+"/characters/catwoman": {
+"name": "Catwoman",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Catwoman_5c47c984ed1bf1.93808647.jpg"
+},
+"/characters/cheshire": {
+"name": "Cheshire",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Chesire_60ac62ae3d8342.25305374.jpg"
+},
+"/characters/clayface": {
+"name": "Clayface",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Clayface_5c47ca2f73dd72.52942976.jpg"
+},
+"/characters/creature-commandos": {
+"name": "Creature Commandos",
+"img": "https://static.dc.com/2024-12/2024_11_27_CreatureCommandoCP_ProdPage_Profile.jpg"
+},
+"/characters/cyborg": {
+"name": "Cyborg",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Cyborg_20190116_5c3fcd9048a0e1.41912254.jpg"
+},
+"/characters/cyclone": {
+"name": "Cyclone",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Cyclone_6347433a0de530.62671169.jpg"
+},
+"/characters/damian-wayne": {
+"name": "Damian Wayne",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_DamianWayne_606e7e0f33bc23.76775022.jpg"
+},
+"/characters/damien-darhk": {
+"name": "Damien Darhk",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_DamienDarhk_563aca55796143.57744001.jpg"
+},
+"/characters/darkseid": {
+"name": "Darkseid",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Darkseid_5c48a0ddca6219.34241271.jpg"
+},
+"/characters/dead-boy-detectives": {
+"name": "Dead Boy Detectives",
+"img": "https://static.dc.com/dc/files/default_images/DBDTC_192x291_53c5859685cf20.26076819.jpg"
+},
+"/characters/deadman": {
+"name": "Deadman",
+"img": "https://static.dc.com/dc/files/default_images/deadman_192x291_53c587a09601f9.70066359.jpg"
+},
+"/characters/deadshot": {
+"name": "Deadshot",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Deadshot_5c48a31e72eb60.98147718.jpg"
+},
+"/characters/deathstroke": {
+"name": "Deathstroke",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Deathstroke_5c48a4b4b208e8.17788113.jpg"
+},
+"/characters/deimos": {
+"name": "Deimos",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Deimos_5543d8334a8331.78129393.jpg"
+},
+"/characters/doctor-cyber": {
+"name": "Doctor Cyber",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_DrCyber_5f91e2e3ddaf21.63892675.jpg"
+},
+"/characters/doctor-fate": {
+"name": "Doctor Fate",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_DoctorFate_6347343a407578.59680601.jpg"
+},
+"/characters/doctor-psycho": {
+"name": "Doctor Psycho",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_DoctorPsycho_5eab3b86b6da84.62690124.jpg"
+},
+"/characters/doctor-sivana": {
+"name": "Doctor Sivana",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_DoctorSivana_20190919_5d83d1372c82d3.32972482.jpg"
+},
+"/characters/donna-troy": {
+"name": "Donna Troy",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_DonnaTroy_5d799d61689c96.32666760.jpg"
+},
+"/characters/doom-patrol": {
+"name": "Doom Patrol",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_DoomPatrol_5c5b604a411828.43391873.jpg"
+},
+"/characters/doomsday": {
+"name": "Doomsday",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Doomsday_5c48a5df9de8e9.52366405.jpg"
+},
+"/characters/dreamer": {
+"name": "Dreamer",
+"img": "https://static.dc.com/2026-06/Dreamer_ProdPage_Profile.jpg"
+},
+"/characters/duke-of-deception": {
+"name": "Duke of Deception",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_DukeofDeception_5fe16dc5560e66.31979487.jpg"
+},
+"/characters/earth-0": {
+"name": "Earth-0",
+"img": "https://static.dc.com/dc/files/default_images/Profile_Earth0_192x291_53ee7a509105e1.42640819.jpg"
+},
+"/characters/earth-1": {
+"name": "Earth-1",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth01_54e63622915646.53335593.jpg"
+},
+"/characters/earth-10": {
+"name": "Earth-10",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth10_alt2_54e6372a57f6b3.94019017.jpg"
+},
+"/characters/earth-11": {
+"name": "Earth-11",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_earth11_542b2e99a64363.52507828.jpg"
+},
+"/characters/earth-12": {
+"name": "Earth-12",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth12_550c7161abaa96.59637709.jpg"
+},
+"/characters/earth-13": {
+"name": "Earth-13",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth13_54f65e8dc60278.25830967.jpg"
+},
+"/characters/earth-15": {
+"name": "Earth-15",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth15_54f65f25d952f8.74649122.jpg"
+},
+"/characters/earth-16": {
+"name": "Earth-16",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_earth16_54598012672b05.51283912.jpg"
+},
+"/characters/earth-17": {
+"name": "Earth-17",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth17_54f65fbae55175.34375094.jpg"
+},
+"/characters/earth-18": {
+"name": "Earth-18",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth18_54f66037d2b016.63977538.jpg"
+},
+"/characters/earth-19": {
+"name": "Earth-19",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth19_54e63854b58055.70545423.jpg"
+},
+"/characters/earth-2": {
+"name": "Earth-2",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth2_5418dc9051fb41.03826031.jpg"
+},
+"/characters/earth-20": {
+"name": "Earth-20",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth20_5418da8e00c0b1.51777308.jpg"
+},
+"/characters/earth-21": {
+"name": "Earth-21",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth21_550c73611cc605.16681459.jpg"
+},
+"/characters/earth-22": {
+"name": "Earth-22",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth22_550c743b2161c2.00973276.jpg"
+},
+"/characters/earth-23": {
+"name": "Earth-23",
+"img": "https://static.dc.com/dc/files/default_images/Profile_Earth23_192x291_53ee7e9acbb675.03438397.jpg"
+},
+"/characters/earth-26": {
+"name": "Earth-26",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth26_543d750a6e3f80.82823692.jpeg"
+},
+"/characters/earth-29": {
+"name": "Earth-29",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth29_550c74f8302a43.73065746.jpg"
+},
+"/characters/earth-3": {
+"name": "Earth-3",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_earth11_alt_542b2a0e94adc6.14185751.jpg"
+},
+"/characters/earth-30": {
+"name": "Earth-30",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth30_54f660cb0926c3.20078675.jpg"
+},
+"/characters/earth-31": {
+"name": "Earth-31",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth31_550c76c62b1c91.76333041.jpg"
+},
+"/characters/earth-32": {
+"name": "Earth-32",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth32_54f6619ae18084.09699349.jpg"
+},
+"/characters/earth-33": {
+"name": "Earth-33",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_earth33_553ecf466fea08.36198984.jpg"
+},
+"/characters/earth-34": {
+"name": "Earth-34",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_earth34_55358332535916.32501629.jpg"
+},
+"/characters/earth-35": {
+"name": "Earth-35",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_earth35_5535846e6bc836.89251735.jpg"
+},
+"/characters/earth-36": {
+"name": "Earth-36",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth36_54cbea7687fcf2.00370404.jpg"
+},
+"/characters/earth-37": {
+"name": "Earth-37",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_earth37_5535858a6d77c1.20949205.jpg"
+},
+"/characters/earth-38": {
+"name": "Earth-38",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth38_54e638e445d230.73665247.jpg"
+},
+"/characters/earth-39": {
+"name": "Earth-39",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth39_54e639a6c77c07.85283517.jpg"
+},
+"/characters/earth-4": {
+"name": "Earth-4",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_earth4alt_5487a7722216f5.15555125.jpg"
+},
+"/characters/earth-40": {
+"name": "Earth-40",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth40_alt_5418dbc94bd2c3.71766852.jpg"
+},
+"/characters/earth-41": {
+"name": "Earth-41",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth41_5463a4b69e0e20.35034944.jpg"
+},
+"/characters/earth-42": {
+"name": "Earth-42",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth42_5459821eb18709.40814339.jpg"
+},
+"/characters/earth-43": {
+"name": "Earth-43",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth43_550c775811b6d1.88213284.jpg"
+},
+"/characters/earth-44": {
+"name": "Earth-44",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth44_550c77d8949478.45385556.jpg"
+},
+"/characters/earth-45": {
+"name": "Earth-45",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth45_55358637cf3519.23492140.jpg"
+},
+"/characters/earth-47": {
+"name": "Earth-47",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth47_55358791e79dc0.25324997.jpg"
+},
+"/characters/earth-48": {
+"name": "Earth-48",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth48_55358a3f6a2150.21101748.jpg"
+},
+"/characters/earth-5": {
+"name": "Earth-5",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth5_54daad8b611e71.01103174.jpg"
+},
+"/characters/earth-50": {
+"name": "Earth-50",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth50_55358b27f17fb4.76210364.jpg"
+},
+"/characters/earth-51": {
+"name": "Earth-51",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth51_54f6626f5dc980.82206243.jpg"
+},
+"/characters/earth-7": {
+"name": "Earth-7",
+"img": "https://static.dc.com/dc/files/default_images/Profile_Earth7_192x291_53ee7f21b7ffd7.89537559.jpg"
+},
+"/characters/earth-8": {
+"name": "Earth-8",
+"img": "https://static.dc.com/dc/files/default_images/Profile_Earth8_192x291_53ee7d9fe7e780.56999012.jpg"
+},
+"/characters/earth-9": {
+"name": "Earth-9",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Earth9_550c6eb6be6b23.72087908.jpg"
+},
+"/characters/el-diablo": {
+"name": "El Diablo",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_ElDiablo_alt_57a3b32716a961.39900850.jpg"
+},
+"/characters/enchantress": {
+"name": "Enchantress",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Enchantress_5c48a79a3ca8d7.64609560.jpg"
+},
+"/characters/engineer": {
+"name": "Engineer",
+"img": "https://static.dc.com/2025-07/Engineer_ProdPage_Profile.jpg"
+},
+"/characters/etta-candy": {
+"name": "Etta Candy",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_EttaCandy_5ee1779d366ef1.72855339.jpg"
+},
+"/characters/eve-coffin": {
+"name": "Eve Coffin",
+"img": "https://static.dc.com/dc/files/default_images/coffinhill_192x291_53c5858fe94f31.19967884.jpg"
+},
+"/characters/fbp-federal-bureau-of-physics": {
+"name": "FBP: Federal Bureau of Physics",
+"img": "https://static.dc.com/dc/files/default_images/fbp_192x291_53c5859f56d108.96771603.jpg"
+},
+"/characters/firestorm": {
+"name": "Firestorm",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Firestorm_5c4913a08f6fb8.44458825.jpg"
+},
+"/characters/galaxy": {
+"name": "Galaxy",
+"img": "https://static.dc.com/2026-06/Galaxy_ProdPage_Profile.jpg"
+},
+"/characters/giganta": {
+"name": "Giganta",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Giganta_5f160dc27424a4.71672941.jpg"
+},
+"/characters/gorilla-grodd": {
+"name": "Gorilla Grodd",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_GorillaGrodd_5c49145aebe142.44086457.jpg"
+},
+"/characters/granny-goodness": {
+"name": "Granny Goodness",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_GrannyGoodness_60525a1f3814d2.32981526.jpg"
+},
+"/characters/green-arrow": {
+"name": "Green Arrow",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_GreenArrow_5c4915494b3fb9.17530021.jpg"
+},
+"/characters/green-lantern": {
+"name": "Green Lantern",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_GreenLantern_20200721_5f173ac65f56f7.70929296.jpg"
+},
+"/characters/green-lantern-corps": {
+"name": "Green Lantern Corps",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_GreenLanternCorps_5c491639bda918.80105950.jpg"
+},
+"/characters/guy-gardner": {
+"name": "Guy Gardner",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_GuyGardner_5fab57f8b14910.40194858.jpg"
+},
+"/characters/h-i-v-e": {
+"name": "H.I.V.E.",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_HIVE_TTT047001_564be0f31f5853.30982658.jpg"
+},
+"/characters/harbinger": {
+"name": "Harbinger",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Harbinger__5e18dc16c7a8f1.15330471.jpg"
+},
+"/characters/harley-quinn": {
+"name": "Harley Quinn",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_HarleyQuinn_5c4a3e758122a3.39576701.jpg"
+},
+"/characters/harvey-bullock": {
+"name": "Harvey Bullock",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_HarveyBullock_55932a3cb7cc32.92610584.jpg"
+},
+"/characters/hawk-and-dove": {
+"name": "Hawk and Dove",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_HawkDove_5d79a1ef6b2d11.77787109.jpg"
+},
+"/characters/hawkgirl": {
+"name": "Hawkgirl",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Hawkgirl_20190116_5c3fd4bc7fd073.29363391.jpg"
+},
+"/characters/hawkman": {
+"name": "Hawkman",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Hawkman_5c4a3f9b947261.58857874.jpg"
+},
+"/characters/heat-wave": {
+"name": "Heat Wave",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_HeatWave_5c4a40b0793132.12092347.jpg"
+},
+"/characters/hinterkind": {
+"name": "Hinterkind",
+"img": "https://static.dc.com/dc/files/default_images/hinterkind_192x291_53c585a6306ac8.66936721.jpg"
+},
+"/characters/hippolyta": {
+"name": "Hippolyta",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Hippolyta_5ed1a85b06f5b9.66401558.jpg"
+},
+"/characters/huntress": {
+"name": "Huntress",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Huntress__5e1e75ba8a0478.82655987.jpg"
+},
+"/characters/hush": {
+"name": "Hush",
+"img": "https://static.dc.com/2025-03/BatmanHush_ProdPage_Profile.jpg"
+},
+"/characters/icon": {
+"name": "Icon",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Icon_6036ccbd64bd04.69640376.jpg"
+},
+"/characters/iris-west": {
+"name": "Iris West",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_IrisWest_605d205fe8b0f9.69248916.jpg"
+},
+"/characters/jackson-hyde": {
+"name": "Jackson Hyde",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Aqualad_602cabbe33d0e6.85438506.jpg"
+},
+"/characters/james-gordon": {
+"name": "James Gordon",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_JamesGordon_5c489d36ad5348.63590617.jpg"
+},
+"/characters/javelin": {
+"name": "Javelin",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Javelin_610ddece7c5cf3.89673236.jpg"
+},
+"/characters/jay-garrick": {
+"name": "Jay Garrick",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_JayGarrick_56283f8e06a9e2.36306796.jpg"
+},
+"/characters/jesse-custer": {
+"name": "Jesse Custer",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Preacher_57896502a887e4.00779885.jpg"
+},
+"/characters/jessica-cruz": {
+"name": "Jessica Cruz",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_JessicaCruz_5f504210ee4414.58582716.jpg"
+},
+"/characters/jimmy-olsen": {
+"name": "Jimmy Olsen",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_JimmyOlsen_5c4fa2975d66b2.61779975.jpg"
+},
+"/characters/john-constantine": {
+"name": "John Constantine",
+"img": "https://static.dc.com/dc/files/default_images/constantine_192x291_53c5878ac85f71.24976215.jpg"
+},
+"/characters/john-stewart": {
+"name": "John Stewart",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_JohnStewart_5f33095cd97be0.02227321.jpg"
+},
+"/characters/jon-kent": {
+"name": "Jon Kent",
+"img": "https://static.dc.com/2026-06/JonKent_Characters_Profile.jpg"
+},
+"/characters/justice-league": {
+"name": "Justice League",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_JusticeLeague_5be4e198c30d40.44566581.jpg"
+},
+"/characters/justice-society-of-america": {
+"name": "Justice Society of America",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_JSA__5ebf17815e2111.09004941.jpg"
+},
+"/characters/katana": {
+"name": "Katana",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Katana_5c4a5fe3bf4549.96363960.jpg"
+},
+"/characters/kid-flash": {
+"name": "Kid Flash",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb__KidFlash_Wallace_5f73d90f5add56.03685149.jpg"
+},
+"/characters/killer-croc": {
+"name": "Killer Croc",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_KillerCroc_5eb5b4acdd1260.22159867.jpg"
+},
+"/characters/killer-frost": {
+"name": "Killer Frost",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_KillerFrost_5eb5b54f6b50e2.52060772.jpg"
+},
+"/characters/king-shark": {
+"name": "King Shark",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_KingShark_5ea1f89b8494c5.61877663.jpg"
+},
+"/characters/krypto": {
+"name": "Krypto",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Krypto_5c4a61c3a36536.45482454.jpg"
+},
+"/characters/lady-shiva": {
+"name": "Lady Shiva",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_LadyShiva_6088c90d43bfc1.24768839.jpg"
+},
+"/characters/lex-luthor": {
+"name": "Lex Luthor",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_LexLuthor_5c4a62d2862528.01646688.jpg"
+},
+"/characters/lightning": {
+"name": "Lightning",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Lightning_60246437e8ca48.79643122.jpg"
+},
+"/characters/lobo": {
+"name": "Lobo",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Lobo_5c50e3c7885430.52028941.jpg"
+},
+"/characters/lois-lane": {
+"name": "Lois Lane",
+"img": "https://static.dc.com/2025-07/LoisLaneCharPage_profile.jpg"
+},
+"/characters/lucifer": {
+"name": "Lucifer",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Lucifer_58f7bc6088eae9.65968138.jpg"
+},
+"/characters/lucius-fox": {
+"name": "Lucius Fox",
+"img": "https://static.dc.com/dc/files/default_images/luciusfox_192x291_53c588aed67a67.30590032.jpg"
+},
+"/characters/martian-manhunter": {
+"name": "Martian Manhunter",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_MartianManhunter_20190116_5c3fd5c45bcd52.92066763.jpg"
+},
+"/characters/mary-bromfield": {
+"name": "Mary Bromfield",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_MaryMarvel_5ca818f5b59943.54978017.jpg"
+},
+"/characters/maxwell-lord": {
+"name": "Maxwell Lord",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Maxwell-Lord_5ee2541b55e093.94936784.jpg"
+},
+"/characters/mera": {
+"name": "Mera",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Mera_5c1025fd865c39.56911247.jpg"
+},
+"/characters/metamorpho": {
+"name": "Metamorpho",
+"img": "https://static.dc.com/2025-07/Metamorpho_ProdPage_Profile.jpg"
+},
+"/characters/midnighter": {
+"name": "Midnighter",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Midnighter_55dfd4ca4ee643.04590807.jpg"
+},
+"/characters/mister-freeze": {
+"name": "Mister Freeze",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_MisterFreeze_5c50e5923c5f38.28074367.jpg"
+},
+"/characters/mister-miracle": {
+"name": "Mister Miracle",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_MisterMiracle_5c50e69d08ec01.23205175.jpg"
+},
+"/characters/mister-terrific": {
+"name": "Mister Terrific",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_MisterTerrific_5c50e89cd545f4.92183233.jpg"
+},
+"/characters/mongal": {
+"name": "Mongal",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Mongal_610c4c42ab2ac7.22698140.jpg"
+},
+"/characters/monitor": {
+"name": "Monitor",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Monitor__5df95973a6a647.91887445.jpg"
+},
+"/characters/morpheus": {
+"name": "Morpheus",
+"img": "https://static.dc.com/2025-07/MorpheusCharPage_profile.jpg"
+},
+"/characters/nereus": {
+"name": "Nereus",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Nereus_5c1adc3d6249d8.75066879.jpg"
+},
+"/characters/new-gods": {
+"name": "New Gods",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_NewGods_5c50f7e50b7282.56614947.jpg"
+},
+"/characters/nightwing": {
+"name": "Nightwing",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Nightwing_2_5c50fa380942a3.78305981.jpg"
+},
+"/characters/nuidis-vulko": {
+"name": "Nuidis Vulko",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_NuidisVulko_5c1ae00dc84f00.73987894.jpg"
+},
+"/characters/o-m-a-c": {
+"name": "O.M.A.C.",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_OMAC_KEVINKHO_60a5ad0881d681.37403200.jpg"
+},
+"/characters/ocean-master": {
+"name": "Ocean Master",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_OceanMaster_5c114db828ce29.76367895.jpg"
+},
+"/characters/pandora": {
+"name": "Pandora",
+"img": "https://static.dc.com/dc/files/default_images/pandora_192x291_53c588ba5db353.24282747.jpg"
+},
+"/characters/peacemaker": {
+"name": "Peacemaker",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Peacemaker_610860006b93d0.24360953.jpg"
+},
+"/characters/perry-white": {
+"name": "Perry White",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_PerryWhite_5fc8505d015493.51592902.jpg"
+},
+"/characters/plastic-man": {
+"name": "Plastic Man",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_PlasticMan_5c5251ea03e737.98256479.jpg"
+},
+"/characters/poison-ivy": {
+"name": "Poison Ivy",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_PoisonIvy_5c5252e46f2247.19314178.jpg"
+},
+"/characters/polka-dot-man": {
+"name": "Polka-Dot Man",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Polka-DotMan_6108649804db67.27301860.jpg"
+},
+"/characters/psycho-pirate": {
+"name": "Psycho-Pirate",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_PsychoPirate__5e18e3e0e0ff24.81890010.jpg"
+},
+"/characters/ras-al-ghul": {
+"name": "Ra's al Ghul",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_RasAlGhul_5c525405050f69.69738006.jpg"
+},
+"/characters/ratcatcher": {
+"name": "Ratcatcher",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Ratcatcher_610b51d4e93454.82552089.jpg"
+},
+"/characters/raven": {
+"name": "Raven",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Raven2_5c525571ef82a6.09738300.jpg"
+},
+"/characters/red-arrow": {
+"name": "Red Arrow",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_RedArrow%2528Emiko%2529_607f76c4a8fb82.74808151.jpg"
+},
+"/characters/red-hood": {
+"name": "Red Hood",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_RedHood_5f20be014954a5.16447111.jpg"
+},
+"/characters/renee-montoya": {
+"name": "Renee Montoya",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_ReneeMontoya__5e3265c624d225.25039410.jpg"
+},
+"/characters/reverse-flash": {
+"name": "Reverse-Flash",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_ReverseFlash_5c53a1ac28b1d9.65207546.jpg"
+},
+"/characters/rick-flag": {
+"name": "Rick Flag",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_RickFlag_5c53a2e53c35c4.26418730.jpg"
+},
+"/characters/riddler": {
+"name": "Riddler",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Riddler_5c53a3b5e018c4.92974885.jpg"
+},
+"/characters/rip-hunter": {
+"name": "Rip Hunter",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_RipHunter_56a057e4490ad4.44316444.jpg"
+},
+"/characters/robin": {
+"name": "Robin",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Robin_5c5c888fd675e4.98555002.jpg"
+},
+"/characters/sal-maroni": {
+"name": "Sal Maroni",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_SalMaroni_60dcd1309020c2.65375838.jpg"
+},
+"/characters/savant": {
+"name": "Savant",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Savant_610dd9a7e3a965.67786116.jpg"
+},
+"/characters/scarecrow": {
+"name": "Scarecrow",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Scarecrow_5e4330ad3fdee6.60366328.jpg"
+},
+"/characters/seven-deadly-sins": {
+"name": "Seven Deadly Sins",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_SevenDeadlySins_5ca827d03a9c59.97018163.jpg"
+},
+"/characters/swamp-thing": {
+"name": "Swamp Thing",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_SwampThing_5c5a3849d9a622.19853178.jpg"
+},
+"/characters/t-d-k": {
+"name": "T.D.K.",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_TDK_610b697145c429.38652987.jpg"
+},
+"/characters/talia-al-ghul": {
+"name": "Talia al Ghul",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_TaliaAlGhul_609c370c758536.07522458.jpg"
+},
+"/characters/tawky-tawny": {
+"name": "Tawky Tawny",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_TawkyTawny_5ca82a3cce1d84.69916329.jpg"
+},
+"/characters/telos": {
+"name": "Telos",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Telos_551c7aa5e7c353.03472290.jpg"
+},
+"/characters/the-cheetah": {
+"name": "The Cheetah",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Cheetah_5d79b0e54c2b00.43615040.jpg"
+},
+"/characters/the-flash": {
+"name": "The Flash",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Flash_20190116_5c3fcaaa18f023.90325986.jpg"
+},
+"/characters/the-joker": {
+"name": "The Joker",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Joker_5c4a42b7ef2011.52750480.jpg"
+},
+"/characters/the-penguin": {
+"name": "The Penguin",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Penguin_5c5250a8ad2602.47297230.jpg"
+},
+"/characters/the-phantom-stranger": {
+"name": "The Phantom Stranger",
+"img": "https://static.dc.com/dc/files/default_images/phantomstranger_192x291_53c588bfb54631.58900098.jpg"
+},
+"/characters/thinker": {
+"name": "Thinker",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Thinker_6109faddb60449.26286376.jpg"
+},
+"/characters/thomas-curry": {
+"name": "Thomas Curry",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_ThomasCurry_5c1aed28ec8002.67870757.jpg"
+},
+"/characters/thunder": {
+"name": "Thunder",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Thunder_60244c92b86625.86689759.jpg"
+},
+"/characters/tim-drake": {
+"name": "Tim Drake",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_TimDrake_5f7e2cfdd703a7.65304585.jpg"
+},
+"/characters/titans": {
+"name": "Titans",
+"img": "https://static.dc.com/dc/files/default_images/titans_192x291_53c589733da380.01296612.jpg"
+},
+"/characters/trigon": {
+"name": "Trigon",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Trigon_5d79a6345d8d46.60542331.jpg"
+},
+"/characters/two-face": {
+"name": "Two-Face",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_TwoFace_5c5a399af0f557.68468222.jpg"
+},
+"/characters/vandal-savage": {
+"name": "Vandal Savage",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_VandalSavage_5c5a3a67598224.58888446.jpg"
+},
+"/characters/veronica-cale": {
+"name": "Veronica Cale",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_VeronicaCale_5f160d71f12e77.08320227.jpg"
+},
+"/characters/vibe": {
+"name": "Vibe",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Vibe_60652dbc1fefa3.49984678.jpg"
+},
+"/characters/victor-zsasz": {
+"name": "Victor Zsasz",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_VictorZsasz__5eab4e60685848.92189663.jpg"
+},
+"/characters/vigilante": {
+"name": "Vigilante",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Vigilante_620dc9607a0cf5.61273915.jpg"
+},
+"/characters/vixen": {
+"name": "Vixen",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Vixen_5c5a3b114ad9d0.18810289.jpg"
+},
+"/characters/watchmen": {
+"name": "Watchmen",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Watchmen_5c5a3c08d2ec38.61723343.jpg"
+},
+"/characters/weasel": {
+"name": "Weasel",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Weasel_610c516d1236e9.72706058.jpg"
+},
+"/characters/wizard-shazam": {
+"name": "Wizard Shazam",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_WizardShazam_5ca8251d4071d6.64754102.jpg"
+},
+"/characters/wonder-girl": {
+"name": "Wonder Girl",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_WonderGirl_CS__5ee82bc8211ba5.27119419.jpg"
+},
+"/characters/wonder-woman": {
+"name": "Wonder Woman",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_WonderWoman_20190116_5c3fc6aa51d064.76155401.jpg"
+},
+"/characters/zatanna": {
+"name": "Zatanna",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Zatanna_5c5a3dd6b811f3.85644553.jpg"
+},
+"/characters/zod": {
+"name": "Zod",
+"img": "https://static.dc.com/dc/files/default_images/Char_Thumb_Zod_5c5a3e8ef383a1.06715435.jpg"
+},
+"/characters/zoom": {
+"name": "Zoom",
+"img": "https://static.dc.com/dc/files/default_images/ThumbChar_192x291_Zoom_568f051bec6152.89880889.jpg"
+}
+}

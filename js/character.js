@@ -1,6 +1,6 @@
 import { getUniverse, loadOne, ALIGNMENT, overrideFor, clean, el, setImage, nameOf, descOf } from './data.js';
 import { t, tv, lang, loadDictionary, translateEnglish } from './i18n.js';
-import { loadFandomPage, loadAppearances, loadIssueCovers, issueLabel, fandomUrl } from './fandom.js';
+import { loadFandomPage, loadAppearances, loadIssueCovers, issueLabel, fandomUrl, splitSections, toSafe, comicCard } from './fandom.js';
 
 const u = getUniverse();
 const id = new URLSearchParams(location.search).get('id');
@@ -10,7 +10,7 @@ document.body.classList.add(u.key);
 const $ = x => document.getElementById(x);
 // Wikipedie se používá už jen pro plakáty filmů a seriálů
 const WIKI = 'https://en.wikipedia.org/w/api.php';
-const uniLink = () => `universe.html?u=${u.key}`;
+const uniLink = () => `characters.html?u=${u.key}`;
 
 function specRows(target, rows) {
   for (const [label, value] of rows) {
@@ -29,7 +29,7 @@ function chipRow(target, label, list) {
 function renderBase(c) {
   const name = nameOf(c);
   document.title = `${name} – ${u.label} – Comic Book Guide`;
-  $('crumbs').append(' / ', el('a', { href: uniLink(), text: t('u.characters', { u: u.label }) }), ` / ${name}`);
+  $('crumbs')?.append(' / ', el('a', { href: uniLink(), text: t('u.characters', { u: u.label }) }), ` / ${name}`);
   $('name').textContent = name;
   $('real').textContent = c.realName && c.realName !== name ? c.realName : '';
   const desc = descOf(c);
@@ -113,47 +113,6 @@ async function wiki(params, api = WIKI) {
   if (!res.ok) throw new Error(`Wikipedia HTTP ${res.status}`);
   return res.json();
 }
-
-// Rozdělí HTML článku na sekce podle nadpisů h2
-function splitSections(doc) {
-  const root = doc.querySelector('.mw-parser-output') || doc.body;
-  const sections = [];
-  let cur = { title: '__intro', nodes: [] };
-  for (const node of [...root.children]) {
-    const h2 = node.matches('h2') ? node : node.querySelector(':scope > h2');
-    if (h2 && (node.matches('h2') || node.classList.contains('mw-heading2'))) {
-      sections.push(cur);
-      cur = { title: h2.textContent.trim(), nodes: [] };
-    } else cur.nodes.push(node);
-  }
-  sections.push(cur);
-  return sections;
-}
-
-// Převod HTML z Wikipedie na bezpečný čistý text (bez odkazů, tabulek, poznámek)
-function toSafe(nodes) {
-  const out = [];
-  for (const n of nodes) {
-    if (n.matches('.mw-heading3, .mw-heading4, h3, h4')) {
-      const lvl = n.matches('.mw-heading4, h4') ? 'h4' : 'h3';
-      out.push(el(lvl, { text: n.textContent.replace(/\[(edit|editovat)[^\]]*\]/g, '').trim() }));
-    } else if (n.matches('p')) {
-      const txt = n.textContent.replace(/\[\d+\]|\[[a-z]\]|\[citation needed\]|\[zdroj\?\]|\[pozn\. \d+\]/g, '').trim();
-      if (txt) out.push(el('p', { text: txt }));
-    } else if (n.matches('ul, ol')) {
-      const list = el(n.tagName.toLowerCase());
-      for (const li of n.querySelectorAll(':scope > li'))
-        list.append(el('li', { text: li.textContent.replace(/\[\d+\]/g, '').trim() }));
-      out.push(list);
-    } else if (n.matches('div, section') && !n.matches(SKIP_BLOCK)) {
-      // Marvel Database obaluje text sekce do <div class="marvel_database_section">
-      out.push(...toSafe([...n.children]));
-    }
-  }
-  return out;
-}
-// bloky, které nejsou souvislý text (infobox, obsah, navigace, galerie, citáty…)
-const SKIP_BLOCK = '.toc, .portable-infobox, aside, .navbox, .gallery, .wikia-gallery, .quote, .references, .reflist, .thumb, figure, .noprint, .hatnote, .dablink';
 
 async function loadWiki(c) {
   const origin = $('origin');
@@ -341,19 +300,6 @@ function showStory(origin, story, c) {
 }
 
 /* ---------------- Obálky komiksů ---------------- */
-
-function comicCard(x) {
-  const cover = el('div', { class: 'cover' }, el('span', { class: 'cover-ph', text: baseTitle(x.title) }));
-  const li = el('li', { class: x.first ? 'first' : null }, cover,
-    el('div', { class: 'comic-info' }, el('small', { text: x.note }), el('span', { class: 'comic-title', text: x.title })));
-  return { li, cover };
-}
-
-// "Showcase #22 (October, 1959)" -> "Showcase"; "Iron Man vol. 2" -> "Iron Man"
-function baseTitle(t) {
-  return t.replace(/\s*#.*$/, '').replace(/\s*\([^)]*\)\s*$/, '')
-          .replace(/,?\s+vol(ume|\.)?\s*\d+.*$/i, '').replace(/[,:;\s]+$/, '').trim() || t;
-}
 
 /* ---------------- Filmy a seriály ---------------- */
 

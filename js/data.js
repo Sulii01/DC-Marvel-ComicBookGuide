@@ -36,7 +36,8 @@ export function overrideFor(c, kind = 'head') {
 // Po načtení označí vysoké (celopostavové) obrázky třídou „tall“ – seznam je přiblíží víc na hlavu.
 export function setImage(img, c, onNone, kind = 'head') {
   const custom = overrideFor(c, kind);
-  const list = [custom, c.img].filter(Boolean);
+  // v seznamu postav má přednost oficiální ikona hlavy (dc.com), jinak obrázek z Fandomu
+  const list = [custom, kind === 'head' ? c.head : null, c.img].filter(Boolean);
   const next = () => {
     const src = list.shift();
     // vlastní obrázky se zobrazují tak, jak jsou (bez prolnutí do rastru)

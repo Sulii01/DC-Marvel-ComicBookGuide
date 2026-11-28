@@ -1,0 +1,713 @@
+{
+ "marvel": [
+  {
+   "id": "kree-skrull-war",
+   "page": "Kree-Skrull War",
+   "year": 1971,
+   "title": {
+    "cs": "Válka Kreeů a Skrullů",
+    "en": "The Kree-Skrull War"
+   },
+   "lore": {
+    "cs": "Dvě nejmocnější mimozemské říše galaxie, militantní Kreeové a měňaví Skrullové, si ze Země udělají bojiště své odvěké války. Avengers se ocitnou mezi frontami, Kapitán Marvel (Mar-Vell) stojí proti vlastnímu lidu a na Zemi propuká hysterie proti mimozemšťanům. Rozuzlení přinese Rick Jones, v němž Nejvyšší inteligence Kreeů probudí Sílu osudu (Destiny Force). Příběh Roye Thomase a Neala Adamse je první opravdu velká kosmická sága Marvelu.",
+    "en": "The two mightiest alien empires in the galaxy, the militant Kree and the shape-shifting Skrulls, turn Earth into a battlefield of their ancient war. The Avengers are caught between the fronts, Captain Marvel (Mar-Vell) stands against his own people and anti-alien hysteria grips Earth. The resolution comes from Rick Jones, in whom the Kree Supreme Intelligence awakens the Destiny Force. Roy Thomas and Neal Adams' story is Marvel's first truly epic cosmic saga."
+   },
+   "core": [
+    "Avengers Vol 1"
+   ]
+  },
+  {
+   "id": "dark-phoenix-saga",
+   "page": "Dark Phoenix Saga",
+   "year": 1980,
+   "title": {
+    "cs": "Sága Temného Fénixe",
+    "en": "The Dark Phoenix Saga"
+   },
+   "lore": {
+    "cs": "Jean Grey ovládne kosmická síla Fénixe. Mastermind a Hellfire Club ji psychicky zmanipulují, až se z ní stane Temný Fénix – bytost, která pohltí celou hvězdu a zničí obydlenou planetu. Impérium Shi'arů žádá její smrt a X-Men musí na Měsíci bojovat o její život. Jean nakonec ve chvilce jasné mysli obětuje sama sebe. Příběh Chrise Claremonta a Johna Byrnea patří k nejslavnějším komiksům vůbec.",
+    "en": "Jean Grey is possessed by the cosmic Phoenix Force. Mastermind and the Hellfire Club manipulate her mind until she becomes Dark Phoenix, a being who devours a star and destroys an inhabited world. The Shi'ar Empire demands her death and the X-Men must fight for her life on the Moon. In a moment of clarity Jean sacrifices herself. Chris Claremont and John Byrne's story is one of the most celebrated comics ever."
+   },
+   "core": [
+    "X-Men Vol 1"
+   ]
+  },
+  {
+   "id": "secret-wars-1984",
+   "page": "Secret Wars (1984 Event)",
+   "year": 1984,
+   "title": {
+    "cs": "Secret Wars (1984)",
+    "en": "Secret Wars (1984)"
+   },
+   "lore": {
+    "cs": "Všemocná bytost Beyonder unese největší hrdiny a padouchy Země na Battleworld, planetu poskládanou z kusů jiných světů, a vyhlásí: „Zabijte své nepřátele a vše, po čem toužíte, bude vaše.“ Avengers, X-Men a Fantastická čtyřka se střetnou s Doktorem Doomem, Ultronem, Galactem a dalšími. Doom nakonec ukradne Beyonderovu moc. Na Battleworldu také Spider-Man získá černý kostým – budoucího Venoma.",
+    "en": "The omnipotent Beyonder abducts Earth's greatest heroes and villains to Battleworld, a planet stitched together from pieces of other worlds, and declares: \"Slay your enemies and all you desire shall be yours.\" The Avengers, X-Men and Fantastic Four clash with Doctor Doom, Ultron, Galactus and more. Doom eventually steals the Beyonder's power. On Battleworld Spider-Man also gains his black costume – the future Venom."
+   },
+   "core": [
+    "Marvel Super Heroes Secret Wars Vol 1"
+   ]
+  },
+  {
+   "id": "mutant-massacre",
+   "page": "Mutant Massacre",
+   "year": 1986,
+   "title": {
+    "cs": "Masakr mutantů",
+    "en": "Mutant Massacre"
+   },
+   "lore": {
+    "cs": "Vražedný tým Marauders (mezi nimi Sabretooth), vyslaný Misterem Sinisterem, vtrhne do podzemních tunelů pod New Yorkem a vyvraždí komunitu mutantů Morlocků. X-Men a X-Factor se snaží masakr zastavit, ale za cenu těžkých ztrát – Kitty Pryde, Colossus i Nightcrawler jsou vážně zraněni a Angel přijde o křídla, což z něj později udělá Archangela.",
+    "en": "The murderous Marauders, sent by Mister Sinister, invade the tunnels beneath New York and slaughter the Morlock mutant community. The X-Men and X-Factor try to stop the massacre, but at a terrible cost – Kitty Pryde, Colossus and Nightcrawler are badly hurt and Angel loses his wings, which later turns him into Archangel."
+   },
+   "core": [
+    "Uncanny X-Men Vol 1",
+    "X-Factor Vol 1"
+   ]
+  },
+  {
+   "id": "inferno",
+   "page": "Inferno (Event)",
+   "year": 1988,
+   "title": {
+    "cs": "Inferno",
+    "en": "Inferno"
+   },
+   "lore": {
+    "cs": "Démoni z Limba zaplaví New York, kde se neživé předměty mění v monstra. Za vším stojí démon S'ym a Madelyne Pryor, klon Jean Grey, kterou Mister Sinister stvořil a jež se stává Goblin Queen. Magik bojuje o duši, X-Men a X-Factor se po letech znovu spojí a odhalí Sinisterův dlouholetý plán s genetikou Summersovy rodiny.",
+    "en": "Demons from Limbo overrun New York as inanimate objects turn into monsters. Behind it are the demon S'ym and Madelyne Pryor, Mister Sinister's clone of Jean Grey, who becomes the Goblin Queen. Magik fights for her soul, the X-Men and X-Factor reunite and uncover Sinister's long scheme around the Summers bloodline."
+   },
+   "core": [
+    "Uncanny X-Men Vol 1",
+    "X-Factor Vol 1"
+   ]
+  },
+  {
+   "id": "infinity-gauntlet",
+   "page": "Infinity Gauntlet (Event)",
+   "year": 1991,
+   "title": {
+    "cs": "Rukavice nekonečna",
+    "en": "The Infinity Gauntlet"
+   },
+   "lore": {
+    "cs": "Thanos shromáždí všech šest Kamenů nekonečna, stane se všemocným a lusknutím prstů vymaže polovinu života ve vesmíru, aby získal přízeň Smrti. Adam Warlock vede zbylé hrdiny Země a kosmické bytosti do zdánlivě beznadějného boje. Nakonec Thanose porazí jeho vlastní pochybnosti a jeho vnučka Nebula. Jim Starlin a George Pérez tím položili základy filmové ságy o Kamenech nekonečna.",
+    "en": "Thanos gathers all six Infinity Gems, becomes omnipotent and with a snap of his fingers erases half of all life in the universe to win the favour of Death. Adam Warlock leads Earth's remaining heroes and cosmic beings in a seemingly hopeless battle. In the end Thanos is undone by his own doubts and by his granddaughter Nebula. Jim Starlin and George Pérez laid the foundation of the films' Infinity Saga."
+   },
+   "core": [
+    "Infinity Gauntlet Vol 1"
+   ]
+  },
+  {
+   "id": "maximum-carnage",
+   "page": "Maximum Carnage (Event)",
+   "year": 1993,
+   "title": {
+    "cs": "Maximální Carnage",
+    "en": "Maximum Carnage"
+   },
+   "lore": {
+    "cs": "Sériový vrah Cletus Kasady alias Carnage uteče z ústavu Ravencroft, dá dohromady „rodinu“ šílených padouchů a rozpoutá v New Yorku vlnu násilí. Spider-Man je nucen spojit se se svým úhlavním nepřítelem Venomem a s dalšími hrdiny. Čtrnáctidílný crossover řeší otázku, jak daleko smí hrdina zajít, když bojuje s čirým zlem.",
+    "en": "Serial killer Cletus Kasady, alias Carnage, escapes Ravencroft, assembles a \"family\" of deranged villains and unleashes a wave of violence on New York. Spider-Man is forced to team up with his arch-enemy Venom and other heroes. The fourteen-part crossover asks how far a hero may go when fighting pure evil."
+   },
+   "core": []
+  },
+  {
+   "id": "age-of-apocalypse",
+   "page": "Age of Apocalypse (Event)",
+   "year": 1995,
+   "title": {
+    "cs": "Věk Apokalypsy",
+    "en": "Age of Apocalypse"
+   },
+   "lore": {
+    "cs": "Profesor Xavierův syn Legion cestuje do minulosti, aby zabil Magneta, ale omylem zabije svého otce. Realita se změní: Apocalypse ovládne Severní Ameriku a vládne tvrdou rukou. X-Men tu vede Magneto, Wolverine nemá ruku a hrdinové jsou zocelení odbojáři. Jejich jedinou nadějí je Bishop, který si pamatuje „správný“ svět. Na čtyři měsíce Marvel nahradil všechny řady X-Men touto alternativní verzí.",
+    "en": "Professor Xavier's son Legion travels to the past to kill Magneto but accidentally kills his own father. Reality shifts: Apocalypse conquers North America and rules with an iron fist. Magneto leads the X-Men, Wolverine has lost a hand and the heroes are hardened rebels. Their only hope is Bishop, who remembers the \"real\" world. For four months Marvel replaced every X-book with this alternate version."
+   },
+   "core": [
+    "X-Men: Alpha Vol 1",
+    "X-Men: Omega Vol 1"
+   ]
+  },
+  {
+   "id": "onslaught",
+   "page": "Onslaught (Event)",
+   "year": 1996,
+   "title": {
+    "cs": "Onslaught",
+    "en": "Onslaught"
+   },
+   "lore": {
+    "cs": "Když Profesor X vymaže Magnetovi mysl, temná část Magnetova vědomí se spojí s Xavierovou potlačenou zlobou a vznikne psionická bytost Onslaught. Ta chce přetvořit svět a pokusí se zmocnit sil Franklina Richardse. X-Men, Avengers a Fantastická čtyřka se proti ní spojí. Avengers a Fantastická čtyřka nakonec zdánlivě zahynou, ve skutečnosti je však Franklin zachrání do vlastního kapesního vesmíru (Heroes Reborn).",
+    "en": "When Professor X wipes Magneto's mind, the dark part of Magneto's psyche merges with Xavier's repressed anger and gives birth to the psionic entity Onslaught. It wants to remake the world and tries to seize Franklin Richards' powers. The X-Men, Avengers and Fantastic Four unite against it. The Avengers and Fantastic Four seemingly die, but Franklin actually saves them into his own pocket universe (Heroes Reborn)."
+   },
+   "core": [
+    "Onslaught: X-Men Vol 1",
+    "Onslaught: Marvel Universe Vol 1"
+   ]
+  },
+  {
+   "id": "house-of-m",
+   "page": "House of M (Event)",
+   "year": 2005,
+   "title": {
+    "cs": "Dům M",
+    "en": "House of M"
+   },
+   "lore": {
+    "cs": "Psychicky zlomená Scarlet Witch (Wanda Maximoff) přetvoří realitu: mutanti vládnou světu, Magnetův rod je královskou rodinou a každý hrdina žije svůj splněný sen. Wolverine si jako jediný pamatuje skutečnost a spolu s malou Laylou Miller probudí ostatní. Na konci Wanda pronese tři slova – „Už žádní mutanti“ – a téměř všichni mutanti na Zemi přijdou o své schopnosti.",
+    "en": "A broken Scarlet Witch (Wanda Maximoff) rewrites reality: mutants rule the world, Magneto's house is the royal family and every hero lives their dream. Only Wolverine remembers the truth and, with young Layla Miller, awakens the others. At the end Wanda speaks three words – \"No more mutants\" – and almost every mutant on Earth loses their powers."
+   },
+   "core": [
+    "House of M Vol 1"
+   ]
+  },
+  {
+   "id": "civil-war",
+   "page": "Civil War (Event)",
+   "year": 2006,
+   "title": {
+    "cs": "Občanská válka",
+    "en": "Civil War"
+   },
+   "lore": {
+    "cs": "Po tragédii ve Stamfordu, kde při souboji New Warriors s padouchem Nitrem zahyne přes 600 lidí včetně dětí, schválí vláda zákon o registraci nadlidí. Iron Man registraci podpoří, Captain America se postaví proti ní a hrdinové se rozdělí na dva tábory. Spider-Man veřejně odhalí svou identitu, vznikne vězení v Negativní zóně a válka končí kapitulací Captaina Americy, kterého krátce poté zastřelí.",
+    "en": "After the Stamford tragedy, where more than 600 people including children die when the New Warriors fight the villain Nitro, the government passes the Superhuman Registration Act. Iron Man supports registration, Captain America opposes it and the heroes split into two camps. Spider-Man unmasks publicly, a prison is built in the Negative Zone and the war ends with Captain America's surrender – shortly before he is assassinated."
+   },
+   "core": [
+    "Civil War Vol 1"
+   ]
+  },
+  {
+   "id": "annihilation",
+   "page": "Annihilation (Event)",
+   "year": 2006,
+   "title": {
+    "cs": "Annihilation",
+    "en": "Annihilation"
+   },
+   "lore": {
+    "cs": "Annihilus z Negativní zóny vyrazí s obrovskou flotilou Annihilation Wave a zničí Xandar, Nova Corps i celé sluneční soustavy. Přeživší Richard Rider se jako poslední Nova stane vojevůdcem odboje, k němuž se přidají Drax, Gamora, Ronan a Silver Surfer. Tato kosmická válka vrátila Marvelu vesmírné příběhy a připravila vznik moderních Strážců galaxie.",
+    "en": "Annihilus of the Negative Zone launches the vast Annihilation Wave, destroying Xandar, the Nova Corps and whole solar systems. The surviving Richard Rider, the last Nova, becomes the war leader of the resistance, joined by Drax, Gamora, Ronan and the Silver Surfer. This cosmic war revived Marvel's space stories and paved the way for the modern Guardians of the Galaxy."
+   },
+   "core": [
+    "Annihilation Vol 1"
+   ]
+  },
+  {
+   "id": "planet-hulk",
+   "page": "Planet Hulk",
+   "year": 2006,
+   "title": {
+    "cs": "Planeta Hulka",
+    "en": "Planet Hulk"
+   },
+   "lore": {
+    "cs": "Iron Man, Mister Fantastic, Doctor Strange a Black Bolt usoudí, že je Hulk příliš nebezpečný, a vystřelí ho do vesmíru. Jeho loď ale ztroskotá na planetě Sakaar, kde se z Hulka stane otrok a gladiátor. Se spolubojovníky (Korg, Miek, Hiroim) svrhne krutého Rudého krále a stane se vládcem planety. Když však jeho loď vybuchne a zabije jeho ženu Caieru, Hulk se vydá zpět na Zemi pomstít se.",
+    "en": "Iron Man, Mister Fantastic, Doctor Strange and Black Bolt decide the Hulk is too dangerous and launch him into space. His ship crash-lands on the planet Sakaar, where the Hulk becomes a slave and gladiator. With his warbound (Korg, Miek, Hiroim) he overthrows the cruel Red King and becomes ruler of the planet. But when his ship explodes and kills his wife Caiera, the Hulk heads back to Earth for revenge."
+   },
+   "core": [
+    "Incredible Hulk Vol 2"
+   ]
+  },
+  {
+   "id": "world-war-hulk",
+   "page": "World War Hulk",
+   "year": 2007,
+   "title": {
+    "cs": "Světová válka Hulka",
+    "en": "World War Hulk"
+   },
+   "lore": {
+    "cs": "Hulk se vrací ze Sakaaru se svou armádou, aby potrestal Iluminátory, kteří ho vyhnali. Postupně porazí Black Bolta, Iron Mana v Hulkbusteru, Doctora Strange i Fantastickou čtyřku a z Madison Square Garden udělá gladiátorskou arénu. Pravda o výbuchu lodi – položil ho Hulkův vlastní spojenec Miek – a zásah Sentryho nakonec válku ukončí.",
+    "en": "The Hulk returns from Sakaar with his army to punish the Illuminati who exiled him. He defeats Black Bolt, Iron Man in the Hulkbuster, Doctor Strange and the Fantastic Four, turning Madison Square Garden into a gladiator arena. The truth about the explosion – set by the Hulk's own ally Miek – and the Sentry's intervention finally end the war."
+   },
+   "core": [
+    "World War Hulk Vol 1"
+   ]
+  },
+  {
+   "id": "secret-invasion",
+   "page": "Secret Invasion",
+   "year": 2008,
+   "title": {
+    "cs": "Tajná invaze",
+    "en": "Secret Invasion"
+   },
+   "lore": {
+    "cs": "Měňaví Skrullové celé roky nenápadně nahrazovali hrdiny i politiky a teď spustí invazi na Zemi. Nikdo neví, komu může věřit – „Komu důvěřuješ?“ je hlavní otázka příběhu. Hrdinové i padouši se spojí v bitvě v Central Parku, kde Norman Osborn zabije skrullskou královnu Veranke. Osborn díky tomu získá moc nad S.H.I.E.L.D. a začíná éra Dark Reign.",
+    "en": "The shape-shifting Skrulls have quietly replaced heroes and politicians for years and now launch their invasion of Earth. Nobody knows who to trust – \"Who do you trust?\" is the story's central question. Heroes and villains unite for a battle in Central Park, where Norman Osborn kills the Skrull queen Veranke. Osborn gains control of S.H.I.E.L.D. and the Dark Reign era begins."
+   },
+   "core": [
+    "Secret Invasion Vol 1"
+   ]
+  },
+  {
+   "id": "fear-itself",
+   "page": "Fear Itself",
+   "year": 2011,
+   "title": {
+    "cs": "Strach sám",
+    "en": "Fear Itself"
+   },
+   "lore": {
+    "cs": "Sin, dcera Red Skulla, najde kladivo Hada (Serpent), zapomenutého asgardského boha strachu a Odinova bratra. Had sešle na Zemi sedm kladiv, která z hrdinů i padouchů (Hulk, Thing, Juggernaut…) udělají své generály Worthy. Svět zachvátí panika. Thor se postaví Hadovi a zvítězí, ale zaplatí za to svým životem.",
+    "en": "Sin, daughter of the Red Skull, finds the hammer of the Serpent, the forgotten Asgardian god of fear and Odin's brother. The Serpent sends seven hammers to Earth that turn heroes and villains (Hulk, Thing, Juggernaut…) into his generals, the Worthy. Panic grips the world. Thor faces the Serpent and wins, but pays with his life."
+   },
+   "core": [
+    "Fear Itself Vol 1"
+   ]
+  },
+  {
+   "id": "avengers-vs-x-men",
+   "page": "Avengers vs. X-Men",
+   "year": 2012,
+   "title": {
+    "cs": "Avengers vs. X-Men",
+    "en": "Avengers vs. X-Men"
+   },
+   "lore": {
+    "cs": "Síla Fénixe se vrací na Zemi a míří k mladé mutantce Hope Summers. Avengers v ní vidí smrtelné nebezpečí, Kyklop naopak naději na znovuzrození mutantů. Spor přeroste v otevřenou válku. Fénix se rozdělí do pěti X-Men (Phoenix Five), kteří začnou „opravovat“ svět, až ho Kyklop pohltí celý a zabije Profesora X. Nakonec Hope a Scarlet Witch Fénixe zaženou a mutanti se znovu začnou rodit.",
+    "en": "The Phoenix Force returns to Earth, heading for young mutant Hope Summers. The Avengers see a deadly threat, Cyclops sees hope for the rebirth of mutantkind. The dispute escalates into open war. The Phoenix splits into five X-Men (the Phoenix Five) who start \"fixing\" the world, until Cyclops absorbs it all and kills Professor X. Finally Hope and the Scarlet Witch banish the Phoenix and new mutants begin to be born."
+   },
+   "core": [
+    "Avengers vs. X-Men Vol 1"
+   ]
+  },
+  {
+   "id": "infinity",
+   "page": "Infinity (Event)",
+   "year": 2013,
+   "title": {
+    "cs": "Nekonečno",
+    "en": "Infinity"
+   },
+   "lore": {
+    "cs": "Zatímco Avengers odletí do vesmíru bojovat s rasou Builders, která ničí celé světy, Thanos využije nepřítomnosti největších hrdinů a zaútočí na Zemi. Hledá svého syna Thanea, který se skrývá mezi Inhumany. Black Bolt odpálí Terrigenovou bombu a po celé Zemi vzniknou noví Inhumani. Jonathan Hickman tu propojil kosmickou válku s osudy Inhumanů.",
+    "en": "While the Avengers fly to space to fight the Builders, a race destroying entire worlds, Thanos exploits the absence of Earth's greatest heroes and attacks. He is hunting his son Thane, hidden among the Inhumans. Black Bolt detonates a Terrigen bomb and new Inhumans awaken all over Earth. Jonathan Hickman links a cosmic war with the fate of the Inhumans."
+   },
+   "core": [
+    "Infinity Vol 1"
+   ]
+  },
+  {
+   "id": "spider-verse",
+   "page": "Spider-Verse",
+   "year": 2014,
+   "title": {
+    "cs": "Spider-Verse",
+    "en": "Spider-Verse"
+   },
+   "lore": {
+    "cs": "Morlun a jeho rodina Inheritorů loví „totemy“ pavouka napříč celým multivesmírem a živí se jejich životní silou. Spider-Mani ze stovek realit – Spider-Gwen, Miles Morales, Spider-Man 2099, Spider-Ham i Spider-Man z roku 1967 – se spojí do armády pod vedením Petera Parkera. Příběh se stal předlohou animovaných filmů Spider-Man: Paralelní světy.",
+    "en": "Morlun and his family, the Inheritors, hunt spider \"totems\" across the entire multiverse to feed on their life force. Spider-people from hundreds of realities – Spider-Gwen, Miles Morales, Spider-Man 2099, Spider-Ham and the 1967 Spider-Man – unite into an army led by Peter Parker. The story inspired the animated Spider-Verse films."
+   },
+   "core": [
+    "Amazing Spider-Man Vol 3"
+   ]
+  },
+  {
+   "id": "secret-wars-2015",
+   "page": "Secret Wars (2015 Event)",
+   "year": 2015,
+   "title": {
+    "cs": "Secret Wars (2015)",
+    "en": "Secret Wars (2015)"
+   },
+   "lore": {
+    "cs": "Multivesmír se hroutí – vesmíry do sebe narážejí („incursions“), až zaniknou všechny. Doktor Doom ukradne moc Beyonderů a z trosek stvoří nový Battleworld, kde vládne jako bůh a kde má Sue Storm za ženu. Hrstka přeživších z vesmírů 616 a Ultimate se proti němu vzbouří. Reed Richards nakonec Dooma porazí a s Franklinem a Valerií začne budovat nový multivesmír.",
+    "en": "The multiverse is collapsing – universes crash into each other (\"incursions\") until all of them end. Doctor Doom steals the power of the Beyonders and builds a new Battleworld from the wreckage, ruling as a god with Sue Storm as his wife. A handful of survivors from the 616 and Ultimate universes rebel. Reed Richards finally defeats Doom and with Franklin and Valeria starts rebuilding the multiverse."
+   },
+   "core": [
+    "Secret Wars Vol 1"
+   ]
+  },
+  {
+   "id": "war-of-the-realms",
+   "page": "War of the Realms",
+   "year": 2019,
+   "title": {
+    "cs": "Válka říší",
+    "en": "War of the Realms"
+   },
+   "lore": {
+    "cs": "Temný elf Malekith dobude jednu z deseti říší po druhé a nakonec zaútočí na Midgard – Zemi. Jeho armády mrazivých obrů a temných elfů zaplaví New York a celý svět. Thor, Avengers, Spider-Man, X-Men a hrdinové z celého Marvelu bojují ve všech koutech planety. Thor v závěru skuje nové kladivo, porazí Malekitha a stane se králem Asgardu.",
+    "en": "The dark elf Malekith conquers the Ten Realms one by one and finally attacks Midgard – Earth. His armies of frost giants and dark elves overrun New York and the whole planet. Thor, the Avengers, Spider-Man, the X-Men and heroes across Marvel fight on every continent. In the end Thor forges a new hammer, defeats Malekith and becomes King of Asgard."
+   },
+   "core": [
+    "War of the Realms Vol 1"
+   ]
+  },
+  {
+   "id": "dawn-of-x",
+   "page": "Dawn of X",
+   "year": 2019,
+   "title": {
+    "cs": "Úsvit X (Krakoa)",
+    "en": "Dawn of X (Krakoa)"
+   },
+   "lore": {
+    "cs": "Profesor X a Magneto založí na živém ostrově Krakoa samostatný stát mutantů. Krakoa nabízí světu zázračné léky výměnou za uznání, mutanti přijmou společné zákony a díky „Pěti“ mutantům dokážou zemřelé vzkřísit. Začíná nová éra X-Men, kterou nastartovaly řady House of X a Powers of X Jonathana Hickmana. Dawn of X je první vlna komiksů z tohoto období.",
+    "en": "Professor X and Magneto found an independent mutant nation on the living island of Krakoa. Krakoa offers the world miracle drugs in exchange for recognition, mutants adopt shared laws and thanks to \"The Five\" they can resurrect the dead. A new X-Men era begins, launched by Jonathan Hickman's House of X and Powers of X. Dawn of X is the first wave of comics in this period."
+   },
+   "core": [
+    "X-Men Vol 5"
+   ]
+  },
+  {
+   "id": "king-in-black",
+   "page": "King in Black (Event)",
+   "year": 2020,
+   "title": {
+    "cs": "Černý král",
+    "en": "King in Black"
+   },
+   "lore": {
+    "cs": "Knull, prastarý bůh symbiontů a stvořitel jejich rasy, dorazí na Zemi a obalí ji obří kopulí z temné hmoty. Hrdiny jeden po druhém ovládá skrze symbionty. Eddie Brock, Venom, se mu postaví, zemře a znovu se vrátí jako nový „Král v černém“. Spolu s požehnáním boha Enigma Force porazí Knulla a stane se vládcem symbiontů.",
+    "en": "Knull, the ancient god of the symbiotes and creator of their race, arrives on Earth and encases it in a giant dome of darkness. He takes control of heroes one by one through the symbiotes. Eddie Brock, Venom, stands against him, dies and returns as the new \"King in Black\". Empowered by the Enigma Force he defeats Knull and becomes ruler of the symbiotes."
+   },
+   "core": [
+    "King in Black Vol 1"
+   ]
+  }
+ ],
+ "dc": [
+  {
+   "id": "crisis-on-infinite-earths",
+   "page": "Crisis on Infinite Earths",
+   "year": 1985,
+   "title": {
+    "cs": "Krize na nekonečných Zemích",
+    "en": "Crisis on Infinite Earths"
+   },
+   "lore": {
+    "cs": "Z antihmotového vesmíru se vynoří Anti-Monitor a vlna antihmoty začne pohlcovat jeden paralelní svět za druhým. Monitor shromáždí hrdiny z mnoha Zemí, aby zachránili, co se dá. V boji zemřou Supergirl (Kara Zor-El) a Flash (Barry Allen), který se obětuje, aby zničil Anti-Monitorovo dělo. Na konci z multivesmíru zbude jediná Země – nová, sjednocená historie DC. Nejdůležitější crossover v dějinách DC (Marv Wolfman, George Pérez).",
+    "en": "The Anti-Monitor emerges from the antimatter universe and a wave of antimatter starts devouring one parallel world after another. The Monitor gathers heroes from many Earths to save what they can. Supergirl (Kara Zor-El) and the Flash (Barry Allen) die – Barry sacrificing himself to destroy the Anti-Monitor's cannon. In the end only one Earth remains – a new, unified DC history. The most important crossover in DC history (Marv Wolfman, George Pérez)."
+   },
+   "core": [
+    "Crisis on Infinite Earths Vol 1"
+   ]
+  },
+  {
+   "id": "a-death-in-the-family",
+   "page": "Batman: A Death in the Family",
+   "year": 1988,
+   "title": {
+    "cs": "Smrt v rodině",
+    "en": "A Death in the Family"
+   },
+   "lore": {
+    "cs": "Druhý Robin, Jason Todd, hledá na Blízkém východě svou biologickou matku. Najde ji, ale ta ho zradí Jokerovi. Joker Jasona brutálně zbije páčidlem a nechá ho zemřít ve výbuchu skladu. O Jasonově osudu tehdy rozhodli čtenáři v telefonickém hlasování. Batman se se smrtí Robina vyrovnává celé roky a Jason se později vrátí jako Red Hood.",
+    "en": "The second Robin, Jason Todd, searches the Middle East for his birth mother. He finds her, but she betrays him to the Joker. The Joker brutally beats Jason with a crowbar and leaves him to die in a warehouse explosion. Readers decided Jason's fate in a phone poll. Batman carries this loss for years, and Jason later returns as the Red Hood."
+   },
+   "core": [
+    "Batman Vol 1"
+   ]
+  },
+  {
+   "id": "death-of-superman",
+   "page": "Death of Superman",
+   "year": 1992,
+   "title": {
+    "cs": "Smrt Supermana",
+    "en": "The Death of Superman"
+   },
+   "lore": {
+    "cs": "Ze země se vyhrabe neznámé monstrum Doomsday a cestou do Metropolis zničí vše, co mu stojí v cestě, včetně Justice League. Superman se mu postaví v ulicích města a v posledním souboji oba padnou mrtví. Smrt Supermana se dostala do zpráv po celém světě. Následovaly příběhy Funeral for a Friend a Reign of the Supermen, ve kterých se Superman nakonec vrátí.",
+    "en": "The unknown monster Doomsday claws his way out of the ground and smashes everything on his path to Metropolis, including the Justice League. Superman confronts him in the city streets and in the final blow both fall dead. The death of Superman made headlines worldwide. It was followed by Funeral for a Friend and Reign of the Supermen, in which Superman eventually returns."
+   },
+   "core": []
+  },
+  {
+   "id": "knightfall",
+   "page": "Batman: Knightfall",
+   "year": 1993,
+   "title": {
+    "cs": "Pád rytíře",
+    "en": "Knightfall"
+   },
+   "lore": {
+    "cs": "Bane vyhodí do povětří Arkham a vypustí všechny Batmanovy nepřátele. Vyčerpaný Batman je měsíce honí, až ho Bane počká v Batcave a v souboji mu zlomí páteř. Bruce Wayne předá plášť Jean-Paulu Valleymu (Azrael), který se ale stává čím dál brutálnějším. Bruce se po uzdravení vrací a v příbězích Knightquest a KnightsEnd si svůj plášť bere zpět.",
+    "en": "Bane blows open Arkham and frees all of Batman's enemies. An exhausted Batman hunts them for months until Bane waits for him in the Batcave and breaks his back. Bruce Wayne hands the cowl to Jean-Paul Valley (Azrael), who grows ever more brutal. After recovering, Bruce returns and in Knightquest and KnightsEnd takes his mantle back."
+   },
+   "core": [
+    "Batman Vol 1",
+    "Detective Comics Vol 1"
+   ]
+  },
+  {
+   "id": "zero-hour",
+   "page": "Zero Hour",
+   "year": 1994,
+   "title": {
+    "cs": "Nulová hodina",
+    "en": "Zero Hour"
+   },
+   "lore": {
+    "cs": "Čas se začne hroutit – minulost i budoucnost mizí a různé verze hrdinů se potkávají. Za krizí stojí Hal Jordan, bývalý Green Lantern, který se po zničení svého rodného Coast City stal Parallaxem a chce vesmír stvořit znovu a „lépe“. Hrdiny vedou Hawkman a Waverider. Na konci se zrodí nová časová osa a DC vydá čísla #0 se znovu vyprávěnými původy postav.",
+    "en": "Time starts to collapse – past and future vanish and different versions of heroes meet. Behind the crisis is Hal Jordan, the former Green Lantern, who became Parallax after the destruction of his home Coast City and wants to remake the universe \"better\". The heroes are led by Hawkman and Waverider. A new timeline is born and DC publishes #0 issues retelling the characters' origins."
+   },
+   "core": [
+    "Zero Hour: Crisis in Time Vol 1"
+   ]
+  },
+  {
+   "id": "the-final-night",
+   "page": "The Final Night",
+   "year": 1996,
+   "title": {
+    "cs": "Poslední noc",
+    "en": "The Final Night"
+   },
+   "lore": {
+    "cs": "Pojídač sluncí, kosmická entita, pohltí naše Slunce a Země začne zamrzat. Hrdiny i padouchy spojí boj o přežití celé planety. Všechny pokusy selžou, dokud se neobětuje Hal Jordan – Parallax: pohltí Pojídače sluncí, Slunce znovu zapálí a tím zemře. Příběh je Halovým vykoupením za události Zero Hour.",
+    "en": "The Sun-Eater, a cosmic entity, devours our Sun and Earth begins to freeze. Heroes and villains unite to save the planet. Every attempt fails until Hal Jordan – Parallax – sacrifices himself: he absorbs the Sun-Eater, reignites the Sun and dies. The story is Hal's redemption for Zero Hour."
+   },
+   "core": [
+    "The Final Night Vol 1"
+   ]
+  },
+  {
+   "id": "dc-one-million",
+   "page": "DC One Million",
+   "year": 1998,
+   "title": {
+    "cs": "DC One Million",
+    "en": "DC One Million"
+   },
+   "lore": {
+    "cs": "V 853. století, kdy by vycházelo číslo 1 000 000 Action Comics, žije Justice Legion A – hrdinové budoucnosti, kteří převzali odkaz dnešní Justice League. Přiletí do naší doby oslavit návrat původního Supermana, ale padouch Vandal Savage a superpočítač Solaris rozpoutají v obou časech katastrofu. Celé DC tehdy vydalo čísla #1 000 000.",
+    "en": "In the 853rd century, when Action Comics would reach issue #1,000,000, lives Justice Legion A – the heroes of the future who carry on the legacy of today's Justice League. They travel to our time to celebrate the return of the original Superman, but Vandal Savage and the tyrant sun Solaris unleash disaster in both eras. All of DC published #1,000,000 issues."
+   },
+   "core": [
+    "DC One Million Vol 1"
+   ]
+  },
+  {
+   "id": "identity-crisis",
+   "page": "Identity Crisis",
+   "year": 2004,
+   "title": {
+    "cs": "Krize identity",
+    "en": "Identity Crisis"
+   },
+   "lore": {
+    "cs": "Sue Dibny, manželka Elongated Mana, je zavražděna. Pátrání po vrahovi odhalí temné tajemství Justice League: kdysi Zatanna magicky upravila mysl Doktora Lighta poté, co Sue znásilnil – a vymazala vzpomínky i Batmanovi. Důvěra mezi hrdiny se rozpadne. Vrahem se nakonec ukáže Jean Loring, bývalá žena Atoma. Temná detektivka Brada Meltzera.",
+    "en": "Sue Dibny, wife of the Elongated Man, is murdered. The hunt for the killer reveals the Justice League's dark secret: years ago Zatanna magically altered Doctor Light's mind after he assaulted Sue – and also wiped Batman's memory. Trust between the heroes shatters. The killer turns out to be Jean Loring, the Atom's ex-wife. A dark mystery by Brad Meltzer."
+   },
+   "core": [
+    "Identity Crisis Vol 1"
+   ]
+  },
+  {
+   "id": "infinite-crisis",
+   "page": "Infinite Crisis",
+   "year": 2005,
+   "title": {
+    "cs": "Nekonečná krize",
+    "en": "Infinite Crisis"
+   },
+   "lore": {
+    "cs": "Přeživší z původní Krize – Superman ze Země 2, Alexander Luthor a Superboy-Prime – se vrátí z ráje, ve kterém byli uvězněni. Jsou zklamaní z temného světa DC a chtějí vrátit „lepší“ Zemi. Mezitím se Trojice (Superman, Batman, Wonder Woman) rozhádá, satelit Brother Eye ovládne armádu OMAC a válka zasáhne celý vesmír. Na konci vznikne nový multivesmír.",
+    "en": "Survivors of the original Crisis – Earth-Two's Superman, Alexander Luthor and Superboy-Prime – return from the paradise where they were trapped. Disillusioned with the dark DC world, they want to restore a \"better\" Earth. Meanwhile the Trinity (Superman, Batman, Wonder Woman) falls apart, the Brother Eye satellite unleashes the OMAC army and war engulfs the universe. A new multiverse emerges at the end."
+   },
+   "core": [
+    "Infinite Crisis Vol 1"
+   ]
+  },
+  {
+   "id": "52",
+   "page": "52",
+   "year": 2006,
+   "title": {
+    "cs": "52",
+    "en": "52"
+   },
+   "lore": {
+    "cs": "Po Infinite Crisis zmizí Superman, Batman i Wonder Woman na celý rok. Týdeník o 52 číslech vypráví, co se děje mezitím: Booster Gold se snaží stát slavným, Renee Montoya se stává novou Question, Black Adam založí rodinu a rozpoutá válku a Steel bojuje s Lexem Luthorem. Komiks vycházel každý týden v reálném čase a obnovil 52 paralelních světů.",
+    "en": "After Infinite Crisis, Superman, Batman and Wonder Woman vanish for a year. This 52-issue weekly series shows what happens meanwhile: Booster Gold chases fame, Renee Montoya becomes the new Question, Black Adam starts a family and a war, and Steel fights Lex Luthor. Released weekly in real time, it restored 52 parallel worlds."
+   },
+   "core": [
+    "52 Vol 1"
+   ],
+   "full": [
+    "52 Vol 1"
+   ]
+  },
+  {
+   "id": "sinestro-corps-war",
+   "page": "Sinestro Corps War",
+   "year": 2007,
+   "title": {
+    "cs": "Válka Sinestrova sboru",
+    "en": "Sinestro Corps War"
+   },
+   "lore": {
+    "cs": "Bývalý Green Lantern Sinestro založí vlastní sbor se žlutými prsteny, které čerpají sílu ze strachu. Se Superboy-Primem, Anti-Monitorem a Cyborg-Supermanem zaútočí na Oa i na Zemi. Green Lantern Corps musí poprvé dovolit svým členům zabíjet. Geoff Johns tím odstartoval velkou ságu o barevných spektrech světla, která vyvrcholila v Blackest Night.",
+    "en": "Former Green Lantern Sinestro founds his own corps with yellow rings powered by fear. With Superboy-Prime, the Anti-Monitor and the Cyborg Superman he attacks Oa and Earth. The Green Lantern Corps must for the first time allow its members to use lethal force. Geoff Johns launched the great emotional-spectrum saga that culminated in Blackest Night."
+   },
+   "core": [
+    "Green Lantern Vol 4",
+    "Green Lantern Corps Vol 2"
+   ]
+  },
+  {
+   "id": "final-crisis",
+   "page": "Final Crisis",
+   "year": 2008,
+   "title": {
+    "cs": "Poslední krize",
+    "en": "Final Crisis"
+   },
+   "lore": {
+    "cs": "Temní Noví bohové v čele s Darkseidem se znovu zrodí v tělech lidí na Zemi. Darkseid pomocí Rovnice anti-života zotročí většinu lidstva. Batman Darkseida zasáhne kulkou z Radionu, ale Omega paprsek ho pošle do minulosti, a Superman nakonec vesmír zachrání silou Miracle Machine. Komplikovaný, mýtický příběh Granta Morrisona.",
+    "en": "The evil New Gods, led by Darkseid, are reborn in human bodies on Earth. Using the Anti-Life Equation Darkseid enslaves most of humanity. Batman shoots Darkseid with a Radion bullet but is hit by the Omega Beams and sent into the past, and Superman finally saves the universe with the Miracle Machine. A complex, mythic story by Grant Morrison."
+   },
+   "core": [
+    "Final Crisis Vol 1"
+   ]
+  },
+  {
+   "id": "blackest-night",
+   "page": "Blackest Night",
+   "year": 2009,
+   "title": {
+    "cs": "Nejčernější noc",
+    "en": "Blackest Night"
+   },
+   "lore": {
+    "cs": "Nekron, pán smrti, pošle černé prsteny ke všem mrtvým hrdinům a padouchům a ti povstanou jako Black Lanterns – živí mrtví, kteří se živí emocemi. Green Lanterns musí spojit síly se všemi barevnými sbory, i se Sinestrem. Na vrcholu se zrodí White Lantern a bílé světlo života vrátí některé hrdiny z mrtvých (Aquaman, Martian Manhunter, Hawkman…).",
+    "en": "Nekron, lord of death, sends black rings to every dead hero and villain and they rise as Black Lanterns – undead who feed on emotions. The Green Lanterns must unite with every colored corps, even Sinestro's. At the climax a White Lantern rises and the white light of life brings some heroes back (Aquaman, Martian Manhunter, Hawkman…)."
+   },
+   "core": [
+    "Blackest Night Vol 1"
+   ]
+  },
+  {
+   "id": "flashpoint",
+   "page": "Flash: Flashpoint",
+   "year": 2011,
+   "title": {
+    "cs": "Flashpoint",
+    "en": "Flashpoint"
+   },
+   "lore": {
+    "cs": "Flash (Barry Allen) se probudí ve světě, kde nemá schopnosti, jeho matka žije, Batmanem je Thomas Wayne a Aquaman s Wonder Woman vedou válku, která ničí Evropu. Barry zjistí, že tuto realitu způsobil on sám, když se vrátil v čase zachránit matku. Aby svět opravil, musí ji nechat zemřít. Výsledkem byl restart celého DC – The New 52.",
+    "en": "The Flash (Barry Allen) wakes up in a world where he has no powers, his mother is alive, Thomas Wayne is Batman and Aquaman and Wonder Woman wage a war that is destroying Europe. Barry learns he caused this reality himself by going back in time to save his mother. To fix the world he must let her die. The result was a relaunch of all of DC – The New 52."
+   },
+   "core": [
+    "Flashpoint Vol 2"
+   ]
+  },
+  {
+   "id": "forever-evil",
+   "page": "Forever Evil",
+   "year": 2013,
+   "title": {
+    "cs": "Navždy zlo",
+    "en": "Forever Evil"
+   },
+   "lore": {
+    "cs": "Crime Syndicate, zlé verze Justice League ze Země 3, dorazí na naši Zemi, zdánlivě zabije Justice League a vyhlásí vládu zločinu. Jedinými, kdo se mu může postavit, jsou padouši – Lex Luthor sestaví vlastní tým (Black Adam, Captain Cold, Sinestro, Bizarro…) a s Batmanem a Catwoman Syndikát porazí. Luthor se tak z padoucha stane veřejným hrdinou.",
+    "en": "The Crime Syndicate, evil counterparts of the Justice League from Earth-3, arrive on our Earth, seemingly kill the Justice League and declare the rule of crime. Only villains can stand against them – Lex Luthor forms his own team (Black Adam, Captain Cold, Sinestro, Bizarro…) and with Batman and Catwoman defeats the Syndicate. Luthor goes from villain to public hero."
+   },
+   "core": [
+    "Forever Evil Vol 1"
+   ]
+  },
+  {
+   "id": "darkseid-war",
+   "page": "Justice League: The Darkseid War",
+   "year": 2015,
+   "title": {
+    "cs": "Válka s Darkseidem",
+    "en": "The Darkseid War"
+   },
+   "lore": {
+    "cs": "Anti-Monitor a Darkseid, dvě nejmocnější bytosti DC, se střetnou ve válce, do níž je zatažena Justice League. Darkseid padne a členové Ligy se nedobrovolně stanou bohy: Batman sedí na Mobius Chairu a zná odpověď na každou otázku, Superman je bohem síly a Flash bohem smrti. Příběh Geoffa Johnse uzavřel éru The New 52.",
+    "en": "The Anti-Monitor and Darkseid, two of DC's mightiest beings, clash in a war that drags in the Justice League. Darkseid falls and League members unwillingly become gods: Batman sits on the Mobius Chair knowing the answer to every question, Superman becomes the god of strength and the Flash the god of death. Geoff Johns' story closed the New 52 era."
+   },
+   "core": [
+    "Justice League Vol 2"
+   ]
+  },
+  {
+   "id": "dc-rebirth",
+   "page": "DC Rebirth",
+   "year": 2016,
+   "title": {
+    "cs": "DC Rebirth (Znovuzrození)",
+    "en": "DC Rebirth"
+   },
+   "lore": {
+    "cs": "Wally West, ztracený v Speed Force od restartu New 52, se snaží vrátit do světa, který na něj zapomněl. Odhalí, že někdo ukradl hrdinům deset let života a vztahů. Stopy vedou k Doktoru Manhattanovi z Watchmen. Rebirth vrátil DC naději a klasické postavy; tajemství Doktora Manhattana se vyřeší v řadě Doomsday Clock.",
+    "en": "Wally West, lost in the Speed Force since the New 52 relaunch, tries to return to a world that has forgotten him. He reveals that someone stole ten years of the heroes' lives and relationships. The clues lead to Doctor Manhattan of Watchmen. Rebirth brought hope and classic characters back to DC; Doctor Manhattan's mystery is resolved in Doomsday Clock."
+   },
+   "core": []
+  },
+  {
+   "id": "dark-nights-metal",
+   "page": "Dark Nights: Metal",
+   "year": 2017,
+   "title": {
+    "cs": "Temné noci: Metal",
+    "en": "Dark Nights: Metal"
+   },
+   "lore": {
+    "cs": "Batman odhalí tajemství kovu Nth Metal a otevře bránu do Temného multivesmíru, noční můry pod tím naším. Vynoří se z ní Barbatos a Temní rytíři – zlé verze Batmana z jiných světů, mezi nimi The Batman Who Laughs. Ovládnou Zemi a Justice League musí najít nejsilnější kov vesmíru, aby je zastavila. Výpravný příběh Scotta Snydera a Grega Capulla.",
+    "en": "Batman uncovers the secret of Nth Metal and opens a gateway to the Dark Multiverse, a nightmare beneath our own. Barbatos and the Dark Knights emerge – evil Batmen from other worlds, including The Batman Who Laughs. They conquer Earth and the Justice League must find the universe's strongest metal to stop them. An epic by Scott Snyder and Greg Capullo."
+   },
+   "core": [
+    "Dark Nights: Metal Vol 1"
+   ]
+  },
+  {
+   "id": "dark-nights-death-metal",
+   "page": "Dark Nights: Death Metal",
+   "year": 2020,
+   "title": {
+    "cs": "Temné noci: Death Metal",
+    "en": "Dark Nights: Death Metal"
+   },
+   "lore": {
+    "cs": "Perpetua, matka multivesmíru, a Batman Who Laughs přetvořili Zemi v pekelný svět, kde zbyla jen hrstka hrdinů. Wonder Woman vede poslední vzdor. Batman Who Laughs je poražen, ale objeví se Darkest Knight – Batman z Temného multivesmíru s mocí Doktora Manhattana – a Wonder Woman se v závěru zrodí jako bohyně, která obnoví multivesmír – vznikne Omniverse, kde platí všechny dějiny DC.",
+    "en": "Perpetua, mother of the multiverse, and the Batman Who Laughs have turned Earth into a hellish world with only a handful of heroes left. Wonder Woman leads the last stand. The Batman Who Laughs falls, but the Darkest Knight rises – a Dark Multiverse Batman with Doctor Manhattan's power – and in the end Wonder Woman ascends as a goddess and restores the multiverse – creating the Omniverse where all of DC history counts."
+   },
+   "core": [
+    "Dark Nights: Death Metal Vol 1"
+   ]
+  },
+  {
+   "id": "infinite-frontier",
+   "page": "Infinite Frontier",
+   "year": 2021,
+   "title": {
+    "cs": "Nekonečná hranice",
+    "en": "Infinite Frontier"
+   },
+   "lore": {
+    "cs": "Po Death Metal se vrátí všechny verze multivesmíru a hranice mezi světy se otevřou. Alan Scott, Obsidian, Roy Harper a další postavy se vracejí z mrtvých či zapomnění. Darkseid tajně plánuje převzít celý Omniverse a Justice Incarnate, tým hrdinů z různých Zemí, pátrá po tom, co stojí za návratem ztracených postav. Příběh připravil půdu pro Dark Crisis.",
+    "en": "After Death Metal every version of the multiverse returns and the borders between worlds open. Alan Scott, Obsidian, Roy Harper and others come back from death or oblivion. Darkseid secretly plots to take over the whole Omniverse, while Justice Incarnate, a team of heroes from different Earths, investigates what lies behind the lost characters' return. The story set the stage for Dark Crisis."
+   },
+   "core": [
+    "Infinite Frontier Vol 1"
+   ]
+  },
+  {
+   "id": "dark-crisis",
+   "page": "Dark Crisis",
+   "year": 2022,
+   "title": {
+    "cs": "Temná krize",
+    "en": "Dark Crisis"
+   },
+   "lore": {
+    "cs": "Pariah, který kdysi přihlížel zániku multivesmíru, se spojí s Great Darkness a zdánlivě zabije Justice League. Svět zůstane bez největších hrdinů a jejich místo musí zaujmout nová generace – Nightwing, Jon Kent (Superman) a Wally West. Ukáže se, že členové Ligy žijí uvězněni v ideálních světech. Po vítězství se Liga vrátí a začíná éra Dawn of DC.",
+    "en": "Pariah, who once witnessed the death of the multiverse, joins the Great Darkness and seemingly kills the Justice League. The world is left without its greatest heroes and a new generation must step up – Nightwing, Jon Kent (Superman) and Wally West. It turns out the League members are trapped in perfect worlds. After the victory the League returns and the Dawn of DC era begins."
+   },
+   "core": [
+    "Dark Crisis on Infinite Earths Vol 1"
+   ]
+  }
+ ]
+}

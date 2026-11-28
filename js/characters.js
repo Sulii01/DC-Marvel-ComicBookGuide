@@ -1,4 +1,4 @@
-import { getUniverse, loadAll, UNIVERSES, ALIGNMENT, el, setImage, initials, nameOf } from './data.js';
+import { getUniverse, loadAll, ALIGNMENT, el, setImage, initials, nameOf } from './data.js';
 import { t, lang } from './i18n.js';
 
 const u = getUniverse();
@@ -7,10 +7,6 @@ if (!u) location.replace('index.html');
 document.body.classList.add(u.key);
 document.title = `${t('u.characters', { u: u.label })} – Comic Book Guide`;
 document.getElementById('title').textContent = t('u.characters', { u: u.label });
-const other = u.key === 'marvel' ? UNIVERSES.dc : UNIVERSES.marvel;
-document.getElementById('switch').append(
-  `${t('u.switch')} `, el('a', { href: `universe.html?u=${other.key}`, text: other.label })
-);
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -20,11 +16,8 @@ $('align').value = params.get('align') || '';
 
 let characters = [];
 
-// Výška horní lišty – filtr se ukotví těsně pod ni
+// Výška horní lišty (nastavuje js/nav.js) – filtr se ukotví těsně pod ni
 const topbarH = () => document.querySelector('.topbar')?.offsetHeight || 0;
-const setTopbarVar = () => document.documentElement.style.setProperty('--topbar-h', `${topbarH()}px`);
-setTopbarVar();
-addEventListener('resize', setTopbarVar);
 const collator = new Intl.Collator(lang, { sensitivity: 'base', numeric: true });
 
 function sorted(list, mode) {

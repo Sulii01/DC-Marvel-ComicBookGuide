@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- obrázky z Fandomu (static.wikia.nocookie.net) se s cizím referrerem nenačtou -->
+  <meta name="referrer" content="no-referrer">
+  <title>Událost – Comic Book Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar"></header>
+  <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+  <main class="wrap">
+    <div id="state" class="state" data-i18n="ev.loadingOne">Načítám událost…</div>
+    <article id="content" hidden>
+      <div class="hero-layout">
+        <figure class="full-image">
+          <div class="frame backdrop"><img id="cover" alt=""></div>
+          <figcaption class="credit" id="credit"></figcaption>
+        </figure>
+        <div>
+          <div class="char-title">
+            <p class="kicker" id="kicker"></p>
+            <h1 id="name"></h1>
+            <div class="real" id="sub"></div>
+          </div>
+          <section class="panel">
+            <h2 data-i18n="ev.lore">O čem událost je</h2>
+            <div class="bio" id="lore"></div>
+          </section>
+          <section class="panel">
+            <h2 data-i18n="ev.detail">Podrobný děj</h2>
+            <div class="bio" id="detail"><p class="state" data-i18n="ev.loadingDetail">Načítám podrobný děj z Fandomu…</p></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h2 data-i18n="ev.comics">Komiksy události</h2>
+        <div class="seg" id="filter" role="group">
+          <button type="button" data-f="all" aria-pressed="true" data-i18n="ev.all">Vše</button>
+          <button type="button" data-f="main" aria-pressed="false" data-i18n="ev.main">Hlavní série</button>
+          <button type="button" data-f="tie" aria-pressed="false" data-i18n="ev.ties">Navazující sešity</button>
+        </div>
+        <ul class="comics" id="comics"></ul>
+        <p class="source" id="comics-source"></p>
+      </section>
+    </article>
+  </main>
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/event.js"></script>
+</body>
+</html>

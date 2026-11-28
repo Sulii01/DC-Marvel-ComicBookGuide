@@ -3,20 +3,30 @@
 Neoficiální fanouškovský průvodce postavami Marvelu a DC. Čistě statický web (HTML + CSS + JS), bez buildu.
 
 ## Stránky
+Všechny stránky mají stejnou horní lištu (`js/nav.js`) převzatou z původní verze webu: jméno vlevo, vpravo logo univerza, Postavy, Hlavní události, přepnutí na druhé univerzum a CZ/EN.
+
 - `index.html` – výběr univerza kliknutím na logo Marvel / DC
-- `universe.html?u=marvel|dc` – mřížka „hlav“ postav se jménem nad obrázkem; hledání, řazení A→Z, Z→A, od nejnovějších, od nejstarších (podle roku prvního výskytu) a filtr hrdina / záporák / antihrdina
-- `character.html?u=…&id=…` – detail postavy: obrázek celé postavy, origin story, specifikace, schopnosti, vzhled a na konci seznam komiksů
+- `universe.html?u=marvel|dc` – co je Marvel / DC: historie vydavatelství (`data/about.json`), základní fakta a rozcestník na postavy a hlavní události
+- `characters.html?u=…` – mřížka „hlav“ postav se jménem nad obrázkem; hledání, řazení A→Z, Z→A, od nejnovějších, od nejstarších a filtr hrdina / záporák / antihrdina
+- `character.html?u=…&id=…` – detail postavy: obrázek celé postavy, příběh, specifikace, schopnosti, vzhled, komiksy, seriály a filmy
+- `events.html?u=…` – hlavní události (crossovery) univerza
+- `event.html?u=…&id=…` – detail události: vlastní shrnutí příběhu, podrobný děj z Fandomu a seznam komiksů s obálkami (hlavní série / navazující sešity)
 
 ## Zdroje dat
-Databáze postav je uložená v `data/marvel.json` a `data/dc.json`. Vytváří ji skript:
+Data se vytváří skripty (v tomto pořadí):
 
 ```bash
-python3 scripts/build_data.py
+python3 scripts/build_data.py        # Wikidata + filmy/seriály + čeština -> data/base/
+python3 scripts/fetch_official.py    # oficiální ikony hlav z dc.com -> data/official/dc.json
+python3 scripts/build_fandom.py      # všechny postavy z Fandomu s aspoň 10 výskyty -> data/<u>.json + data/<u>/NN.json
+python3 scripts/build_events.py      # hlavní události podle scripts/events.json -> data/events/<u>.json
 ```
 
-- **Wikidata** (CC0): seznam všech postav, které mají v Wikidatech univerzum Marvel (Earth-616) nebo DC Universe, včetně jmen, přezdívek, tvůrců, týmů, příbuzných, nepřátel, schopností a prvního výskytu.
-- **Wikipedie**: obrázek z infoboxu a kategorie, ze kterých se určuje hrdina / záporák / antihrdina. Origin story, větší obrázek a seznam komiksů s obálkami si stránka postavy načítá živě z článku, vždy s odkazem na zdroj (CC BY-SA 4.0).
-- **Superhero API** (akabab): statistiky schopností a výška/váha, kde existují.
+- **Marvel Database a DC Database (Fandom, CC BY-SA)**: postavy hlavních realit, údaje z infoboxů, obrázky, komiksy a podrobný děj (načítá se živě, vždy s odkazem na zdroj).
+- **dc.com**: oficiální čtvercové ikony hlav postav DC (stejné jako v původní verzi webu). marvel.com automatické stahování blokuje, Marvel proto používá obrázky z Fandomu.
+- **Wikidata** (CC0) a **Wikipedie**: základ databáze, filmy a seriály, plakáty.
+- **Superhero API** (akabab): statistiky schopností, kde existují.
+- Shrnutí událostí a texty o historii Marvelu a DC jsou vlastní (`scripts/events.json`, `data/about.json`).
 
 ## Vlastní obrázky postav
 Ulož obrázek do `assets/characters/` a přidej řádek do `IMAGE_OVERRIDES` v `js/data.js` (klíč je Wikidata ID postavy, je vidět v URL stránky postavy). Batman už je připravený, stačí nahrát `assets/characters/batman.jpg`.

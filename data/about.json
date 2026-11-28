@@ -1,0 +1,134 @@
+{
+  "dc": {
+    "cs": {
+      "title": "Co je to DC?",
+      "lead": "DC Comics je americké komiksové vydavatelství, které spadá pod společnost DC Entertainment, a ta patří společnosti Warner Bros. Discovery. Je domovem Supermana, Batmana, Wonder Woman a dalších ikon, z nichž mnohé vznikly už ve 30. a 40. letech 20. století.",
+      "facts": [
+        ["Založeno", "1934 (jako National Allied Publications)"],
+        ["Sídlo", "Burbank, Kalifornie"],
+        ["Vlastník", "Warner Bros. Discovery"],
+        ["Název", "zkratka série Detective Comics (od 1937)"],
+        ["Hlavní realita", "Prime Earth / New Earth"],
+        ["Nejznámější týmy", "Justice League, Teen Titans, Justice Society, Suicide Squad"]
+      ],
+      "sections": [
+        {"h": "Počátky", "p": [
+          "Počátek DC Comics je v únoru 1934, kdy Malcolm Wheeler-Nicholson začal vydávat New Fun: The Big Comic Magazine #1. Prvním pravým komiksovým sešitem vydavatelství byl New Comics #1 z prosince 1935. Série byla roku 1937 přejmenována na New Adventure Comics a roku 1938 na Adventure Comics.",
+          "V březnu 1937 začala vycházet série Detective Comics, ve které se v květnu 1939 poprvé objevil Batman (Detective Comics #27). Už v červnu 1938 vyšlo Action Comics #1 se Supermanem, kterého vytvořili Jerry Siegel a Joe Shuster – tento sešit odstartoval celý žánr superhrdinů. Vydavatelství se v té době přejmenovalo na Detective Comics, Inc. a právě odtud pochází zkratka DC."
+        ]},
+        {"h": "Zlatý věk (1938–1956)", "p": [
+          "Po Supermanovi a Batmanovi přišly další postavy: Wonder Woman (1941), první Flash Jay Garrick, Green Lantern Alan Scott, Hawkman a Aquaman. Vznikl i první superhrdinský tým vůbec – Justice Society of America (1940).",
+          "Detective Comics se stal součástí National Periodical Publications. V rané éře často soudně bojoval proti plagiátorství, zejména kvůli Supermanovi (např. postava Wonder Man od Fox Comics). Soud se vedl i o postavu Captain Marvel od Fawcett Comics; Fawcett ustoupil a roku 1953 přestal komiks vydávat. DC později práva na postavu odkoupilo a v 70. letech ho začalo vydávat v sešitu Shazam!. Během poválečného útlumu se DC soustředilo i na sci-fi, westernové, romantické a humorné komiksy, ale Action Comics i Detective Comics vycházely dál."
+        ]},
+        {"h": "Stříbrný věk (1956–1970)", "p": [
+          "Roku 1956 představil Showcase #4 nového Flashe – Barryho Allena – a tím začal stříbrný věk. Následoval nový Green Lantern Hal Jordan, Atom a Hawkman s vědeckofantastickými původy. Roku 1960 vznikla Justice League of America.",
+          "Příběh Flash of Two Worlds (1961) zavedl paralelní světy: hrdinové zlatého věku žijí na Zemi 2, ti noví na Zemi 1. Tak vznikl multivesmír DC, který později vyústil v řadu „Krizí“."
+        ]},
+        {"h": "Krize a moderní éra", "p": [
+          "Crisis on Infinite Earths (1985) multivesmír zničila a sloučila do jediné Země. Následovaly přelomové komiksy, které změnily vnímání žánru – The Dark Knight Returns a Batman: Year One Franka Millera, Watchmen Alana Moorea a Davea Gibbonse nebo The Killing Joke. Pro dospělé čtenáře vznikl label Vertigo (Sandman Neila Gaimana).",
+          "Další velké restarty přinesly Zero Hour (1994), Infinite Crisis (2005), Flashpoint a The New 52 (2011), DC Rebirth (2016) a Infinite Frontier (2021). DC dnes vydává i alternativní linie, např. DC Black Label nebo Absolute Universe (2024)."
+        ]},
+        {"h": "Film a televize", "p": [
+          "Postavy DC se na plátno dostaly už ve 40. letech v seriálech o Supermanovi a Batmanovi. Přelomové byly filmy Superman (1978) s Christopherem Reevem, Batman Tima Burtona (1989) a trilogie Temný rytíř Christophera Nolana. Následovalo propojené DC Extended Universe (Man of Steel, Wonder Woman, Aquaman) a od roku 2025 nové DC Universe pod vedením Jamese Gunna a Petera Safrana.",
+          "V televizi vznikly kultovní animované seriály Batman: The Animated Series a Justice League a hrané seriály Arrowverse (Arrow, The Flash, Supergirl)."
+        ]}
+      ]
+    },
+    "en": {
+      "title": "What is DC?",
+      "lead": "DC Comics is an American comic book publisher, part of DC Entertainment, which belongs to Warner Bros. Discovery. It is the home of Superman, Batman, Wonder Woman and other icons, many of them created as early as the 1930s and 1940s.",
+      "facts": [
+        ["Founded", "1934 (as National Allied Publications)"],
+        ["Headquarters", "Burbank, California"],
+        ["Owner", "Warner Bros. Discovery"],
+        ["Name", "from the series Detective Comics (since 1937)"],
+        ["Main reality", "Prime Earth / New Earth"],
+        ["Best-known teams", "Justice League, Teen Titans, Justice Society, Suicide Squad"]
+      ],
+      "sections": [
+        {"h": "Beginnings", "p": [
+          "DC Comics began in February 1934, when Malcolm Wheeler-Nicholson started publishing New Fun: The Big Comic Magazine #1. Its first true comic book was New Comics #1 in December 1935, renamed New Adventure Comics in 1937 and Adventure Comics in 1938.",
+          "Detective Comics launched in March 1937, and in May 1939 Batman debuted in Detective Comics #27. A year earlier, in June 1938, Action Comics #1 introduced Superman, created by Jerry Siegel and Joe Shuster – the issue that started the whole superhero genre. The company was renamed Detective Comics, Inc., which is where the initials DC come from."
+        ]},
+        {"h": "Golden Age (1938–1956)", "p": [
+          "Superman and Batman were followed by Wonder Woman (1941), the first Flash Jay Garrick, Green Lantern Alan Scott, Hawkman and Aquaman. The very first superhero team, the Justice Society of America, formed in 1940.",
+          "Detective Comics became part of National Periodical Publications and often fought plagiarism in court, especially over Superman (e.g. Fox Comics' Wonder Man). A lawsuit over Fawcett Comics' Captain Marvel ended with Fawcett ceasing publication in 1953; DC later bought the character and revived him in the 1970s as Shazam!. During the post-war slump DC also published science fiction, western, romance and humour comics, while Action Comics and Detective Comics kept going."
+        ]},
+        {"h": "Silver Age (1956–1970)", "p": [
+          "In 1956 Showcase #4 introduced a new Flash, Barry Allen, kicking off the Silver Age. A new Green Lantern (Hal Jordan), the Atom and Hawkman followed with science-fiction origins, and the Justice League of America formed in 1960.",
+          "Flash of Two Worlds (1961) introduced parallel worlds: Golden Age heroes live on Earth-Two, the new ones on Earth-One. This was the birth of the DC multiverse, which later led to a series of \"Crises\"."
+        ]},
+        {"h": "Crises and the modern era", "p": [
+          "Crisis on Infinite Earths (1985) destroyed the multiverse and merged it into a single Earth. Landmark comics followed that changed how the genre was seen – Frank Miller's The Dark Knight Returns and Batman: Year One, Alan Moore and Dave Gibbons' Watchmen and The Killing Joke. The Vertigo imprint was created for mature readers (Neil Gaiman's Sandman).",
+          "Further relaunches came with Zero Hour (1994), Infinite Crisis (2005), Flashpoint and The New 52 (2011), DC Rebirth (2016) and Infinite Frontier (2021). Today DC also publishes alternative lines such as DC Black Label and the Absolute Universe (2024)."
+        ]},
+        {"h": "Film and television", "p": [
+          "DC characters reached the screen as early as the 1940s in Superman and Batman serials. Landmarks include Superman (1978) with Christopher Reeve, Tim Burton's Batman (1989) and Christopher Nolan's Dark Knight trilogy, followed by the connected DC Extended Universe (Man of Steel, Wonder Woman, Aquaman) and, from 2025, the new DC Universe led by James Gunn and Peter Safran.",
+          "Television brought the classic Batman: The Animated Series and Justice League cartoons and the live-action Arrowverse (Arrow, The Flash, Supergirl)."
+        ]}
+      ]
+    }
+  },
+  "marvel": {
+    "cs": {
+      "title": "Co je to Marvel?",
+      "lead": "Marvel Comics je americké komiksové vydavatelství, od roku 2009 součást The Walt Disney Company. Jeho postavy – Spider-Man, X-Men, Avengers, Iron Man nebo Captain America – žijí ve sdíleném světě zvaném Země-616, kde se hrdinové potkávají na ulicích skutečného New Yorku.",
+      "facts": [
+        ["Založeno", "1939 (jako Timely Comics)"],
+        ["Sídlo", "New York"],
+        ["Vlastník", "The Walt Disney Company (od 2009)"],
+        ["Klíčoví tvůrci", "Stan Lee, Jack Kirby, Steve Ditko"],
+        ["Hlavní realita", "Země-616"],
+        ["Nejznámější týmy", "Avengers, X-Men, Fantastická čtyřka, Strážci galaxie"]
+      ],
+      "sections": [
+        {"h": "Timely Comics a zlatý věk", "p": [
+          "Vydavatel pulpových časopisů Martin Goodman založil roku 1939 společnost Timely Comics. Její první sešit Marvel Comics #1 (říjen 1939) představil Human Torche (androida Jima Hammonda) a Namora, vládce Atlantidy.",
+          "V prosinci 1940 vytvořili Joe Simon a Jack Kirby Captaina Americu – na obálce prvního čísla udeřil Adolfa Hitlera ještě předtím, než USA vstoupily do druhé světové války. Po válce zájem o superhrdiny opadl a vydavatelství (v 50. letech zvané Atlas Comics) se věnovalo westernům, romantice, hororu a příběhům o monstrech."
+        ]},
+        {"h": "Marvel Age – 60. léta", "p": [
+          "Roku 1961 vytvořili Stan Lee a Jack Kirby Fantastickou čtyřku a změnili tím žánr: hrdinové Marvelu měli lidské problémy, hádali se, platili nájem a žili ve skutečném New Yorku. Následovali Hulk (1962), Spider-Man Stana Leeho a Steva Ditka (Amazing Fantasy #15, 1962), Thor, Iron Man, Doctor Strange, X-Men a Avengers (1963), Daredevil (1964) a Black Panther (1966).",
+          "Firma se přejmenovala na Marvel Comics a postavy začaly žít v jednom propojeném světě, kde se navzájem potkávají a ovlivňují. Tento „Marvel Method“ a důraz na charakter z Marvelu udělaly největší komiksové vydavatelství."
+        ]},
+        {"h": "Od bronzového věku po bankrot", "p": [
+          "V 70. letech přišly temnější a společensky angažované příběhy – smrt Gwen Stacy (1973), protidrogové příběhy Spider-Mana či Iron Man bojující s alkoholismem. Chris Claremont a John Byrne udělali z X-Men nejprodávanější řadu (Sága Temného Fénixe), Frank Miller proměnil Daredevila. Roku 1984 vyšel první velký crossover Secret Wars.",
+          "V 90. letech zažil trh spekulativní boom a následný krach; Marvel roku 1996 vyhlásil bankrot. Aby se zachránil, prodal filmová práva na Spider-Mana (Sony), X-Men a Fantastickou čtyřku (Fox)."
+        ]},
+        {"h": "Moderní éra", "p": [
+          "Na přelomu tisíciletí přinesl Marvel řadu Ultimate s modernizovanými verzemi hrdinů a velké události jako House of M, Civil War, Secret Invasion a Secret Wars (2015). Vznikly nové postavy jako Miles Morales nebo Kamala Khan (Ms. Marvel). X-Men prožili éru Krakoa (2019–2024).",
+          "Roku 2009 Marvel koupila společnost Disney za 4 miliardy dolarů. Marvel Studios mezitím díky filmu Iron Man (2008) odstartovalo Marvel Cinematic Universe – nejvýdělečnější filmovou sérii historie, jejímž vrcholem byly Avengers: Infinity War a Avengers: Endgame."
+        ]}
+      ]
+    },
+    "en": {
+      "title": "What is Marvel?",
+      "lead": "Marvel Comics is an American comic book publisher, part of The Walt Disney Company since 2009. Its characters – Spider-Man, the X-Men, the Avengers, Iron Man and Captain America – share one world called Earth-616, where heroes walk the streets of a real New York.",
+      "facts": [
+        ["Founded", "1939 (as Timely Comics)"],
+        ["Headquarters", "New York"],
+        ["Owner", "The Walt Disney Company (since 2009)"],
+        ["Key creators", "Stan Lee, Jack Kirby, Steve Ditko"],
+        ["Main reality", "Earth-616"],
+        ["Best-known teams", "Avengers, X-Men, Fantastic Four, Guardians of the Galaxy"]
+      ],
+      "sections": [
+        {"h": "Timely Comics and the Golden Age", "p": [
+          "Pulp magazine publisher Martin Goodman founded Timely Comics in 1939. Its first issue, Marvel Comics #1 (October 1939), introduced the Human Torch (the android Jim Hammond) and Namor, ruler of Atlantis.",
+          "In December 1940 Joe Simon and Jack Kirby created Captain America, who punched Adolf Hitler on the cover of his first issue before the US even entered World War II. After the war superheroes fell out of fashion and the company (called Atlas Comics in the 1950s) turned to westerns, romance, horror and monster stories."
+        ]},
+        {"h": "The Marvel Age – the 1960s", "p": [
+          "In 1961 Stan Lee and Jack Kirby created the Fantastic Four and changed the genre: Marvel heroes had human problems, argued, paid rent and lived in a real New York. They were followed by the Hulk (1962), Stan Lee and Steve Ditko's Spider-Man (Amazing Fantasy #15, 1962), Thor, Iron Man, Doctor Strange, the X-Men and the Avengers (1963), Daredevil (1964) and Black Panther (1966).",
+          "The company became Marvel Comics and its characters began to live in one connected world where they meet and affect each other. This \"Marvel Method\" and its focus on character made Marvel the biggest comic publisher."
+        ]},
+        {"h": "From the Bronze Age to bankruptcy", "p": [
+          "The 1970s brought darker, socially engaged stories – the death of Gwen Stacy (1973), Spider-Man's anti-drug issues and Iron Man's fight with alcoholism. Chris Claremont and John Byrne made the X-Men the best-selling series (The Dark Phoenix Saga) and Frank Miller transformed Daredevil. In 1984 the first big crossover, Secret Wars, was published.",
+          "The 1990s saw a speculator boom and crash; Marvel declared bankruptcy in 1996. To survive it sold the film rights to Spider-Man (Sony), the X-Men and the Fantastic Four (Fox)."
+        ]},
+        {"h": "The modern era", "p": [
+          "Around the turn of the millennium Marvel launched the Ultimate line of modernised heroes and big events such as House of M, Civil War, Secret Invasion and Secret Wars (2015). New characters like Miles Morales and Kamala Khan (Ms. Marvel) appeared, and the X-Men lived through the Krakoa era (2019–2024).",
+          "In 2009 Disney bought Marvel for 4 billion dollars. Meanwhile Marvel Studios launched the Marvel Cinematic Universe with Iron Man (2008) – the highest-grossing film franchise ever, culminating in Avengers: Infinity War and Avengers: Endgame."
+        ]}
+      ]
+    }
+  }
+}

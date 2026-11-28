@@ -1,0 +1,31 @@
+// Stránka univerza: co je Marvel / DC, historie a rozcestník na postavy a hlavní události.
+import { getUniverse, el } from './data.js';
+import { t, lang } from './i18n.js';
+
+const u = getUniverse();
+if (!u) location.replace('index.html');
+document.body.classList.add(u.key);
+
+const $ = id => document.getElementById(id);
+$('tile-characters').href = `characters.html?u=${u.key}`;
+$('tile-events').href = `events.html?u=${u.key}`;
+
+const logo = el('img', { src: `assets/${u.key}-logo.png`, alt: u.label });
+logo.onerror = () => logo.replaceWith(el('span', { class: `logo-text ${u.key}`, text: u.label.toUpperCase() }));
+$('logo').append(logo);
+
+const about = await fetch('data/about.json').then(r => r.json()).catch(() => null);
+const a = about?.[u.key]?.[lang] || about?.[u.key]?.cs;
+if (a) {
+  document.title = `${a.title} – Comic Book Guide`;
+  $('title').textContent = a.title;
+  $('lead').textContent = a.lead;
+  for (const s of a.sections) $('about').append(el('h3', { text: s.h }), ...s.p.map(p => el('p', { text: p })));
+  for (const [k, v] of a.facts) $('facts').append(el('dt', { text: k }), el('dd', { text: v }));
+  $('about').append(el('p', { class: 'source', text: t('hub.source') }));
+}
+
+// počty pro dlaždice
+fetch(`data/events/${u.key}.json`).then(r => r.json()).then(list => {
+  $('tile-events').querySelector('strong').append(el('span', { class: 'hub-count', text: String(list.length) }));
+}).catch(() => {});
