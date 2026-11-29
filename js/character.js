@@ -108,7 +108,8 @@ function renderBase(c) {
   // zbylé anglické hodnoty (povolání, původ, schopnosti…) strojově do češtiny
   if (lang === 'cs') {
     const english = [...document.querySelectorAll('dd.tr, span.tr')]
-      .filter(e => /[a-z]{3}/i.test(e.textContent) && !/[á-žÁ-Ž]/.test(e.textContent));
+      .filter(e => /[a-z]{3}/i.test(e.textContent) &&
+        (!/[á-žÁ-Ž]/.test(e.textContent) || /\b(the|and|of|in|an?|with|at|from|for|human|mutant|formerly)\b/i.test(e.textContent)));
     translateEnglish(english);
   }
 }

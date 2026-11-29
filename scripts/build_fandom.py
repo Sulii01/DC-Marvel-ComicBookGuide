@@ -326,6 +326,9 @@ def shard_of(cid):
 
 
 def write(chars, key):
+    for c in chars:   # chybný český název z Wikidat („Hawkman Hawkman“)
+        if c.get("nameCs") and re.fullmatch(r"(.+) \1", c["nameCs"]):
+            c.pop("nameCs")
     chars.sort(key=lambda c: c["name"].lower())
     index = []
     for c in chars:
