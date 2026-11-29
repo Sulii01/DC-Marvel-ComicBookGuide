@@ -1,5 +1,5 @@
 import { getUniverse, loadOne, ALIGNMENT, overrideFor, clean, el, setImage, nameOf, descOf } from './data.js';
-import { t, tv, lang, loadDictionary, translateEnglish } from './i18n.js';
+import { t, tv, lang, loadDictionary, translateEnglish, translateBox } from './i18n.js';
 import { loadFandomPage, loadAppearances, loadIssueCovers, issueLabel, fandomUrl, splitSections, toSafe, comicCard } from './fandom.js';
 
 const u = getUniverse();
@@ -13,17 +13,18 @@ const WIKI = 'https://en.wikipedia.org/w/api.php';
 const uniLink = () => `characters.html?u=${u.key}`;
 
 function specRows(target, rows) {
-  for (const [label, value] of rows) {
+  for (const [label, value, tr] of rows) {
     const v = clean(value);
     if (!v) continue;
-    target.append(el('dt', { text: label }), el('dd', { text: v }));
+    // tr = volný text, který se v češtině strojově přeloží, pokud zůstal anglicky
+    target.append(el('dt', { text: label }), el('dd', { text: v, class: tr ? 'tr' : null }));
   }
 }
 
-function chipRow(target, label, list) {
+function chipRow(target, label, list, tr = false) {
   if (!list?.length) return;
   target.append(el('dt', { text: label }),
-    el('dd', {}, el('div', { class: 'chips' }, list.map(x => el('span', { text: x })))));
+    el('dd', {}, el('div', { class: 'chips' }, list.map(x => el('span', { text: x, class: tr ? 'tr' : null })))));
 }
 
 function renderBase(c) {
@@ -31,7 +32,7 @@ function renderBase(c) {
   document.title = `${name} – ${u.label} – Comic Book Guide`;
   $('crumbs')?.append(' / ', el('a', { href: uniLink(), text: t('u.characters', { u: u.label }) }), ` / ${name}`);
   $('name').textContent = name;
-  $('real').textContent = c.realName && c.realName !== name ? c.realName : '';
+  $('real').textContent = c.realName && c.realName !== name ? fandomWords(c.realName) : '';
   const desc = descOf(c);
   if (desc) $('real').after(el('p', { class: 'desc', text: desc }));
   else if (lang === 'cs' && c.desc) {
@@ -57,36 +58,36 @@ function renderBase(c) {
   const fx = v => Array.isArray(v) ? v.map(fx).filter(Boolean) : (v ? fandomWords(tv(v) || '') : v);
   const first = c.firstApp || c.firstF;
   specRows($('specs'), [
-    [t('s.realName'), c.realName],
+    [t('s.realName'), fandomWords(c.realName || '')],
     [t('s.currentAlias'), c.alias && c.alias !== name ? c.alias : ''],
-    [t('s.identity'), fx(c.identity)],
+    [t('s.identity'), fx(c.identity), true],
     [t('s.birthplace'), fx(c.birthplace || c.birthplaceF)],
-    [t('s.citizenship'), fx(c.citizenship)],
-    [t('s.universe'), c.universe],
-    [t('s.origin'), fx(c.origin)],
+    [t('s.citizenship'), fx(c.citizenship), true],
+    [t('s.universe'), c.universe, true],
+    [t('s.origin'), fx(c.origin), true],
     [t('s.firstApp'), first ? `${first}${c.year && !String(first).includes(c.year) ? ` (${c.year})` : ''}` : (c.year ? String(c.year) : '')],
     [t('s.publisher'), u.publisher],
     [t('s.creators'), c.creators?.length ? c.creators : c.creatorsF],
-    [t('s.occupation'), fx(c.occupation?.length ? c.occupation : c.occupationF)],
-    [t('s.education'), fx(c.education)],
+    [t('s.occupation'), fx(c.occupation?.length ? c.occupation : c.occupationF), true],
+    [t('s.education'), fx(c.education), true],
     [t('s.base'), fx(c.base)],
-    [t('s.marital'), fx(c.marital)],
+    [t('s.marital'), fx(c.marital), true],
   ]);
   chipRow($('specs'), t('s.aliases'), [...new Set([...(c.aliases || []), ...(c.aliasesF || []), ...(c.nicknames || [])])].slice(0, 30));
   chipRow($('specs'), t('s.teams'), tv(c.teams?.length ? c.teams : c.affiliation));
-  chipRow($('specs'), t('s.abilities'), tv(c.abilities));
+  chipRow($('specs'), t('s.abilities'), tv(c.abilities), true);
   chipRow($('specs'), t('s.relatives'), tv(c.relatives?.length ? c.relatives : c.relativesF));
   chipRow($('specs'), t('s.enemies'), tv(c.enemies));
 
   specRows($('appearance'), [
     [t('s.gender'), fx(c.gender || c.genderF)],
     [t('s.species'), tv(c.species)],
-    [t('s.height'), c.height],
-    [t('s.weight'), c.weight],
+    [t('s.height'), fandomWords(metric(c.height))],
+    [t('s.weight'), fandomWords(metric(c.weight))],
     [t('s.eyes'), fx(c.eyes || c.eyesF)],
     [t('s.hair'), fx(c.hair || c.hairF)],
-    [t('s.skin'), fx(c.skin)],
-    [t('s.features'), c.features],
+    [t('s.skin'), fx(c.skin), true],
+    [t('s.features'), c.features, true],
   ]);
   if (!$('appearance').children.length) $('appearance').closest('.panel').hidden = true;
 
@@ -103,6 +104,13 @@ function renderBase(c) {
 
   $('state').hidden = true;
   $('content').hidden = false;
+
+  // zbylé anglické hodnoty (povolání, původ, schopnosti…) strojově do češtiny
+  if (lang === 'cs') {
+    const english = [...document.querySelectorAll('dd.tr, span.tr')]
+      .filter(e => /[a-z]{3}/i.test(e.textContent) && !/[á-žÁ-Ž]/.test(e.textContent));
+    translateEnglish(english);
+  }
 }
 
 /* ---------------- Wikipedie ---------------- */
@@ -197,7 +205,19 @@ function fandomWords(x) {
   return lang === 'cs' ? String(x).replace(/\bFormerly\b/gi, 'dříve').replace(/\bUnknown\b/gi, 'neznámé')
     .replace(/\bNone\b/g, 'žádné').replace(/\bPublic\b/g, 'veřejná').replace(/\bSecret\b/g, 'tajná')
     .replace(/\bDeceased\b/gi, 'zesnulý').replace(/\bSingle\b/g, 'svobodný/á').replace(/\bMarried\b/g, 'ženatý / vdaná')
-    .replace(/\bWidowed\b/g, 'ovdovělý/á').replace(/\bDivorced\b/g, 'rozvedený/á') : x;
+    .replace(/\bWidowed\b/g, 'ovdovělý/á').replace(/\bDivorced\b/g, 'rozvedený/á')
+    .replace(/\(Birth Name\)/gi, '(rodné jméno)').replace(/\(Legal Name\)/gi, '(občanské jméno)')
+    .replace(/\(in armor\)/gi, '(v brnění)') : x;
+}
+
+// Výška a váha z Fandomu jsou ve stopách a librách – doplnit centimetry a kilogramy
+function metric(v) {
+  if (!v || /\bcm\b|\bkg\b/.test(v)) return v;
+  return String(v)
+    .replace(/(\d+)\s*'\s*(?:(\d+(?:\.\d+)?)\s*(?:"|''|”)?)?/g, (m, ft, inch) =>
+      `${m.trim()} (${Math.round((+ft * 12 + (+inch || 0)) * 2.54)} cm)`)
+    .replace(/(\d+(?:[.,]\d+)?)\s*(lbs?|pounds)\.?/gi, (m, n) => `${m.trim()} (${Math.round(parseFloat(n.replace(',', '')) * 0.4536)} kg)`)
+    .replace(/\(\s*\(/g, '(');
 }
 
 // Údaje z infoboxu Fandomu načtené živě – jen pro postavy, které je v datech ještě nemají
@@ -221,22 +241,9 @@ function addFandomSpecs(c, f) {
 }
 
 // Strojový překlad anglického příběhu do češtiny (vestavěný překladač prohlížeče)
-async function translateStory(origin, story) {
+async function translateStory(origin) {
   if (lang !== 'cs') return;
-  const els = [...origin.querySelectorAll('p, h3, h4, li')].filter(e => !e.classList.contains('source'));
-  const note = el('p', { class: 'source', text: t('c.translating') });
-  origin.prepend(note);
-  const res = await translateEnglish(els);
-  if (res === 'done') { note.textContent = t('c.machine'); return; }
-  const google = el('a', { class: 'btn', target: '_blank', rel: 'noopener',
-    href: `https://translate.google.com/translate?sl=en&tl=cs&u=${encodeURIComponent(story.url)}`, text: t('c.translateGoogle') });
-  if (typeof res === 'function') {
-    const btn = el('button', { class: 'btn', type: 'button', text: t('c.translate') });
-    btn.onclick = async () => { btn.disabled = true; btn.textContent = t('c.translating'); await res().catch(() => {}); note.textContent = t('c.machine'); btn.remove(); google.remove(); };
-    note.replaceChildren(btn, ' ', google);
-  } else {
-    note.replaceChildren(t('c.untranslated'), ' ', google);
-  }
+  translateBox(origin);
 }
 
 // Seznam čísel komiksů z Fandomu – chronologicky, s obálkami, po 48 kusech

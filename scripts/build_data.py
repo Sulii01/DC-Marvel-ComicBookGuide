@@ -788,7 +788,7 @@ def disambiguate(chars):
             elif wiki and base.lower() != c["name"].lower():
                 tag = base
             elif c.get("realName") and c["realName"] != (primary or {}).get("realName"):
-                tag = c["realName"]
+                tag = re.sub(r'\s*"[^"]*"', "", c["realName"]).strip()   # bez přezdívky v uvozovkách
             elif c.get("fandom") and re.sub(r"\s*\([^()]*\)$", "", c["fandom"]).lower() != c["name"].lower():
                 # podle stránky na Fandomu: „Carnage (Symbiote) (Earth-616)“ -> Symbiote, „Extrembiote (Earth-616)“ -> Extrembiote
                 page = re.sub(r"\s*\([^()]*\)$", "", c["fandom"])

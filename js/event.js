@@ -1,6 +1,6 @@
 // Detail hlavní události: vlastní shrnutí příběhu, podrobný děj z Fandomu a seznam komiksů s obálkami.
 import { getUniverse, el } from './data.js';
-import { t, lang, translateEnglish } from './i18n.js';
+import { t, lang, translateBox } from './i18n.js';
 import { loadFandomPage, fandomUrl, issueLabel, splitSections, toSafe, comicCard } from './fandom.js';
 
 const u = getUniverse();
@@ -89,19 +89,7 @@ async function loadDetail(e) {
   box.after(btn);
   btn.after(el('p', { class: 'source' }, `${t('c.source')}: `,
     el('a', { href: fd.url, target: '_blank', rel: 'noopener', text: `${u.label} Fandom – ${fd.title}` }), ' (CC BY-SA 4.0)'));
-  if (lang !== 'cs') return;
-  const els = [...box.querySelectorAll('p, h3, h4, li')];
-  const note = el('p', { class: 'source', text: t('c.translating') });
-  box.prepend(note);
-  const res = await translateEnglish(els);
-  if (res === 'done') { note.textContent = t('c.machine'); return; }
-  const google = el('a', { class: 'btn', target: '_blank', rel: 'noopener',
-    href: `https://translate.google.com/translate?sl=en&tl=cs&u=${encodeURIComponent(fd.url)}`, text: t('c.translateGoogle') });
-  if (typeof res === 'function') {
-    const b = el('button', { class: 'btn', type: 'button', text: t('c.translate') });
-    b.onclick = async () => { b.disabled = true; b.textContent = t('c.translating'); await res().catch(() => {}); note.textContent = t('c.machine'); b.remove(); google.remove(); };
-    note.replaceChildren(b, ' ', google);
-  } else note.replaceChildren(t('c.untranslated'), ' ', google);
+  if (lang === 'cs') translateBox(box);
 }
 
 main().catch(() => { $('state').textContent = t('ev.error'); });

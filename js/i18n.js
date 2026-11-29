@@ -65,7 +65,8 @@ const STRINGS = {
     'c.translating': 'Překládám…',
     'c.translateGoogle': 'Přeložit pomocí Google Překladače',
     'c.machine': 'Strojový překlad z angličtiny.',
-    'c.untranslated': 'Tento prohlížeč neumí překládat sám. Text je v angličtině – přeložit ho můžeš přes odkaz níže.',
+    'c.untranslated': 'Překlad se teď nepodařilo načíst, text je zatím v angličtině.',
+    'c.retry': 'Zkusit znovu',
     'c.loadMore': 'Načíst další',
     'c.noStory': 'Příběh této postavy zatím v databázi není.',
     'c.searchFandom': 'Hledat postavu na Fandom wiki',
@@ -191,6 +192,7 @@ const STRINGS = {
     'c.translateGoogle': 'Translate with Google',
     'c.machine': '',
     'c.untranslated': '',
+    'c.retry': 'Retry',
     'c.loadMore': 'Load more',
     'c.noStory': 'This character\'s story is not in the database yet.',
     'c.searchFandom': 'Search on the Fandom wiki',
@@ -291,27 +293,93 @@ export function tv(v) {
 // Strojový překlad delších anglických textů (origin story, popis) přímo v prohlížeči.
 // Používá vestavěný překladač prohlížeče (Translator API v Chrome 138+), který běží v zařízení.
 // Vrací: 'done' | 'unsupported' | funkci, kterou je nutné spustit kliknutím (stažení jazykového modelu).
+// Strojový překlad přes webovou službu Google Překladače (funguje i na mobilu, bez přesměrování a captchy).
+// Texty se posílají po dávkách, každý prvek na vlastním řádku.
+const GT = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=cs&dt=t&q=';
+const trCache = new Map();
+
+// onBatch(indexy, překlady) se volá hned po každé dávce – text se na stránce mění postupně odshora
+async function webTranslate(texts, onBatch) {
+  const batches = [];
+  let cur = [];
+  let len = 0;
+  texts.forEach((txt, i) => {
+    if (trCache.has(txt)) { onBatch([i], [trCache.get(txt)]); return; }
+    const enc = encodeURIComponent(txt).length + 3;
+    if (cur.length && len + enc > 1800) { batches.push(cur); cur = []; len = 0; }
+    cur.push(i);
+    len += enc;
+  });
+  if (cur.length) batches.push(cur);
+  const one = async q => {
+    const r = await fetch(GT + encodeURIComponent(q));
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const d = await r.json();
+    return (d[0] || []).map(x => x[0]).join('');
+  };
+  let failed = 0;
+  const runBatch = async idx => {
+    try {
+      const src = idx.map(i => texts[i].replace(/\s*\n\s*/g, ' '));
+      let parts = (await one(src.join('\n'))).split('\n').map(x => x.trim());
+      if (parts.length !== src.length) parts = await Promise.all(src.map(one));   // zalomení nesedí – po jednom
+      idx.forEach((i, k) => trCache.set(texts[i], parts[k]));
+      onBatch(idx, parts);
+    } catch { failed++; }
+  };
+  // až 6 dávek souběžně, v pořadí od začátku textu
+  let next = 0;
+  const worker = async () => { while (next < batches.length) await runBatch(batches[next++]); };
+  await Promise.all(Array.from({ length: Math.min(6, batches.length) }, worker));
+  if (failed && failed === batches.length) throw new Error('translate failed');
+}
+
 export async function translateEnglish(elements) {
   if (lang !== 'cs') return 'done';
   const els = elements.filter(e => e && e.textContent.trim());
   if (!els.length) return 'done';
-  if (!('Translator' in self)) return 'unsupported';
-  const opts = { sourceLanguage: 'en', targetLanguage: 'cs' };
-  let avail;
+  // 1) překlad přímo v prohlížeči (Chrome), pokud je hned k dispozici
+  if ('Translator' in self) {
+    const opts = { sourceLanguage: 'en', targetLanguage: 'cs' };
+    try {
+      const avail = await Promise.race([self.Translator.availability(opts), new Promise(r => setTimeout(() => r('unavailable'), 3000))]);
+      if (avail === 'available') {
+        const tr = await self.Translator.create(opts);
+        for (const e of els) {
+          try { e.textContent = await tr.translate(e.textContent); } catch { /* ponechat anglicky */ }
+        }
+        return 'done';
+      }
+    } catch { /* pokračovat webovým překladem */ }
+  }
+  // 2) jinak webová služba
   try {
-    // některé prohlížeče na dotaz neodpoví – po 4 s to bereme jako nepodporované
-    avail = await Promise.race([self.Translator.availability(opts), new Promise(r => setTimeout(() => r('unavailable'), 4000))]);
-  } catch { return 'unsupported'; }
-  if (avail === 'unavailable') return 'unsupported';
-  const run = async () => {
-    const tr = await self.Translator.create(opts);
-    for (const e of els) {
-      try { e.textContent = await tr.translate(e.textContent); } catch { /* ponechat anglicky */ }
-    }
+    await webTranslate(els.map(e => e.textContent.trim()), (idx, parts) => {
+      idx.forEach((i, k) => { if (parts[k]) els[i].textContent = parts[k]; });
+    });
     return 'done';
-  };
-  if (avail === 'available') { try { return await run(); } catch { return run; } }
-  return run;   // 'downloadable' / 'downloading' – vyžaduje kliknutí uživatele
+  } catch {
+    return 'unsupported';
+  }
+}
+
+// Přeloží celý blok textu (příběh postavy, děj události) s poznámkou nahoře; při chybě tlačítko „Zkusit znovu“
+export async function translateBox(box) {
+  if (lang !== 'cs') return;
+  const els = [...box.querySelectorAll('p, h3, h4, li')].filter(e => !e.classList.contains('source') && !e.classList.contains('state'));
+  const note = document.createElement('p');
+  note.className = 'source tr-note';
+  note.textContent = t('c.translating');
+  box.prepend(note);
+  const res = await translateEnglish(els);
+  if (res === 'done') { note.textContent = t('c.machine'); return; }
+  note.textContent = `${t('c.untranslated')} `;
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.className = 'btn';
+  retry.textContent = t('c.retry');
+  retry.onclick = () => { note.remove(); translateBox(box); };
+  note.append(retry);
 }
 
 // Přeloží prvky s atributy data-i18n / data-i18n-placeholder / data-i18n-aria

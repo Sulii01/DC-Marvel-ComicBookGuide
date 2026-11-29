@@ -32,7 +32,7 @@ WIKIS = {
 
 # pole infoboxu -> klíč v datech
 FIELDS = {
-    "CurrentAlias": "alias", "Name": "realName", "RealName": "realName", "Aliases": "aliasesF",
+    "CurrentAlias": "alias", "MainAlias": "alias", "Name": "realName", "RealName": "realName", "Aliases": "aliasesF",
     "Nicknames": "nicknames", "Affiliation": "affiliation", "Relatives": "relativesF",
     "MaritalStatus": "marital", "Gender": "genderF", "Height": "height", "Weight": "weight",
     "Eyes": "eyesF", "Hair": "hairF", "Skin": "skin", "UnusualFeatures": "features",
@@ -47,6 +47,8 @@ LIST_KEYS = {"aliasesF", "nicknames", "affiliation", "relativesF", "creatorsF", 
 
 def clean(v):
     v = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", v, flags=re.S)
+    # citace ve tvaru šablon ({{r|Avengers Vol 4 23}}, {{cn}} …) – jinak by se název komiksu přilepil k textu
+    v = re.sub(r"\{\{\s*(?:r|ref|refn|cn|citation needed|citation|fact|chronology)\s*(?:\|[^{}]*)?\}\}", "", v, flags=re.I)
     v = re.sub(r"<br\s*/?>", "; ", v)
     v = re.sub(r"<[^>]+>", "", v)
     for _ in range(4):   # šablony {{x|a|b}} -> poslední argument (u {{cl|Komiks}} název komiksu)
@@ -189,6 +191,22 @@ def merge(chars, key, conf):
     keep = sorted({t for t in titles if size.get(t, 0) >= MIN_APPS} | set(by_page))
     print(f"[{key}] s aspoň {MIN_APPS} výskyty: {len(keep)}", flush=True)
 
+    # filmové / seriálové verze postav z Wikidat (např. „Superman (1978 film series character)“) nepatří mezi komiksové postavy
+    FILM = re.compile(r"\((?:\d{4} )?(?:film|tv|television|video game|serial)[^)]*\)", re.I)
+    for c in [c for c in chars if FILM.search(c["name"]) or FILM.search(c.get("wiki") or "")]:
+        chars.remove(c)
+        by_page.pop(c.get("fandom"), None)
+    # přiřazení na stránku mimo hlavní realitu nebo s minimem výskytů (např. „Richard Grayson (American Alien)“)
+    # zrušit – postava se níže znovu spáruje podle jména, přezdívky a skutečného jména
+    for page, c in list(by_page.items()):
+        if size.get(page, 0) < MIN_APPS:
+            del by_page[page]
+            c.pop("fandom", None)
+            c.pop("apps", None)
+            if "static.wikia" in (c.get("img") or ""):
+                c.pop("img")
+    keep = sorted({t for t in titles if size.get(t, 0) >= MIN_APPS} | set(by_page))
+
     details = page_details(sub, keep)
     keep_set = set(keep)
 
@@ -233,8 +251,11 @@ def merge(chars, key, conf):
         c = by_page.get(t)
         if c is None:
             cands = unmapped.get(nn(display_name(t, rec)), [])
+            if not cands and rec.get("alias"):
+                cands = unmapped.get(nn(rec["alias"].split(";")[0]), [])
+            # skutečné jméno se musí shodovat (stačí částečně: „Frances Quinzel“ × „Harleen Frances Quinzel“)
             same = [x for x in cands if not x.get("realName") or not rec.get("realName")
-                    or B._norm(x["realName"]) == B._norm(rec["realName"])]
+                    or B._norm(x["realName"]) in B._norm(rec["realName"]) or B._norm(rec["realName"]) in B._norm(x["realName"])]
             if same:
                 c = same[0]
                 cands.remove(c)
@@ -254,8 +275,12 @@ def merge(chars, key, conf):
             enriched += 1
         if size.get(t):
             c["apps"] = size[t]
-        # údaje z Fandomu doplní jen to, co chybí (Wikidata/ruční data mají přednost)
-        c.setdefault("realName", rec.get("realName"))
+        # Fandom (Marvel Database / DC Database) je hlavní zdroj: jeho údaje mají přednost před Wikidaty,
+        # které u postav často uvádějí jen část jména (např. „Edward Stark“ místo Anthony Edward Stark)
+        for k in ("realName", "height", "weight"):
+            if rec.get(k):
+                c[k] = rec[k]
+        # rok debutu z Fandomu jen jako doplněk: u DC jde o debut v rebootnuté realitě (New Earth 1986…)
         c.setdefault("year", rec.get("year"))
         c.setdefault("align", rec.get("align"))
         if rec.get("img"):
@@ -269,7 +294,22 @@ def merge(chars, key, conf):
             c["firstApp"] = rec["firstF"]
         for k in [k for k, v in c.items() if v in (None, "", [])]:
             del c[k]
-    print(f"[{key}] přidáno {added} nových postav, doplněno {enriched} stávajících, "
+    # poslední kontrola: stejná osoba (stejná stránka bez určení reality, např. Joker (New Earth) × Joker (Prime Earth)) jen jednou
+    groups = {}
+    for c in chars:
+        if c.get("fandom"):
+            groups.setdefault(person(c["fandom"]), []).append(c)
+    dropped = 0
+    for same in groups.values():
+        if len(same) < 2:
+            continue
+        same.sort(key=lambda c: (not c["id"].startswith("Q"), -(c.get("apps") or 0)))
+        for c in same[1:]:
+            if c["id"].startswith("Q"):
+                continue      # samostatné heslo z Wikidat (např. Robin jako role) zůstává
+            chars.remove(c)
+            dropped += 1
+    print(f"[{key}] přidáno {added} nových postav, doplněno {enriched} stávajících, odstraněno duplicit {dropped}, "
           f"vynecháno {skipped} druhých verzí z jiné hlavní reality", flush=True)
 
 
