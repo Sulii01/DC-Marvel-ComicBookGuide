@@ -25,7 +25,16 @@ export function descOf(c) { return lang === 'cs' ? (c.descCs || null) : (c.desc 
 export const IMAGE_OVERRIDES = {
   Q2695156: { head: 'assets/characters/batman-head.png', full: 'assets/characters/batman-full.webp' }, // Batman
   Q63197020: 'assets/characters/batman-who-laughs.webp', // The Batman Who Laughs
+  Q186422: {   // Wolverine – vlastní obrázky; gallery = další obrázky v galerii na stránce postavy
+    full: 'assets/characters/wolverine-4.webp',
+    gallery: ['assets/characters/wolverine-3.webp', 'assets/characters/wolverine-1.webp', 'assets/characters/wolverine-2.webp'],
+  },
 };
+
+export function galleryFor(c) {
+  const o = IMAGE_OVERRIDES[c.id];
+  return (o && typeof o === 'object' && o.gallery) || [];
+}
 
 export function overrideFor(c, kind = 'head') {
   const o = IMAGE_OVERRIDES[c.id];

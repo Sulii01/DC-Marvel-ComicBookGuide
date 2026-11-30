@@ -78,7 +78,8 @@ function card(c) {
     avatar,
     el('div', { class: 'meta' },
       a ? el('span', { class: `badge ${a.cls}`, text: a.label }) : null,
-      c.year ? ` · ${c.year}` : ''));
+      c.year ? ` · ${c.year}` : ''),
+    c.earth ? el('div', { class: 'earth', text: c.earth, title: t('s.universe') }) : null);
 }
 
 function drawMore() {

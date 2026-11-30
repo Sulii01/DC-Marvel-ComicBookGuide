@@ -208,3 +208,17 @@ export async function loadGallery(u, title, names = [], max = 14) {
     .filter(x => !seen.has(x.src) && seen.add(x.src)))
     .slice(0, max);
 }
+
+
+/** Varianty postavy z jiných realit: stránky se stejným jménem a jiným určením reality
+ *  („James Howlett (Earth-10005)“, „Bruce Wayne (Earth-Two)“). Vrací [{ title, reality, img, url }]. */
+export async function loadVariants(u, title, max = 24) {
+  const base = title.replace(/\s*\([^()]*\)$/, '');
+  const d = await api(u, { action: 'query', generator: 'allpages', gapprefix: `${base} (`, gaplimit: '200',
+    gapfilterredir: 'nonredirects', prop: 'pageimages', piprop: 'thumbnail', pithumbsize: '300' }).catch(() => null);
+  return (d?.query?.pages || [])
+    .filter(p => p.title !== title && !p.title.includes('/') && /\)$/.test(p.title))
+    .map(p => ({ title: p.title, reality: (p.title.match(/\(([^()]*)\)$/) || [])[1] || '', img: p.thumbnail?.source || null, url: fandomUrl(u, p.title) }))
+    .filter(v => v.img)            // jen varianty s obrázkem
+    .slice(0, max);
+}

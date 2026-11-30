@@ -650,3 +650,34 @@ img { max-width: 100%; display: block; }
   .navbar .brand { font-size: 21px; }
 }
 @media (max-width: 860px) { .full-image .frame img { max-height: 54vh; } .full-image .frame { min-height: 0; } }
+
+/* ---------- Karty postav jako na Marvel/DC Fandomu: čtvercový náhled, jméno pod ním ---------- */
+.grid { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 22px 16px; }
+@media (max-width: 480px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 16px 10px; } }
+.card { padding: 8px 6px 12px; border-radius: 16px; gap: 8px; }
+.card .avatar {
+  border-radius: 10px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 14px 24px -16px rgba(0, 0, 0, .9);
+}
+.card:hover .avatar, .card:focus-visible .avatar { box-shadow: 0 0 0 2px var(--accent), 0 0 28px -4px var(--glow); transform: none; }
+.card .avatar img { object-position: 50% 12%; }
+.card .name {
+  order: 2; min-height: 0; align-items: flex-start; font-size: 14.5px; font-weight: 800;
+  color: color-mix(in srgb, var(--accent) 55%, #fff);
+}
+.card .meta { order: 3; }
+.card .earth { font-size: 11px; color: var(--faint); font-weight: 600; letter-spacing: .02em; }
+@media (max-width: 480px) {
+  .card .name { font-size: 12.5px; }
+  .card .meta .badge { font-size: 10px; padding: 2px 7px; }
+  .card .initials { font-size: 28px; }
+}
+
+/* ---------- Varianty z jiných realit ---------- */
+.variants { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+@media (max-width: 480px) { .variants { grid-template-columns: repeat(3, 1fr); gap: 10px; } }
+.variants a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--text); }
+.variants .v-img { aspect-ratio: 1; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); transition: box-shadow .25s; }
+.variants .v-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.variants a:hover .v-img { box-shadow: 0 0 0 2px var(--accent), 0 0 24px -6px var(--glow); }
+.variants strong { font-size: 13px; color: color-mix(in srgb, var(--accent) 55%, #fff); line-height: 1.2; }
+.variants span { font-size: 12px; color: var(--muted); line-height: 1.25; }

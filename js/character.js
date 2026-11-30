@@ -1,6 +1,6 @@
-import { getUniverse, loadOne, ALIGNMENT, overrideFor, clean, el, setImage, nameOf, descOf } from './data.js';
+import { getUniverse, loadOne, ALIGNMENT, overrideFor, galleryFor, clean, el, setImage, nameOf, descOf } from './data.js';
 import { t, tv, lang, loadDictionary, translateEnglish, translateBox } from './i18n.js';
-import { loadFandomPage, loadAppearances, loadIssueCovers, issueLabel, fandomUrl, splitSections, toSafe, comicCard, loadGallery } from './fandom.js';
+import { loadFandomPage, loadAppearances, loadIssueCovers, issueLabel, fandomUrl, splitSections, toSafe, comicCard, loadGallery, loadVariants } from './fandom.js';
 
 const u = getUniverse();
 const id = new URLSearchParams(location.search).get('id');
@@ -193,6 +193,9 @@ async function loadWiki(c) {
       el('a', { class: 'btn', href: searchUrl, target: '_blank', rel: 'noopener', text: t('c.searchFandom') }));
   }
 
+  // ---- Další sekce z Fandomu: schopnosti a slabiny, vybavení, zajímavosti; varianty z jiných realit
+  if (fd) renderFandomExtras(fd, c);
+
   // ---- Komiksy: konkrétní čísla s obálkami z Fandomu
   if (fd && await renderFandomComics(c, fd).catch(() => false)) return;
   const first = clean(c.firstApp);
@@ -376,13 +379,53 @@ $('full').addEventListener('load', () => {
   if (src && !$('hero-bg').style.backgroundImage) $('hero-bg').style.backgroundImage = `url("${src.replace(/"/g, '%22')}")`;
 }, { once: false });
 
+/* ---------------- Další sekce z Fandomu ---------------- */
+
+function renderFandomExtras(fd, c) {
+  const secs = splitSections(fd.doc);
+  const pick = re => secs.filter(s => re.test(s.title)).flatMap(s => toSafe(s.nodes));
+  const fill = (id, parts) => {
+    if (!parts.some(p => p.tagName === 'P' || p.tagName === 'UL')) return;
+    const box = $(id);
+    box.replaceChildren(...parts);
+    $(`${id}-panel`).hidden = false;
+    if (parts.length > 8) {
+      box.classList.add('collapsed');
+      const btn = el('button', { class: 'btn', type: 'button', text: t('c.showMore') });
+      btn.onclick = () => { box.classList.remove('collapsed'); btn.remove(); };
+      box.after(btn);
+    }
+    if (lang === 'cs') translateBox(box);
+  };
+  fill('persona', pick(/^personality/i));
+  fill('abil', pick(/^(attributes|powers|abilities|weakness)/i));
+  fill('gear', pick(/^(paraphernalia|equipment|weapons|transportation)/i));
+  fill('trivia', pick(/^(trivia|notes)$/i));
+
+  loadVariants(u.key, fd.title).then(list => {
+    if (!list.length) return;
+    $('variants').replaceChildren(...list.map(v => {
+      const cover = el('div', { class: 'v-img backdrop' });
+      if (v.img) {
+        const im = el('img', { src: v.img, alt: v.title, loading: 'lazy', referrerpolicy: 'no-referrer' });
+        im.onerror = () => im.remove();
+        cover.append(im);
+      }
+      return el('li', {}, el('a', { href: v.url, target: '_blank', rel: 'noopener' },
+        cover, el('strong', { text: v.reality }), el('span', { text: v.title.replace(/\s*\([^()]*\)$/, '') })));
+    }));
+    $('variants-panel').hidden = false;
+    $('variants-source').replaceChildren(`${t('c.source')}: `, el('a', { href: fd.url, target: '_blank', rel: 'noopener', text: `${u.label} Fandom` }));
+  });
+}
+
 /* ---------------- Galerie obrázků postavy ---------------- */
 
 // Další obrázky z Fandomu ve velkém rámečku: šipky, náhledy, na mobilu posun prstem
 async function setupGallery(c, firstSrc, firstCustom) {
-  if (!c.fandom) return;
-  const more = await loadGallery(u.key, c.fandom, [c.baseName || c.name, c.alias, ...(c.aliases || []).slice(0, 3)]).catch(() => []);
-  const list = [{ src: firstSrc, custom: firstCustom }, ...more.filter(x => x.src !== firstSrc)];
+  const more = !c.fandom ? [] : await loadGallery(u.key, c.fandom, [c.baseName || c.name, c.alias, ...(c.aliases || []).slice(0, 3)]).catch(() => []);
+  const own = galleryFor(c).map(src => ({ src, custom: true }));
+  const list = [{ src: firstSrc, custom: firstCustom }, ...own, ...more.filter(x => x.src !== firstSrc)];
   if (list.length < 2) return;
   const img = $('full');
   const fig = img.closest('figure');
