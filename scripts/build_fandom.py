@@ -315,7 +315,7 @@ def merge(chars, key, conf):
 
 # ---------------------------------------------------------------- výstup: index + detaily po částech
 
-INDEX_KEYS = ("id", "name", "nameCs", "head", "img", "align", "year", "realName", "aliases", "alias", "apps")
+INDEX_KEYS = ("id", "name", "nameCs", "head", "img", "earth", "align", "year", "realName", "aliases", "alias", "apps")
 
 
 def shard_of(cid):
@@ -326,6 +326,10 @@ def shard_of(cid):
 
 
 def write(chars, key):
+    for c in chars:   # realita postavy podle stránky na Fandomu (Earth-616, Prime Earth, New Earth…)
+        m = re.search(r"\(([^()]*)\)$", c.get("fandom") or "")
+        if m and re.search(r"Earth|Prime|^Earth", m.group(1)):
+            c["earth"] = m.group(1)
     for c in chars:   # chybný český název z Wikidat („Hawkman Hawkman“)
         if c.get("nameCs") and re.fullmatch(r"(.+) \1", c["nameCs"]):
             c.pop("nameCs")
