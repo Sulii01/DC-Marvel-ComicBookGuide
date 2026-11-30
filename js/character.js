@@ -1,4 +1,4 @@
-import { getUniverse, loadOne, ALIGNMENT, overrideFor, galleryFor, clean, el, setImage, nameOf, descOf } from './data.js';
+import { getUniverse, loadOne, ALIGNMENT, overrideFor, galleryFor, galleryOnly, clean, el, setImage, nameOf, descOf } from './data.js';
 import { t, tv, lang, loadDictionary, translateEnglish, translateBox } from './i18n.js';
 import { loadFandomPage, loadAppearances, loadIssueCovers, issueLabel, fandomUrl, splitSections, toSafe, comicCard, loadGallery, loadVariants } from './fandom.js';
 
@@ -423,7 +423,7 @@ function renderFandomExtras(fd, c) {
 
 // Další obrázky z Fandomu ve velkém rámečku: šipky, náhledy, na mobilu posun prstem
 async function setupGallery(c, firstSrc, firstCustom) {
-  const more = !c.fandom ? [] : await loadGallery(u.key, c.fandom, [c.baseName || c.name, c.alias, ...(c.aliases || []).slice(0, 3)]).catch(() => []);
+  const more = !c.fandom || galleryOnly(c) ? [] : await loadGallery(u.key, c.fandom, [c.baseName || c.name, c.alias, ...(c.aliases || []).slice(0, 3)]).catch(() => []);
   const own = galleryFor(c).map(src => ({ src, custom: true }));
   const list = [{ src: firstSrc, custom: firstCustom }, ...own, ...more.filter(x => x.src !== firstSrc)];
   if (list.length < 2) return;

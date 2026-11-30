@@ -29,7 +29,14 @@ export const IMAGE_OVERRIDES = {
     full: 'assets/characters/wolverine-4.webp',
     gallery: ['assets/characters/wolverine-3.webp', 'assets/characters/wolverine-1.webp', 'assets/characters/wolverine-2.webp'],
   },
+  Q430178: {   // Doctor Doom – jen vlastní obrázky (only = bez dalších obrázků z Fandomu)
+    full: 'assets/characters/doctor-doom-4.webp',
+    gallery: ['assets/characters/doctor-doom-1.webp', 'assets/characters/doctor-doom-2.webp', 'assets/characters/doctor-doom-3.webp'],
+    only: true,
+  },
 };
+
+export function galleryOnly(c) { return !!IMAGE_OVERRIDES[c.id]?.only; }
 
 export function galleryFor(c) {
   const o = IMAGE_OVERRIDES[c.id];
