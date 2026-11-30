@@ -357,7 +357,7 @@ def add_fandom(chars, key):
 
 MEDIA_SUFFIXES = ("in film", "in television", "in other media")
 # samostatné články o filmové verzi postavy (např. „Thanos (Marvel Cinematic Universe)“)
-FRANCHISE_SUFFIXES = ("(Marvel Cinematic Universe)", "(DC Extended Universe)", "(DC Universe)")
+FRANCHISE_SUFFIXES = ("(Marvel Cinematic Universe)", "(DC Extended Universe)", "(DC Universe)", "(film character)")
 SKIP_SECTION = re.compile(r"^(references|notes|external links|see also|video games?|novels?|books?|music|comics|toys|"
                           r"theme parks?|merchandise|literature|radio|stage|further reading|bibliography)", re.I)
 TV_DESC = re.compile(r"television|tv series|web series|miniseries|animated series|anime|streaming series", re.I)
@@ -370,7 +370,7 @@ COMIC_CAT = re.compile(r"superhero|supervillain|comics|based on (?:DC|Marvel)|DC
                        r"DC Animated|Batman|Superman|Justice League|Spider-Man|X-Men|Avengers|Teen Titans|Lego|"
                        r"animated television series based on|vigilante", re.I)
 NOT_COMIC_CAT = re.compile(r"adapted into comics|comics (?:writers|artists|historians|scholars|creators)|people|births|deaths", re.I)
-BAD_TITLE = re.compile(r"\bXXX\b|porn|parody", re.I)
+BAD_TITLE = re.compile(r"\bXXX\b|porn|parody|\bsaga$|trilogy|film series|\bseason \d+$", re.I)
 
 
 def _italic_links(html):
@@ -381,6 +381,40 @@ def _italic_links(html):
         if ":" in t and re.match(r"^(File|Category|Help|Wikipedia|Template|Special|Portal|Talk):", t):
             continue
         out.append(t)
+    return out
+
+
+FILM_CHAR = re.compile(r"\((?:[^)]*film character|[^)]*film series[^)]*|[^)]*television series character|Marvel Cinematic Universe|"
+                       r"DC Extended Universe|DC Universe|Sony's Spider-Man Universe|Arrowverse)\)$", re.I)
+
+
+def _film_character_pages(html):
+    """Hraná verze postavy má na Wikipedii často vlastní článek („Main article: Logan (film character)“)."""
+    out = set()
+    for note in re.findall(r'<div[^>]*class="[^"]*hatnote[^"]*"[^>]*>(.*?)</div>', html, re.S):
+        for t in re.findall(r'<a href="/wiki/([^"#]+)"', note):
+            t = requests.utils.unquote(t).replace("_", " ")
+            if FILM_CHAR.search(t):
+                out.add(t)
+    return out
+
+
+def _works_of_film_characters(titles):
+    """Díla, ve kterých filmová/seriálová verze postavy podle Wikidat vystupuje:
+    „vyskytuje se v díle“ (P1441) nebo role v obsazení / dabingu (P161, P725 s kvalifikátorem P453).
+    Vrací {článek o filmové postavě: [názvy článků o dílech]}."""
+    out = {}
+    for part in chunks(sorted(titles), 40):
+        vals = " ".join('"%s"@en' % t.replace('"', '\\"') for t in part)
+        rows = sparql(f"""
+          SELECT DISTINCT ?art ?wt WHERE {{
+            VALUES ?art {{ {vals} }}
+            ?a schema:about ?c ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?art .
+            {{ ?c wdt:P1441 ?w }} UNION {{ ?w p:P161 ?s . ?s pq:P453 ?c }} UNION {{ ?w p:P725 ?s2 . ?s2 pq:P453 ?c }}
+            ?wa schema:about ?w ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?wt .
+          }}""")
+        for r in rows:
+            out.setdefault(r["art"]["value"], []).append(r["wt"]["value"])
     return out
 
 
@@ -409,8 +443,12 @@ def add_media_wiki(chars):
     print(f"    články o filmech/seriálech: {len(exists)}", flush=True)
 
     found = {}   # base -> {"films": [titles], "tv": [titles], "other": [titles]}
+    fc = {}      # base -> články o filmové/seriálové verzi postavy („Logan (film character)“)
     for cand, page in exists.items():
         base, suf = next((cand[:-len(x) - 1], x) for x in MEDIA_SUFFIXES + FRANCHISE_SUFFIXES if cand.endswith(x))
+        if suf in FRANCHISE_SUFFIXES:          # článek o filmové verzi postavy – díla přesně z Wikidat
+            fc.setdefault(base, set()).add(page)
+            continue
         d = get("https://en.wikipedia.org/w/api.php", {"action": "parse", "format": "json", "formatversion": "2",
                                                         "page": page, "prop": "text", "disableeditsection": "1"})
         html = d.get("parse", {}).get("text", "")
@@ -424,6 +462,8 @@ def add_media_wiki(chars):
             kind = "films" if re.search(r"film|movie|cinema|theatrical", head, re.I) else \
                    "tv" if re.search(r"television|tv|animat|series", head, re.I) else default
             bucket[kind] += _italic_links(part)
+            for t in _film_character_pages(part):
+                fc.setdefault(base, set()).add(t)
 
     # Postavy bez samostatného článku „X in film“: sekce „In other media“ přímo v článku o postavě
     # (jen u postav, kde se film/seriál dá čekat – už nějaký mají, nebo mají hodně výskytů v komiksech)
@@ -452,12 +492,24 @@ def add_media_wiki(chars):
                 kind = "films" if re.search(r"film|movie|cinema", sub_head, re.I) else \
                        "tv" if re.search(r"television|tv|animat|series|web", sub_head, re.I) else "other"
                 bucket[kind] += _italic_links(sub_part)
+                for t in _film_character_pages(sub_part):
+                    fc.setdefault(base, set()).add(t)
         if any(bucket.values()):
             old = found.setdefault(base, {"films": [], "tv": [], "other": []})
             for k, v in bucket.items():
                 old[k] += v
         if n % 200 == 0:
             print(f"    články postav {n}/{len(main_pages)}", flush=True)
+
+    # díla filmových verzí postav (X-Men filmy u Wolverina, MCU u Thanose…)
+    works = _works_of_film_characters({t for ts in fc.values() for t in ts})
+    n_fc = 0
+    for base, ts in fc.items():
+        bucket = found.setdefault(base, {"films": [], "tv": [], "other": []})
+        for t in ts:
+            bucket["other"] += works.get(t, [])
+            n_fc += len(works.get(t, []))
+    print(f"    filmové verze postav: {sum(len(x) for x in fc.values())} článků, {n_fc} děl", flush=True)
 
     titles = sorted({t for b in found.values() for lst in b.values() for t in lst})
     info = {}
