@@ -373,7 +373,7 @@ def clean_media(data):
                     w = (m.get("wiki") or m["name"]).lower()
                     u = use[w]
                     other = max(v for k, v in u.items() if k != key) if len(u) > 1 else 0
-                    if re.search(r"\bin (film|television|other media)$", w) or (other >= 3 and other > 2 * u[key]):
+                    if re.search(r"\bin (film|television|other media)$|\bseason \d+\)?$", w) or (other >= 3 and other > 2 * u[key]):
                         removed += 1
                         continue
                     keep.append(m)

@@ -370,7 +370,7 @@ COMIC_CAT = re.compile(r"superhero|supervillain|comics|based on (?:DC|Marvel)|DC
                        r"DC Animated|Batman|Superman|Justice League|Spider-Man|X-Men|Avengers|Teen Titans|Lego|"
                        r"animated television series based on|vigilante", re.I)
 NOT_COMIC_CAT = re.compile(r"adapted into comics|comics (?:writers|artists|historians|scholars|creators)|people|births|deaths", re.I)
-BAD_TITLE = re.compile(r"\bXXX\b|porn|parody|\bsaga$|trilogy|film series|\bseason \d+$", re.I)
+BAD_TITLE = re.compile(r"\bXXX\b|porn|parody|\bsaga$|trilogy|film series|\bseason \d+\)?$", re.I)
 
 
 def _italic_links(html):
