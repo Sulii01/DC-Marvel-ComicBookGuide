@@ -15,7 +15,8 @@ export const ALIGNMENT = {
 };
 
 // Jméno a popis postavy v aktuálním jazyce
-export function nameOf(c) { return (lang === 'cs' && c.nameCs) || c.name; }
+// jména postav vždy v originále (bez počeštěných tvarů z Wikidat jako „Harley Quinnová“)
+export function nameOf(c) { return c.name; }
 export function descOf(c) { return lang === 'cs' ? (c.descCs || null) : (c.desc || null); }
 
 // Vlastní obrázky postav (Wikidata ID -> soubor v assets/characters/).

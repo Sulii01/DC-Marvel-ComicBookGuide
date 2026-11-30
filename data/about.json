@@ -22,14 +22,14 @@
         ]},
         {"h": "Stříbrný věk (1956–1970)", "p": [
           "Roku 1956 představil Showcase #4 nového Flashe – Barryho Allena – a tím začal stříbrný věk. Následoval nový Green Lantern Hal Jordan, Atom a Hawkman s vědeckofantastickými původy. Roku 1960 vznikla Justice League of America.",
-          "Příběh Flash of Two Worlds (1961) zavedl paralelní světy: hrdinové zlatého věku žijí na Zemi 2, ti noví na Zemi 1. Tak vznikl multivesmír DC, který později vyústil v řadu „Krizí“."
+          "Příběh Flash of Two Worlds (1961) zavedl paralelní světy: hrdinové zlatého věku žijí na Earth-Two, ti noví na Earth-One. Tak vznikl multivesmír DC, který později vyústil v řadu „Krizí“."
         ]},
         {"h": "Krize a moderní éra", "p": [
           "Crisis on Infinite Earths (1985) multivesmír zničila a sloučila do jediné Země. Následovaly přelomové komiksy, které změnily vnímání žánru – The Dark Knight Returns a Batman: Year One Franka Millera, Watchmen Alana Moorea a Davea Gibbonse nebo The Killing Joke. Pro dospělé čtenáře vznikl label Vertigo (Sandman Neila Gaimana).",
           "Další velké restarty přinesly Zero Hour (1994), Infinite Crisis (2005), Flashpoint a The New 52 (2011), DC Rebirth (2016) a Infinite Frontier (2021). DC dnes vydává i alternativní linie, např. DC Black Label nebo Absolute Universe (2024)."
         ]},
         {"h": "Film a televize", "p": [
-          "Postavy DC se na plátno dostaly už ve 40. letech v seriálech o Supermanovi a Batmanovi. Přelomové byly filmy Superman (1978) s Christopherem Reevem, Batman Tima Burtona (1989) a trilogie Temný rytíř Christophera Nolana. Následovalo propojené DC Extended Universe (Man of Steel, Wonder Woman, Aquaman) a od roku 2025 nové DC Universe pod vedením Jamese Gunna a Petera Safrana.",
+          "Postavy DC se na plátno dostaly už ve 40. letech v seriálech o Supermanovi a Batmanovi. Přelomové byly filmy Superman (1978) s Christopherem Reevem, Batman Tima Burtona (1989) a trilogie The Dark Knight Christophera Nolana. Následovalo propojené DC Extended Universe (Man of Steel, Wonder Woman, Aquaman) a od roku 2025 nové DC Universe pod vedením Jamese Gunna a Petera Safrana.",
           "V televizi vznikly kultovní animované seriály Batman: The Animated Series a Justice League a hrané seriály Arrowverse (Arrow, The Flash, Supergirl)."
         ]}
       ]
@@ -72,14 +72,14 @@
   "marvel": {
     "cs": {
       "title": "Co je to Marvel?",
-      "lead": "Marvel Comics je americké komiksové vydavatelství, od roku 2009 součást The Walt Disney Company. Jeho postavy – Spider-Man, X-Men, Avengers, Iron Man nebo Captain America – žijí ve sdíleném světě zvaném Země-616, kde se hrdinové potkávají na ulicích skutečného New Yorku.",
+      "lead": "Marvel Comics je americké komiksové vydavatelství, od roku 2009 součást The Walt Disney Company. Jeho postavy – Spider-Man, X-Men, Avengers, Iron Man nebo Captain America – žijí ve sdíleném světě zvaném Earth-616, kde se hrdinové potkávají na ulicích skutečného New Yorku.",
       "facts": [
         ["Založeno", "1939 (jako Timely Comics)"],
         ["Sídlo", "New York"],
         ["Vlastník", "The Walt Disney Company (od 2009)"],
         ["Klíčoví tvůrci", "Stan Lee, Jack Kirby, Steve Ditko"],
-        ["Hlavní realita", "Země-616"],
-        ["Nejznámější týmy", "Avengers, X-Men, Fantastická čtyřka, Strážci galaxie"]
+        ["Hlavní realita", "Earth-616"],
+        ["Nejznámější týmy", "Avengers, X-Men, Fantastic Four, Guardians of the Galaxy"]
       ],
       "sections": [
         {"h": "Timely Comics a zlatý věk", "p": [
@@ -87,12 +87,12 @@
           "V prosinci 1940 vytvořili Joe Simon a Jack Kirby Captaina Americu – na obálce prvního čísla udeřil Adolfa Hitlera ještě předtím, než USA vstoupily do druhé světové války. Po válce zájem o superhrdiny opadl a vydavatelství (v 50. letech zvané Atlas Comics) se věnovalo westernům, romantice, hororu a příběhům o monstrech."
         ]},
         {"h": "Marvel Age – 60. léta", "p": [
-          "Roku 1961 vytvořili Stan Lee a Jack Kirby Fantastickou čtyřku a změnili tím žánr: hrdinové Marvelu měli lidské problémy, hádali se, platili nájem a žili ve skutečném New Yorku. Následovali Hulk (1962), Spider-Man Stana Leeho a Steva Ditka (Amazing Fantasy #15, 1962), Thor, Iron Man, Doctor Strange, X-Men a Avengers (1963), Daredevil (1964) a Black Panther (1966).",
+          "Roku 1961 vytvořili Stan Lee a Jack Kirby Fantastic Four a změnili tím žánr: hrdinové Marvelu měli lidské problémy, hádali se, platili nájem a žili ve skutečném New Yorku. Následovali Hulk (1962), Spider-Man Stana Leeho a Steva Ditka (Amazing Fantasy #15, 1962), Thor, Iron Man, Doctor Strange, X-Men a Avengers (1963), Daredevil (1964) a Black Panther (1966).",
           "Firma se přejmenovala na Marvel Comics a postavy začaly žít v jednom propojeném světě, kde se navzájem potkávají a ovlivňují. Tento „Marvel Method“ a důraz na charakter z Marvelu udělaly největší komiksové vydavatelství."
         ]},
         {"h": "Od bronzového věku po bankrot", "p": [
-          "V 70. letech přišly temnější a společensky angažované příběhy – smrt Gwen Stacy (1973), protidrogové příběhy Spider-Mana či Iron Man bojující s alkoholismem. Chris Claremont a John Byrne udělali z X-Men nejprodávanější řadu (Sága Temného Fénixe), Frank Miller proměnil Daredevila. Roku 1984 vyšel první velký crossover Secret Wars.",
-          "V 90. letech zažil trh spekulativní boom a následný krach; Marvel roku 1996 vyhlásil bankrot. Aby se zachránil, prodal filmová práva na Spider-Mana (Sony), X-Men a Fantastickou čtyřku (Fox)."
+          "V 70. letech přišly temnější a společensky angažované příběhy – smrt Gwen Stacy (1973), protidrogové příběhy Spider-Mana či Iron Man bojující s alkoholismem. Chris Claremont a John Byrne udělali z X-Men nejprodávanější řadu (The Dark Phoenix Saga), Frank Miller proměnil Daredevila. Roku 1984 vyšel první velký crossover Secret Wars.",
+          "V 90. letech zažil trh spekulativní boom a následný krach; Marvel roku 1996 vyhlásil bankrot. Aby se zachránil, prodal filmová práva na Spider-Mana (Sony), X-Men a Fantastic Four (Fox)."
         ]},
         {"h": "Moderní éra", "p": [
           "Na přelomu tisíciletí přinesl Marvel řadu Ultimate s modernizovanými verzemi hrdinů a velké události jako House of M, Civil War, Secret Invasion a Secret Wars (2015). Vznikly nové postavy jako Miles Morales nebo Kamala Khan (Ms. Marvel). X-Men prožili éru Krakoa (2019–2024).",

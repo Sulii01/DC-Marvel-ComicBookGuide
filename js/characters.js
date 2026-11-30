@@ -21,7 +21,9 @@ const topbarH = () => document.querySelector('.topbar')?.offsetHeight || 0;
 const collator = new Intl.Collator(lang, { sensitivity: 'base', numeric: true });
 
 function sorted(list, mode) {
-  const byName = (a, b) => collator.compare(a.display, b.display);
+  // jména začínající číslem nebo znakem („3-D Man“, „"Doom-Head"“) až za písmeny
+  const key = c => c.sortKey ??= c.display.replace(/^[^\p{L}\d]+/u, '');
+  const byName = (a, b) => (/^\d/.test(key(a)) - /^\d/.test(key(b))) || collator.compare(key(a), key(b));
   // Postavy bez známého roku jdou vždy na konec
   const byYear = dir => (a, b) => {
     if (a.year == null && b.year == null) return byName(a, b);
@@ -54,23 +56,44 @@ function render() {
   $('state').textContent = list.length ? '' : t('u.none');
   $('state').hidden = list.length > 0;
 
-  const frag = document.createDocumentFragment();
-  for (const c of list) {
-    const a = ALIGNMENT[c.align];
-    const avatar = el('div', { class: 'avatar backdrop' });
-    const img = el('img', { alt: c.display, loading: 'lazy', width: 320, height: 320 });
-    avatar.append(img);
-    setImage(img, c, () => img.replaceWith(el('span', { class: 'initials', text: initials(c.display) })));
-    frag.append(el('a', { class: 'card', href: `character.html?u=${u.key}&id=${c.id}` },
-      el('div', { class: 'name', text: c.display }),
-      avatar,
-      el('div', { class: 'meta' },
-        a ? el('span', { class: `badge ${a.cls}`, text: a.label }) : null,
-        c.year ? ` · ${c.year}` : '')
-    ));
-  }
-  $('grid').replaceChildren(frag);
+  // karty se vykreslují po dávkách při posouvání – tisíce postav najednou by stránku zpomalily
+  shown = list;
+  drawn = 0;
+  $('grid').replaceChildren();
+  drawMore();
 }
+
+const PAGE = 96;
+let shown = [];
+let drawn = 0;
+
+function card(c) {
+  const a = ALIGNMENT[c.align];
+  const avatar = el('div', { class: 'avatar backdrop' });
+  const img = el('img', { alt: c.display, loading: 'lazy', decoding: 'async', width: 320, height: 320 });
+  avatar.append(img);
+  setImage(img, c, () => img.replaceWith(el('span', { class: 'initials', text: initials(c.display) })));
+  return el('a', { class: 'card', href: `character.html?u=${u.key}&id=${c.id}` },
+    el('div', { class: 'name', text: c.display }),
+    avatar,
+    el('div', { class: 'meta' },
+      a ? el('span', { class: `badge ${a.cls}`, text: a.label }) : null,
+      c.year ? ` · ${c.year}` : ''));
+}
+
+function drawMore() {
+  const frag = document.createDocumentFragment();
+  for (const c of shown.slice(drawn, drawn + PAGE)) frag.append(card(c));
+  drawn = Math.min(drawn + PAGE, shown.length);
+  $('grid').append(frag);
+}
+
+// jakmile se uživatel přiblíží ke konci seznamu, dokreslí se další dávka
+const sentinel = el('div', { class: 'sentinel', 'aria-hidden': 'true' });
+$('grid').after(sentinel);
+new IntersectionObserver(entries => {
+  if (entries.some(e => e.isIntersecting) && drawn < shown.length) drawMore();
+}, { rootMargin: '1200px 0px' }).observe(sentinel);
 
 try {
   characters = await loadAll(u.key);
@@ -83,7 +106,10 @@ try {
     const top = $('grid').getBoundingClientRect().top + scrollY - $('toolbar').offsetHeight - topbarH() - 16;
     if (scrollY > top) scrollTo({ top, behavior: 'smooth' });
   };
-  for (const id of ['q', 'sort', 'align']) $(id).addEventListener('input', () => { render(); toResults(); });
+  let timer;
+  const update = () => { render(); toResults(); };
+  $('q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(update, 160); });
+  for (const id of ['sort', 'align']) $(id).addEventListener('input', update);
   render();
 } catch (e) {
   $('state').textContent = e.message;

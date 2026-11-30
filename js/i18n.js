@@ -3,7 +3,7 @@
 const STRINGS = {
   cs: {
     'site.lead': 'Vyber si univerzum. Hrdinové, záporáci, antihrdinové – všichni na jednom místě.',
-    'site.note': 'Neoficiální fanouškovský web. Marvel a DC a všechny postavy jsou ochranné známky svých vlastníků. Data postav: Marvel Database a DC Database (Fandom, CC BY-SA), Wikidata, Superhero API.',
+    'site.note': 'Neoficiální fanouškovský web. Marvel, DC a všechny postavy jsou ochrannými známkami svých vlastníků. Data postav: Marvel Database a DC Database (Fandom, CC BY-SA), Wikidata, Superhero API.',
     'nav.choose': 'Výběr univerza',
     'nav.home': 'Domů',
     'nav.main': 'Hlavní navigace',
@@ -16,15 +16,15 @@ const STRINGS = {
     'hub.eventsDesc': 'Velké crossovery a ságy – o čem byly a které komiksy k nim patří.',
     'hub.facts': 'V kostce',
     'hub.source': 'Text: vlastní shrnutí podle veřejně dostupných zdrojů o historii vydavatelství.',
-    'ev.title': 'Hlavní události {u}',
+    'ev.title': 'Hlavní události {ug}',
     'ev.lead': 'Velké crossovery, které změnily celý komiksový svět. Ke každé události najdeš shrnutí příběhu a seznam komiksů, ve kterých se odehrála.',
     'ev.loading': 'Načítám události…',
     'ev.loadingOne': 'Načítám událost…',
     'ev.loadingDetail': 'Načítám podrobný děj z Fandomu…',
     'ev.error': 'Událost se nepodařilo načíst.',
-    'ev.count': '{n} událostí',
-    'ev.comicsCount': '{n} komiksů',
-    'ev.shown': '(zobrazeno {n})',
+    'ev.count': ['{n} událost', '{n} události', '{n} událostí'],
+    'ev.comicsCount': ['{n} komiks', '{n} komiksy', '{n} komiksů'],
+    'ev.shown': ['(zobrazen {n})', '(zobrazeny {n})', '(zobrazeno {n})'],
     'ev.lore': 'O čem událost je',
     'ev.detail': 'Podrobný děj',
     'ev.comics': 'Komiksy události',
@@ -35,7 +35,7 @@ const STRINGS = {
     'ev.order': 'seřazeno podle data vydání',
     'ev.noDetail': 'Podrobný děj se nepodařilo načíst.',
     'ev.openFandom': 'Otevřít na Fandomu',
-    'u.characters': '{u} postavy',
+    'u.characters': 'Postavy {ug}',
     'u.switch': 'Přepnout na',
     'u.search': 'Hledat',
     'u.searchPh': 'Jméno postavy…',
@@ -58,7 +58,7 @@ const STRINGS = {
     'c.loading': 'Načítám postavu…',
     'c.notFound': 'Postava nebyla nalezena.',
     'c.origin': 'Příběh a původ postavy',
-    'c.originLoading': 'Načítám příběh z Fandom wiki…',
+    'c.originLoading': 'Načítám příběh z Fandomu…',
     'c.originError': 'Příběh se nepodařilo načíst ({e}).',
     'c.originEnOnly': '',
     'c.translate': 'Přeložit do češtiny',
@@ -67,11 +67,13 @@ const STRINGS = {
     'c.machine': 'Strojový překlad z angličtiny.',
     'c.untranslated': 'Překlad se teď nepodařilo načíst, text je zatím v angličtině.',
     'c.retry': 'Zkusit znovu',
+    'c.prevImage': 'Předchozí obrázek',
+    'c.nextImage': 'Další obrázek',
     'c.loadMore': 'Načíst další',
     'c.noStory': 'Příběh této postavy zatím v databázi není.',
-    'c.searchFandom': 'Hledat postavu na Fandom wiki',
+    'c.searchFandom': 'Hledat postavu na Fandomu',
     'c.appsCount': 'Celkem výskytů v komiksech: {n}',
-    'c.appsPartial': 'Zobrazeno prvních {n} podle data vydání.',
+    'c.appsPartial': ['Zobrazen první komiks podle data vydání.', 'Zobrazeny první {n} komiksy podle data vydání.', 'Zobrazeno prvních {n} komiksů podle data vydání.'],
     's.universe': 'Vesmír / realita',
     's.currentAlias': 'Současná přezdívka',
     's.identity': 'Identita',
@@ -148,8 +150,8 @@ const STRINGS = {
     'ev.loadingOne': 'Loading event…',
     'ev.loadingDetail': 'Loading the detailed plot from Fandom…',
     'ev.error': 'The event could not be loaded.',
-    'ev.count': '{n} events',
-    'ev.comicsCount': '{n} comics',
+    'ev.count': ['{n} event', '{n} events'],
+    'ev.comicsCount': ['{n} comic', '{n} comics'],
     'ev.shown': '({n} shown)',
     'ev.lore': 'What the event is about',
     'ev.detail': 'Detailed plot',
@@ -193,6 +195,8 @@ const STRINGS = {
     'c.machine': '',
     'c.untranslated': '',
     'c.retry': 'Retry',
+    'c.prevImage': 'Previous image',
+    'c.nextImage': 'Next image',
     'c.loadMore': 'Load more',
     'c.noStory': 'This character\'s story is not in the database yet.',
     'c.searchFandom': 'Search on the Fandom wiki',
@@ -268,8 +272,20 @@ function readLang() {
 export const lang = readLang();
 document.documentElement.lang = lang;
 
+// 2. pád názvu univerza (Postavy Marvelu, Hlavní události DC)
+const GEN = { cs: { Marvel: 'Marvelu', DC: 'DC' }, en: {} };
+
+// Množné číslo: hodnota může být pole tvarů – čeština [1, 2–4, 5+], angličtina [1, jinak]
+function plural(forms, n) {
+  if (!Array.isArray(forms)) return forms;
+  n = Math.abs(Number(n));
+  if (lang === 'cs') return forms[n === 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2] ?? forms.at(-1);
+  return forms[n === 1 ? 0 : 1] ?? forms.at(-1);
+}
+
 export function t(key, vars = {}) {
-  const s = STRINGS[lang][key] ?? STRINGS.cs[key] ?? key;
+  const s = plural(STRINGS[lang][key] ?? STRINGS.cs[key] ?? key, vars.n);
+  if (vars.u && !vars.ug) vars = { ...vars, ug: GEN[lang]?.[vars.u] || vars.u };
   return s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 }
 
@@ -334,6 +350,22 @@ async function webTranslate(texts, onBatch) {
   if (failed && failed === batches.length) throw new Error('translate failed');
 }
 
+// Vlastní jména (postavy, týmy, místa, komiksy) zůstávají v originále: před překladem se nahradí
+// zástupnými značkami ZX0XZ a po překladu se vrátí. Chrání se slova s velkým písmenem uprostřed věty.
+const NOT_NAMES = new Set(('I January February March April May June July August September October November December ' +
+  'Monday Tuesday Wednesday Thursday Friday Saturday Sunday American British English French German Russian Chinese ' +
+  'Japanese African European Asian Soviet Christmas Mr Mrs Ms Dr').split(' '));
+function protect(text) {
+  const names = [];
+  const masked = text.replace(/(^|[^.!?:;"“(\s]\s+)([A-Z][\w'’.-]*[\w’'](?:\s+(?:of|the|de|von|van)?\s*[A-Z][\w'’.-]*[\w’'])*)/g, (m, pre, name) => {
+    if (!pre || NOT_NAMES.has(name)) return m;
+    names.push(name);
+    return `${pre}ZX${names.length - 1}XZ`;
+  });
+  return { masked, names };
+}
+const unprotect = (text, names) => text.replace(/ZX\s?(\d+)\s?XZ[a-zá-ž]*/gi, (m, k) => names[+k] ?? m);
+
 export async function translateEnglish(elements) {
   if (lang !== 'cs') return 'done';
   const els = elements.filter(e => e && e.textContent.trim());
@@ -346,7 +378,10 @@ export async function translateEnglish(elements) {
       if (avail === 'available') {
         const tr = await self.Translator.create(opts);
         for (const e of els) {
-          try { e.textContent = await tr.translate(e.textContent); } catch { /* ponechat anglicky */ }
+          try {
+            const { masked, names } = protect(e.textContent);
+            e.textContent = unprotect(await tr.translate(masked), names);
+          } catch { /* ponechat anglicky */ }
         }
         return 'done';
       }
@@ -354,8 +389,9 @@ export async function translateEnglish(elements) {
   }
   // 2) jinak webová služba
   try {
-    await webTranslate(els.map(e => e.textContent.trim()), (idx, parts) => {
-      idx.forEach((i, k) => { if (parts[k]) els[i].textContent = parts[k]; });
+    const prot = els.map(e => protect(e.textContent.trim()));
+    await webTranslate(prot.map(x => x.masked), (idx, parts) => {
+      idx.forEach((i, k) => { if (parts[k]) els[i].textContent = unprotect(parts[k], prot[i].names); });
     });
     return 'done';
   } catch {

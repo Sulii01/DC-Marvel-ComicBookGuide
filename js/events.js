@@ -21,7 +21,7 @@ try {
   $('state').hidden = true;
   $('count').textContent = t('ev.count', { n: list.length });
   for (const e of list) {
-    const name = e.title[lang] || e.title.en;
+    const name = e.title.en;   // názvy událostí v originále
     const teaser = (e.lore[lang] || e.lore.en).split(/(?<=[.!?])\s/)[0];
     const img = el('img', { alt: name, loading: 'lazy' });
     const cover = el('div', { class: 'event-cover' }, img);

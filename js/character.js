@@ -1,6 +1,6 @@
 import { getUniverse, loadOne, ALIGNMENT, overrideFor, clean, el, setImage, nameOf, descOf } from './data.js';
 import { t, tv, lang, loadDictionary, translateEnglish, translateBox } from './i18n.js';
-import { loadFandomPage, loadAppearances, loadIssueCovers, issueLabel, fandomUrl, splitSections, toSafe, comicCard } from './fandom.js';
+import { loadFandomPage, loadAppearances, loadIssueCovers, issueLabel, fandomUrl, splitSections, toSafe, comicCard, loadGallery } from './fandom.js';
 
 const u = getUniverse();
 const id = new URLSearchParams(location.search).get('id');
@@ -33,9 +33,11 @@ function renderBase(c) {
   $('crumbs')?.append(' / ', el('a', { href: uniLink(), text: t('u.characters', { u: u.label }) }), ` / ${name}`);
   $('name').textContent = name;
   $('real').textContent = c.realName && c.realName !== name ? fandomWords(c.realName) : '';
-  const desc = descOf(c);
+  // obecné popisy z Wikidat („fiktivní postava“) nic neříkají – nezobrazovat
+  const GENERIC = /^(fiktivní|komiksová)? ?postava$|^fictional (character|human)$|^comic(s)? character$/i;
+  const desc = GENERIC.test((descOf(c) || '').trim()) ? null : descOf(c);
   if (desc) $('real').after(el('p', { class: 'desc', text: desc }));
-  else if (lang === 'cs' && c.desc) {
+  else if (lang === 'cs' && c.desc && !GENERIC.test(c.desc.trim()) && !/^fictional/i.test(c.desc)) {
     // český popis chybí – přeložit anglický, jinak nezobrazovat
     const p = el('p', { class: 'desc', text: c.desc, hidden: '' });
     $('real').after(p);
@@ -63,7 +65,7 @@ function renderBase(c) {
     [t('s.identity'), fx(c.identity), true],
     [t('s.birthplace'), fx(c.birthplace || c.birthplaceF)],
     [t('s.citizenship'), fx(c.citizenship), true],
-    [t('s.universe'), c.universe, true],
+    [t('s.universe'), c.universe],
     [t('s.origin'), fx(c.origin), true],
     [t('s.firstApp'), first ? `${first}${c.year && !String(first).includes(c.year) ? ` (${c.year})` : ''}` : (c.year ? String(c.year) : '')],
     [t('s.publisher'), u.publisher],
@@ -84,8 +86,8 @@ function renderBase(c) {
     [t('s.species'), tv(c.species)],
     [t('s.height'), fandomWords(metric(c.height))],
     [t('s.weight'), fandomWords(metric(c.weight))],
-    [t('s.eyes'), fx(c.eyes || c.eyesF)],
-    [t('s.hair'), fx(c.hair || c.hairF)],
+    [t('s.eyes'), String(fx(c.eyes || c.eyesF) || '').replace(/\s*oči\b/i, '')],
+    [t('s.hair'), String(fx(c.hair || c.hairF) || '').replace(/\s*vlasy\b/i, '')],
     [t('s.skin'), fx(c.skin), true],
     [t('s.features'), c.features, true],
   ]);
@@ -156,6 +158,7 @@ async function loadWiki(c) {
         frame.classList.remove('loading');
         img.closest('figure').hidden = false;
         $('credit').replaceChildren(`${t('c.image')}: `, el('a', { href: fd.url, target: '_blank', rel: 'noopener', text: `${u.label} Fandom` }));
+        setupGallery(c, fd.image, false);
       };
       pre.onerror = fallback;
       pre.src = fd.image;
@@ -164,6 +167,8 @@ async function loadWiki(c) {
       fallback();
     }
   }
+
+  if (usingCustom) setupGallery(c, custom, true);
 
   // ---- Doplňující údaje z infoboxu Fandomu (jen co v databázi chybí)
   if (fd) addFandomSpecs(c, fd.fields);
@@ -312,7 +317,7 @@ function showStory(origin, story, c) {
 /* ---------------- Filmy a seriály ---------------- */
 
 function mediaCard(m, label) {
-  const title = (lang === 'cs' && m.nameCs) || m.name;
+  const title = m.name;   // názvy filmů a seriálů v originále
   const cover = el('div', { class: 'cover' }, el('span', { class: 'cover-ph', text: title }));
   const info = el('div', { class: 'comic-info' },
     el('small', { text: m.year ? `${label} · ${m.year}` : label }), el('span', { class: 'comic-title', text: title }));
@@ -365,11 +370,69 @@ function renderMedia(c) {
   $('media-source').hidden = !any;
 }
 
-// Rozmazaný obrázek postavy v pozadí horní části stránky
+// Rozmazaný obrázek postavy v pozadí horní části stránky (jen podle prvního obrázku)
 $('full').addEventListener('load', () => {
   const src = $('full').currentSrc || $('full').src;
-  if (src) $('hero-bg').style.backgroundImage = `url("${src.replace(/"/g, '%22')}")`;
-});
+  if (src && !$('hero-bg').style.backgroundImage) $('hero-bg').style.backgroundImage = `url("${src.replace(/"/g, '%22')}")`;
+}, { once: false });
+
+/* ---------------- Galerie obrázků postavy ---------------- */
+
+// Další obrázky z Fandomu ve velkém rámečku: šipky, náhledy, na mobilu posun prstem
+async function setupGallery(c, firstSrc, firstCustom) {
+  if (!c.fandom) return;
+  const more = await loadGallery(u.key, c.fandom).catch(() => []);
+  const list = [{ src: firstSrc, custom: firstCustom }, ...more.filter(x => x.src !== firstSrc)];
+  if (list.length < 2) return;
+  const img = $('full');
+  const fig = img.closest('figure');
+  const frame = fig.querySelector('.frame');
+  let i = 0;
+  const counter = el('span', { class: 'g-count' });
+  const thumbs = el('div', { class: 'g-thumbs', role: 'tablist' });
+  const show = n => {
+    i = (n + list.length) % list.length;
+    const x = list[i];
+    frame.classList.add('switching');
+    const pre = new Image();
+    pre.referrerPolicy = 'no-referrer';
+    pre.onload = pre.onerror = () => {
+      img.classList.toggle('custom', !!x.custom);
+      img.src = x.src;
+      frame.classList.remove('switching');
+    };
+    pre.src = x.src;
+    counter.textContent = `${i + 1} / ${list.length}`;
+    [...thumbs.children].forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+    const th = thumbs.children[i];   // posunout jen pás náhledů, ne celou stránku
+    if (th) thumbs.scrollTo({ left: th.offsetLeft - (thumbs.clientWidth - th.offsetWidth) / 2, behavior: 'smooth' });
+  };
+  list.forEach((x, k) => {
+    const b = el('button', { type: 'button', class: 'g-thumb', role: 'tab', 'aria-label': `${t('c.image')} ${k + 1}` },
+      el('img', { src: x.src, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' }));
+    b.querySelector('img').onerror = () => { b.remove(); };
+    b.onclick = () => show(k);
+    thumbs.append(b);
+  });
+  const prev = el('button', { type: 'button', class: 'g-nav prev', 'aria-label': t('c.prevImage'), text: '‹' });
+  const next = el('button', { type: 'button', class: 'g-nav next', 'aria-label': t('c.nextImage'), text: '›' });
+  prev.onclick = () => show(i - 1);
+  next.onclick = () => show(i + 1);
+  frame.append(prev, next, counter);
+  frame.after(thumbs);
+  // posun prstem
+  let x0 = null;
+  frame.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  frame.addEventListener('touchend', e => {
+    if (x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+  fig.classList.add('has-gallery');
+  counter.textContent = `1 / ${list.length}`;
+  thumbs.children[0]?.setAttribute('aria-selected', 'true');
+}
 document.documentElement.style.setProperty('--topbar-h', `${document.querySelector('.topbar')?.offsetHeight || 62}px`);
 
 try {

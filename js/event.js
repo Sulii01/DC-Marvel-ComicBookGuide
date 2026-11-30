@@ -14,11 +14,10 @@ async function main() {
   const list = await fetch(`data/events/${u.key}.json`).then(r => r.json());
   const e = list.find(x => x.id === id);
   if (!e) throw new Error('not found');
-  const name = e.title[lang] || e.title.en;
+  const name = e.title.en;   // názvy událostí v originále
   document.title = `${name} – ${u.label} – Comic Book Guide`;
   $('kicker').textContent = `${t('nav.events')} · ${u.label} · ${e.year}`;
   $('name').textContent = name;
-  if (e.title.en !== name) $('sub').textContent = e.title.en;
   for (const p of (e.lore[lang] || e.lore.en).split(/\n+/)) $('lore').append(el('p', { text: p }));
 
   if (e.img) {

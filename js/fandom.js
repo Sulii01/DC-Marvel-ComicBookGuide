@@ -149,3 +149,31 @@ export function baseTitle(t) {
           .replace(/,?\s+vol(ume|\.)?\s*\d+.*$/i, '').replace(/[,:;\s]+$/, '').trim() || t;
 }
 
+
+/**
+ * Další obrázky postavy z Fandomu (stránka „<postava>/Gallery“, jinak obrázky z hlavní stránky).
+ * Přednost mají obrázky, na kterých je postava sama („<stránka> from …“). Vrací [{ src, thumb, title }].
+ */
+export async function loadGallery(u, title, max = 14) {
+  const files = async page => {
+    const d = await api(u, { action: 'query', generator: 'images', titles: page, gimlimit: '200',
+      prop: 'imageinfo', iiprop: 'url|size', iiurlwidth: '800' }).catch(() => null);
+    return (d?.query?.pages || []).filter(p => p.imageinfo?.[0]);
+  };
+  let list = await files(`${title}/Gallery`);
+  if (list.length < 3) list = list.concat(await files(title));
+  const base = title.toLowerCase();
+  const good = p => {
+    const i = p.imageinfo[0];
+    return i.width >= 300 && i.height >= 300 && /\.(jpe?g|png|webp)$/i.test(p.title) &&
+      !/\b(logo|icon|symbol|signature|textless.*variant|blank)\b/i.test(p.title);
+  };
+  const name = p => p.title.replace(/^File:/, '').toLowerCase();
+  const score = p => (name(p).startsWith(`${base} from`) ? 0 : name(p).startsWith(base) ? 1 : name(p).includes(base) ? 2 : 3);
+  const seen = new Set();
+  return list.filter(good).sort((a, b) => score(a) - score(b))
+    .filter(p => score(p) < 3)
+    .map(p => ({ src: p.imageinfo[0].thumburl || p.imageinfo[0].url, title: p.title.replace(/^File:|\.\w+$/g, '') }))
+    .filter(x => !seen.has(x.src) && seen.add(x.src))
+    .slice(0, max);
+}
