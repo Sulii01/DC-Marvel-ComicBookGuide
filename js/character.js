@@ -381,7 +381,7 @@ $('full').addEventListener('load', () => {
 // Další obrázky z Fandomu ve velkém rámečku: šipky, náhledy, na mobilu posun prstem
 async function setupGallery(c, firstSrc, firstCustom) {
   if (!c.fandom) return;
-  const more = await loadGallery(u.key, c.fandom).catch(() => []);
+  const more = await loadGallery(u.key, c.fandom, [c.baseName || c.name, c.alias, ...(c.aliases || []).slice(0, 3)]).catch(() => []);
   const list = [{ src: firstSrc, custom: firstCustom }, ...more.filter(x => x.src !== firstSrc)];
   if (list.length < 2) return;
   const img = $('full');

@@ -151,29 +151,60 @@ export function baseTitle(t) {
 
 
 /**
- * Další obrázky postavy z Fandomu (stránka „<postava>/Gallery“, jinak obrázky z hlavní stránky).
- * Přednost mají obrázky, na kterých je postava sama („<stránka> from …“). Vrací [{ src, thumb, title }].
+ * Další obrázky postavy z Fandomu – obálky bez textu („Textless“), na kterých je postava sama,
+ * ne komiksové panely. Zdroj: stránka „<postava>/Gallery“ (jinak obrázky hlavní stránky).
+ * Přednost mají obálky sérií se jménem postavy („Thanos Vol 1 1 Textless“). Vrací [{ src, title }].
  */
-export async function loadGallery(u, title, max = 14) {
+export async function loadGallery(u, title, names = [], max = 14) {
   const files = async page => {
-    const d = await api(u, { action: 'query', generator: 'images', titles: page, gimlimit: '200',
-      prop: 'imageinfo', iiprop: 'url|size', iiurlwidth: '800' }).catch(() => null);
-    return (d?.query?.pages || []).filter(p => p.imageinfo?.[0]);
+    let out = [];
+    let cont = {};
+    for (let k = 0; k < 3; k++) {      // velké galerie mají přes 500 souborů
+      const d = await api(u, { action: 'query', generator: 'images', titles: page, gimlimit: '500',
+        prop: 'imageinfo', iiprop: 'url|size', iiurlwidth: '800', ...cont }).catch(() => null);
+      out = out.concat((d?.query?.pages || []).filter(p => p.imageinfo?.[0]));
+      if (!d?.continue?.gimcontinue) break;
+      cont = { gimcontinue: d.continue.gimcontinue };
+    }
+    return out;
   };
+  // 1) obálky vlastních sérií postavy („Wolverine Vol 2 154 Textless.jpg“) – rovnoměrně z různých období
+  const own = [];
+  for (const n of [...new Set(names.filter(Boolean).map(n => n.replace(/\s*\(.*\)$/, '').trim()))].filter(n => n.length > 2).slice(0, 2)) {
+    const d = await api(u, { action: 'query', list: 'allimages', aiprefix: `${n} Vol`, ailimit: '500', aiprop: 'url|size' }).catch(() => null);
+    const hits = (d?.query?.allimages || []).filter(x => /Textless/i.test(x.name) && !/B&W|sketch|blank|virgin/i.test(x.name) &&
+      x.width >= 400 && x.height >= x.width);
+    hits.sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }));
+    const step = Math.max(1, hits.length / 10);
+    for (let k = 0; k < hits.length && own.length < 10; k += step) {
+      const x = hits[Math.floor(k)];
+      own.push({ src: x.width > 900 ? sized(x.url, 800) : x.url, title: x.name.replace(/_/g, ' ').replace(/\.\w+$/, '') });
+    }
+  }
+  if (own.length >= max) return own.slice(0, max);
+
+  // 2) obálky z galerie postavy
   let list = await files(`${title}/Gallery`);
   if (list.length < 3) list = list.concat(await files(title));
   const base = title.toLowerCase();
+  const keys = [...new Set(names.filter(Boolean).map(n => n.toLowerCase().replace(/\s*\(.*\)$/, '')))].filter(n => n.length > 2);
+  const fname = p => p.title.replace(/^File:/, '').toLowerCase();
+  const cover = p => /textless|\bcover\b/.test(fname(p));
+  const score = p => {
+    const n = fname(p);
+    if (!cover(p)) return 9;                                          // panel z komiksu – nechceme
+    if (keys.some(k => n.startsWith(k + ' vol') || n.startsWith(k + ':'))) return /variant/.test(n) ? 1 : 0;   // vlastní série postavy
+    if (n.startsWith(base)) return 2;                                 // „<postava> from … cover“
+    return /variant/.test(n) ? 4 : 3;                                 // obálky týmových sérií
+  };
   const good = p => {
     const i = p.imageinfo[0];
-    return i.width >= 300 && i.height >= 300 && /\.(jpe?g|png|webp)$/i.test(p.title) &&
-      !/\b(logo|icon|symbol|signature|textless.*variant|blank)\b/i.test(p.title);
+    return i.height >= 400 && i.height >= i.width * 0.9 && /\.(jpe?g|png|webp)$/i.test(p.title);  // na výšku – celá postava
   };
-  const name = p => p.title.replace(/^File:/, '').toLowerCase();
-  const score = p => (name(p).startsWith(`${base} from`) ? 0 : name(p).startsWith(base) ? 1 : name(p).includes(base) ? 2 : 3);
-  const seen = new Set();
-  return list.filter(good).sort((a, b) => score(a) - score(b))
-    .filter(p => score(p) < 3)
-    .map(p => ({ src: p.imageinfo[0].thumburl || p.imageinfo[0].url, title: p.title.replace(/^File:|\.\w+$/g, '') }))
-    .filter(x => !seen.has(x.src) && seen.add(x.src))
+  const seen = new Set(own.map(x => x.src));
+  return own.concat(list.filter(good).map(p => ({ p, s: score(p) })).filter(x => x.s < 9)
+    .sort((a, b) => a.s - b.s || fname(a.p).localeCompare(fname(b.p), 'en', { numeric: true }))
+    .map(({ p }) => ({ src: p.imageinfo[0].thumburl || p.imageinfo[0].url, title: p.title.replace(/^File:|\.\w+$/g, '') }))
+    .filter(x => !seen.has(x.src) && seen.add(x.src)))
     .slice(0, max);
 }
