@@ -20,6 +20,8 @@ ROOT = B.ROOT
 SUB = {"marvel": "marvel", "dc": "dc"}
 CHAR_TEMPLATE = re.compile(r"\{\{\s*(Marvel|DC) Database:Character Template", re.I)
 LINK = re.compile(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]")
+# verze z animovaných a hraných seriálů a filmů (MCU) – postava z webu je komiksová
+SCREEN = re.compile(r"\((DCAU|Earth-199999|Earth-9997|Earth-96283|Earth-120703|Earth-121698|[^)]*(TV Series|Film|Movie)[^)]*)\)$", re.I)
 SKIP_TITLE = re.compile(r" Vol \d|\(Collected\)|/|^Category:|^File:|Gallery|Appearances|\((film|TV Series|video game)", re.I)
 
 
@@ -75,21 +77,48 @@ def run(u):
             cs += search(u, re.sub(r"\s*\(.*\)$", "", n))
         cands[c["id"]] = [x for x in dict.fromkeys(cs) if x not in taken]
     texts = wikitexts(u, sorted({t for cs in cands.values() for t in cs}))
+    allpages = sorted({t for cs in cands.values() for t in cs if CHAR_TEMPLATE.search(texts.get(t, "")[:600])})
+    papps = {}
+    for part in B.chunks(allpages, 50):
+        d = api(u, {"action": "query", "prop": "categoryinfo", "titles": "|".join(f"Category:{t}/Appearances" for t in part)})
+        for p in d.get("query", {}).get("pages", []):
+            papps[p["title"][9:-12]] = p.get("categoryinfo", {}).get("pages", 0)
+    # jména, která už má jiná (propojená) postava – nepropojená postava se stejným jménem je nejspíš duplicita
+    used = set()
+    for c in chars:
+        if c.get("fandom"):
+            used |= {norm(c.get("name") or ""), norm(c.get("alias") or ""), norm(c.get("realName") or "")} - {""}
+            r = norm(c.get("realName") or "").split()
+            if len(r) > 2:
+                used.add(f"{r[0]} {r[-1]}")   # „Peter Benjamin Parker“ -> „Peter Parker“
     found = {}
     for c in todo:
         want = {norm(c.get("baseName") or c["name"]), norm(c["name"]), norm(c.get("alias") or "")} - {""}
         real = norm(c.get("realName") or "")
+        direct = set(wd.get(c["id"], []))
+        if norm(c.get("baseName") or c["name"]) in used:
+            continue
         for t in cands[c["id"]]:
             text = texts.get(t, "")
-            if not CHAR_TEMPLATE.search(text[:600]) or t in taken:
+            if not CHAR_TEMPLATE.search(text[:600]) or t in taken or SCREEN.search(t):
                 continue
-            names = {norm(field(text, f)) for f in ("CurrentAlias", "MainAlias", "Name", "Title")} - {""}
-            names |= {norm(x) for f in ("Aliases",) for x in re.split(r"[;,]", field(text, f))[:30]} - {""}
-            page_real = norm(field(text, "RealName"))
-            title_name = norm(re.sub(r"\s*\(.*\)$", "", t))
-            if not (want & (names | {title_name})):
+            # „Invisible Kid (Jacques Foccart)“: jméno v závorce musí být v názvu stránky nebo ve skutečném jménu
+            m = re.search(r"\(([^)]*)\)$", c["name"])
+            if m and not re.search(r"fictional|comics|character|#", m.group(1), re.I):
+                extra = set(norm(m.group(1)).split())
+                if extra and not extra & set((norm(t) + " " + norm(field(text, "RealName"))).split()):
+                    continue
+            # odkaz z Wikidat se bere vždy; jinak přesná hlavní přezdívka / jméno a aspoň 5 výskytů
+            # mimo hlavní realitu jen známé verze (aspoň 20 výskytů), jinak aspoň 5
+            need = 5 if B.EARTHS[u].search(t) else 20
+            if papps.get(t, 0) < need:
                 continue
+            if t not in direct:
+                names = {norm(field(text, f)) for f in ("CurrentAlias", "MainAlias", "Name")} - {""}
+                if not (want & names):
+                    continue
             # skutečné jméno (Wikidata) musí sedět, pokud ho stránka uvádí
+            page_real = norm(field(text, "RealName"))
             if real and page_real and not (set(real.split()) & set(page_real.split())):
                 continue
             found[c["id"]] = (t, text)

@@ -25,6 +25,7 @@ python3 scripts/build_data.py        # Wikidata + filmy/seriály + čeština -> 
 python3 scripts/fetch_official.py    # oficiální ikony hlav z dc.com -> data/official/dc.json
 python3 scripts/build_fandom.py      # všechny postavy z Fandomu s aspoň 10 výskyty -> data/<u>.json + data/<u>/NN.json
 python3 scripts/build_events.py      # hlavní události podle scripts/events.json -> data/events/<u>.json
+python3 scripts/link_fandom.py       # postavám bez stránky na Fandomu ji dohledá i mimo hlavní realitu (např. Earth -22)
 python3 scripts/build_groups.py      # týmy a místa (scripts/groups.json + týmy z údajů postav) -> data/groups/<u>.json, postavám doplní pole groups
 python3 scripts/build_media.py       # filmy a seriály ze všech postav (+ franšízy z Wikidat, plakáty) -> data/media/<u>.json
 python3 scripts/build_creators.py writer penciler links   # spisovatelé a ilustrátoři z Fandomu -> data/creators/<role>-<u>.json, propojení s postavami a událostmi -> people-<u>.json (až po build_fandom a build_events)
