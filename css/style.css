@@ -681,3 +681,29 @@ img { max-width: 100%; display: block; }
 .variants a:hover .v-img { box-shadow: 0 0 0 2px var(--accent), 0 0 24px -6px var(--glow); }
 .variants strong { font-size: 13px; color: color-mix(in srgb, var(--accent) 55%, #fff); line-height: 1.2; }
 .variants span { font-size: 12px; color: var(--muted); line-height: 1.25; }
+
+/* ---------------- Tvůrci (spisovatelé) ---------------- */
+.badge.role { color: var(--accent); }
+.badge.count { color: var(--muted); }
+.badge.count::before { display: none; }
+.full-image .frame .initials.big {
+  font-family: var(--display); font-size: 96px; font-weight: 800; color: rgba(255, 255, 255, .22);
+  min-height: 320px; display: grid; place-items: center;
+}
+.panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 14px; }
+.panel-head h2 { margin: 0; }
+.sort-pick { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.sort-pick select {
+  appearance: none; -webkit-appearance: none; cursor: pointer;
+  background-color: var(--glass); color: var(--text); font: inherit; font-size: 14px;
+  border: 1px solid var(--line); border-radius: 999px; padding: 8px 38px 8px 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2398a1b3' stroke-width='2.5' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center;
+}
+.sort-pick select option { background: #12151d; color: var(--text); }
+.sort-pick select:focus { outline: none; border-color: color-mix(in srgb, var(--accent) 70%, transparent); }
+@media (max-width: 480px) {
+  .sort-pick { width: 100%; }
+  .sort-pick select { flex: 1; font-size: 16px; }
+}
+#comics-state { padding: 24px 0; }

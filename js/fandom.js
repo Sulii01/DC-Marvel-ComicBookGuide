@@ -26,18 +26,18 @@ const FIELDS = ['RealName', 'CurrentAlias', 'Aliases', 'Affiliation', 'Relatives
   'Origin', 'PlaceOfBirth', 'Creators', 'First'];
 
 /** Stáhne stránku postavy: obrázek z infoboxu, údaje z infoboxu a HTML dokument (pro historii). */
-export async function loadFandomPage(u, title) {
+export async function loadFandomPage(u, title, fieldNames = FIELDS) {
   const d = await api(u, { action: 'parse', page: title, prop: 'text', redirects: '1', disableeditsection: '1' });
   const doc = new DOMParser().parseFromString(d.parse.text, 'text/html');
   const box = doc.querySelector('aside.portable-infobox');
   const fields = {};
-  for (const f of FIELDS) {
+  for (const f of fieldNames) {
     const n = box?.querySelector(`[data-source="${f}"] .pi-data-value`);
     if (!n) continue;
     n.querySelectorAll('sup, .reference, style, script').forEach(x => x.remove());
     n.querySelectorAll('br').forEach(br => br.replaceWith('; '));
     const v = n.textContent.replace(/\[\d+\]/g, '').replace(/\s+/g, ' ').replace(/(;\s*)+/g, '; ').replace(/^[;\s]+|[;\s]+$/g, '').trim();
-    if (v) fields[f] = v;
+    if (v && !fields[f]) fields[f] = v;
   }
   const imgEl = box?.querySelector('.pi-image img, figure img, img');
   const raw = imgEl && (imgEl.closest('a')?.getAttribute('href') || imgEl.getAttribute('data-src') || imgEl.getAttribute('src'));
@@ -221,4 +221,45 @@ export async function loadVariants(u, title, max = 24) {
     .map(p => ({ title: p.title, reality: (p.title.match(/\(([^()]*)\)$/) || [])[1] || '', img: p.thumbnail?.source || null, url: fandomUrl(u, p.title) }))
     .filter(v => v.img)            // jen varianty s obrázkem
     .slice(0, max);
+}
+
+/**
+ * Komiksy tvůrce (kategorie „<jméno>/Writer“ apod.) s datem vydání – jen jednotlivá čísla, bez souborných vydání.
+ * Marvel Database má datum v řadicím klíči kategorie; DC Database ne, tam se datum čte z infoboxu
+ * přes DynamicPageList (po 500 položkách). Vrací [{ title, date: 'YYYY-MM-DD' | null, year }].
+ */
+const ISSUE_TITLE = / Vol \d+ [^ ]+$/;
+export async function loadCreatorWorks(u, cat, total = 0) {
+  const out = [];
+  if (u === 'dc') {
+    const pages = Math.max(1, Math.ceil((total || 500) / 500));
+    const one = async offset => {
+      const text = `{{#dpl:category=${cat}|namespace=|include={DC Database:Comic Template}:Year:Month:Day|table=,t,y,m,d|count=500|offset=${offset}|ordermethod=title}}`;
+      const d = await api(u, { action: 'parse', text, prop: 'text', contentmodel: 'wikitext', disablelimitreport: '1' });
+      const doc = new DOMParser().parseFromString(d.parse.text, 'text/html');
+      return [...doc.querySelectorAll('tr')].slice(1).map(tr => {
+        const td = [...tr.querySelectorAll('td')].map(x => x.textContent.trim());
+        const title = tr.querySelector('a')?.getAttribute('title') || td[0];
+        const y = +td[1], m = +td[2] || 1, day = +td[3] || 1;
+        const date = y > 1900 ? `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}` : null;
+        return { title, date, year: date ? y : null };
+      });
+    };
+    const res = await Promise.all(Array.from({ length: pages }, (_, i) => one(i * 500)));
+    out.push(...res.flat());
+  } else {
+    let cont = {};
+    do {
+      const d = await api(u, { action: 'query', list: 'categorymembers', cmtitle: `Category:${cat}`,
+        cmlimit: '500', cmprop: 'title|sortkeyprefix', cmtype: 'page', ...cont });
+      for (const m of d.query?.categorymembers || []) {
+        const date = (m.sortkeyprefix || '').match(/(\d{4})(\d{2})(\d{2})\b/) || (m.sortkeyprefix || '').match(/(\d{4})-(\d{2})/);
+        const ds = date ? `${date[1]}-${date[2]}-${date[3] || '01'}` : null;
+        out.push({ title: m.title, date: ds, year: date ? Number(date[1]) : null });
+      }
+      cont = d.continue?.cmcontinue ? { cmcontinue: d.continue.cmcontinue } : null;
+    } while (cont);
+  }
+  const seen = new Set();
+  return out.filter(x => ISSUE_TITLE.test(x.title) && !seen.has(x.title) && seen.add(x.title));
 }

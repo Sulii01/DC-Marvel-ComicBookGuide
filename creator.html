@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- obrázky z Fandomu (static.wikia.nocookie.net) se s cizím referrerem nenačtou -->
+  <meta name="referrer" content="no-referrer">
+  <title>Tvůrce – Comic Book Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar"></header>
+
+  <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+  <main class="wrap">
+    <div id="state" class="state" data-i18n="cr.loadingOne">Načítám tvůrce…</div>
+    <article id="content" hidden>
+      <div class="hero-layout">
+        <figure class="full-image" id="photo-fig">
+          <div class="frame backdrop"><img id="full" alt=""></div>
+          <figcaption class="credit" id="credit"></figcaption>
+        </figure>
+
+        <div>
+          <div class="char-title">
+            <h1 id="name"></h1>
+            <div class="real" id="real"></div>
+            <div id="badges"></div>
+          </div>
+
+          <section class="panel" id="info-panel" hidden>
+            <h2 data-i18n="cr.info">Údaje</h2>
+            <dl class="specs" id="info"></dl>
+          </section>
+
+          <section class="panel">
+            <h2 data-i18n="cr.bio">Životopis</h2>
+            <div id="bio" class="bio"><p class="state" data-i18n="cr.loading">Načítám…</p></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="comics-title"></h2>
+          <label class="sort-pick"><span data-i18n="cr.sortComics">Řadit komiksy</span>
+            <select id="sort">
+              <option value="az" data-i18n="cr.sort.az">Abecedně</option>
+              <option value="new" data-i18n="cr.sort.new">Od nejnovějšího</option>
+              <option value="old" data-i18n="cr.sort.old">Od nejstaršího</option>
+            </select>
+          </label>
+        </div>
+        <p class="state" id="comics-state" data-i18n="cr.loadingComics">Načítám komiksy…</p>
+        <ul class="comics" id="comics"></ul>
+        <p class="source" id="comics-source"></p>
+      </section>
+    </article>
+  </main>
+
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/creator.js"></script>
+</body>
+</html>

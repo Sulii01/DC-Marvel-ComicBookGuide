@@ -7,7 +7,7 @@ const params = new URLSearchParams(location.search);
 const u = LABELS[params.get('u')] ? params.get('u') : null;
 const page = location.pathname.split('/').pop() || 'index.html';
 // stránka detailu patří pod svůj seznam
-const section = { 'character.html': 'characters.html', 'event.html': 'events.html' }[page] || page;
+const section = { 'character.html': 'characters.html', 'event.html': 'events.html', 'creator.html': 'creators.html' }[page] || page;
 
 function link(href, content, { cls, title } = {}) {
   const a = document.createElement('a');
@@ -38,6 +38,7 @@ if (bar) {
       link(`universe.html?u=${u}`, logo(u), { cls: 'uni-logo', title: t('nav.about', { u: LABELS[u] }) }),
       link(`characters.html?u=${u}`, t('nav.characters')),
       link(`events.html?u=${u}`, t('nav.events')),
+      link(`creators.html?u=${u}&r=writer`, t('nav.writers')),
       link(`universe.html?u=${other}`, LABELS[other], { cls: 'other', title: t('nav.switch', { u: LABELS[other] }) }),
     );
   }
