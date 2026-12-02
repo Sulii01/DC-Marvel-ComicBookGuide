@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- obrázky z Fandomu (static.wikia.nocookie.net) se s cizím referrerem nenačtou -->
+  <meta name="referrer" content="no-referrer">
+  <title>Filmy a seriály – Comic Book Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar"></header>
+
+  <main class="wrap">
+    <div class="universe-head">
+      <h1 id="title"></h1>
+      <span class="count" id="count"></span>
+    </div>
+    <p class="lead" id="lead"></p>
+
+    <form class="toolbar" id="toolbar" onsubmit="return false">
+      <label><span data-i18n="u.search">Hledat</span>
+        <input type="search" id="q" placeholder="Název…" data-i18n-placeholder="md.searchPh" autocomplete="off">
+      </label>
+      <label><span data-i18n="md.kind">Druh</span>
+        <select id="kind">
+          <option value="" data-i18n="md.all">Vše</option>
+          <option value="film" data-i18n="md.films">Filmy</option>
+          <option value="tv" data-i18n="md.tv">Seriály</option>
+        </select>
+      </label>
+      <label><span data-i18n="md.franchise">Franšíza</span>
+        <select id="fr"><option value="" data-i18n="md.allFr">Všechny franšízy</option></select>
+      </label>
+      <label><span data-i18n="u.sort">Řadit</span>
+        <select id="sort">
+          <option value="new" data-i18n="md.sort.new">Od nejnovějších</option>
+          <option value="old" data-i18n="md.sort.old">Od nejstarších</option>
+          <option value="az" data-i18n="u.sort.az">A → Z</option>
+        </select>
+      </label>
+    </form>
+
+    <div id="state" class="state" data-i18n="gr.loading">Načítám…</div>
+    <ul class="comics media-list" id="grid"></ul>
+  </main>
+
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/media.js"></script>
+</body>
+</html>

@@ -63,8 +63,11 @@ export async function loadAppearances(u, title, max = 2000) {
     const d = await api(u, { action: 'query', list: 'categorymembers', cmtitle: `Category:${title}/Appearances`,
       cmlimit: '500', cmprop: 'title|sortkeyprefix', cmtype: 'page', ...cont });
     for (const m of d.query?.categorymembers || []) {
-      const date = (m.sortkeyprefix || '').match(/(\d{4})-(\d{2})-(\d{2})/);
-      all.push({ title: m.title, date: date ? date[0] : null, year: date ? Number(date[1]) : null });
+      // DC: „… A[ 2006-10-18“, Marvel: „ 1963-09  19630702 Avengers Vol …“ (měsíc obálky, datum vydání)
+      const k = m.sortkeyprefix || '';
+      const d = k.match(/(\d{4})-(\d{2})-(\d{2})/) || k.match(/\b(\d{4})(\d{2})(\d{2})\b/) || k.match(/(\d{4})-(\d{2})()/);
+      const date = d ? `${d[1]}-${d[2]}-${d[3] || '01'}` : null;
+      all.push({ title: m.title, date, year: d ? Number(d[1]) : null });
     }
     cont = d.continue?.cmcontinue ? { cmcontinue: d.continue.cmcontinue } : null;
   } while (cont && all.length < max);

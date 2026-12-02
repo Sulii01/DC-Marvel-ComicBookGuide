@@ -13,6 +13,10 @@ const $ = id => document.getElementById(id);
 const title = t(`cr.${role}.title`, { u: u.label });
 document.title = `${title} – Comic Book Guide`;
 $('title').textContent = title;
+for (const a of $('roles').querySelectorAll('a')) {
+  a.href = `creators.html?u=${u.key}&r=${a.dataset.r}${params.get('lang') ? `&lang=${params.get('lang')}` : ''}`;
+  a.setAttribute('aria-pressed', String(a.dataset.r === role));
+}
 $('q').value = params.get('q') || '';
 $('sort').value = params.get('sort') || 'works';
 

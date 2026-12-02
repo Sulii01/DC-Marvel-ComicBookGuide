@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- obrázky z Fandomu (static.wikia.nocookie.net) se s cizím referrerem nenačtou -->
+  <meta name="referrer" content="no-referrer">
+  <title>Týmy – Comic Book Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar"></header>
+
+  <main class="wrap">
+    <div class="universe-head">
+      <h1 id="title"></h1>
+      <span class="count" id="count"></span>
+    </div>
+
+    <form class="toolbar" id="toolbar" onsubmit="return false">
+      <label><span data-i18n="u.search">Hledat</span>
+        <input type="search" id="q" placeholder="Název…" data-i18n-placeholder="gr.searchPh" autocomplete="off">
+      </label>
+      <label><span data-i18n="u.sort">Řadit</span>
+        <select id="sort">
+          <option value="apps" data-i18n="gr.sort.apps">Podle počtu výskytů</option>
+          <option value="az" data-i18n="u.sort.az">A → Z</option>
+          <option value="za" data-i18n="u.sort.za">Z → A</option>
+        </select>
+      </label>
+    </form>
+
+    <div id="state" class="state" data-i18n="gr.loading">Načítám…</div>
+    <div class="grid groups-grid" id="grid"></div>
+  </main>
+
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/groups.js"></script>
+</body>
+</html>

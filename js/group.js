@@ -1,0 +1,117 @@
+// Detail týmu nebo místa: obrázek, údaje, popis a historie z Fandomu, členové / obyvatelé a výskyty v komiksech.
+import { getUniverse, el, initials } from './data.js';
+import { t, lang, translateEnglish, translateBox } from './i18n.js';
+import { loadFandomPage, loadAppearances, fandomUrl, issueLabel, splitSections, toSafe } from './fandom.js';
+import { charGrid, comicList } from './cards.js';
+import { loadPeople, creatorLinks } from './people.js';
+
+const u = getUniverse();
+const params = new URLSearchParams(location.search);
+const kind = params.get('k') === 'places' ? 'places' : 'teams';
+const id = params.get('id');
+if (!u || !id) location.replace('index.html');
+document.body.classList.add(u.key);
+const $ = x => document.getElementById(x);
+// hodnoty, které se v češtině strojově překládají (ostatní jsou vlastní jména)
+const TRANSLATE = new Set(['Status', 'Identity', 'Government', 'Language', 'Population']);
+
+async function main() {
+  const list = await fetch(`data/groups/${u.key}.json`).then(r => r.json());
+  const g = list.find(x => x.id === id);
+  if (!g) throw new Error('not found');
+  document.title = `${g.name} – ${u.label} – Comic Book Guide`;
+  $('kicker').append(el('a', { href: `groups.html?u=${u.key}&k=${kind}`, text: t(`gr.${kind}.title`, { u: u.label }) }));
+  $('name').textContent = g.name;
+  $('badges').append(el('span', { class: 'badge role', text: t(`gr.${kind}.kind`) }),
+    g.apps ? el('span', { class: 'badge count', text: t('gr.apps', { n: g.apps }) }) : null);
+  $('about-title').textContent = t(`gr.${kind}.about`);
+  $('state').hidden = true;
+  $('content').hidden = false;
+
+  renderPhoto(g);
+  await renderInfo(g);
+  for (const key of ['leaders', 'members', 'former', 'related']) {
+    if (!g[key]?.length) continue;
+    if ($(`${key}-title`)) $(`${key}-title`).textContent = t(`gr.${kind}.${key}`);
+    charGrid(u.key, $(key), g[key]).then(n => { if (n) $(`${key}-panel`).hidden = false; });
+  }
+  loadComics(g);
+  const fd = await loadFandomPage(u.key, g.page, []).catch(() => null);
+  if (fd?.image && !g.img) renderPhoto({ ...g, img: fd.image });
+  renderBio(fd, g);
+}
+
+function renderPhoto(g) {
+  const img = $('full');
+  img.alt = g.name;
+  if (!g.img) {
+    img.closest('.frame').replaceChildren(el('span', { class: 'initials big', text: initials(g.name) }));
+    return;
+  }
+  img.src = g.img.replace(/\/scale-to-width-down\/\d+/, '');
+  img.onload = () => { $('hero-bg').style.backgroundImage = `url("${img.src}")`; };
+  img.onerror = () => img.closest('.frame').replaceChildren(el('span', { class: 'initials big', text: initials(g.name) }));
+  $('credit').replaceChildren(`${t('c.image')}: `, el('a', { href: fandomUrl(u.key, g.page), target: '_blank', rel: 'noopener', text: `${u.label} Fandom` }));
+}
+
+async function renderInfo(g) {
+  const dl = $('info');
+  const tr = [];
+  for (const [f, v] of g.facts || []) {
+    const dd = el('dd', { text: v });
+    if (TRANSLATE.has(f)) tr.push(dd);
+    dl.append(el('dt', { text: t(`gr.f.${f}`) }), dd);
+  }
+  if (g.first) {
+    const issue = g.first.replace(/ #/, ' Vol 1 ');
+    dl.append(el('dt', { text: t('gr.first') }), el('dd', {}, el('a', { href: fandomUrl(u.key, /Vol \d/.test(g.first) ? g.first : issue), target: '_blank', rel: 'noopener', class: 'person-link', text: issueLabel(g.first) })));
+  }
+  if (g.creators?.length) {
+    const people = await loadPeople(u.key);
+    dl.append(el('dt', { text: t('gr.creators') }), el('dd', {}, creatorLinks(u.key, people, g.creators)));
+  }
+  if (dl.children.length) $('info-panel').hidden = false;
+  if (lang === 'cs') translateEnglish(tr);
+}
+
+function renderBio(fd, g) {
+  const box = $('bio');
+  const parts = [];
+  if (fd) {
+    const secs = splitSections(fd.doc);
+    const intro = toSafe(secs.find(s => s.title === '__intro')?.nodes || []).filter(n => n.tagName === 'P' && n.textContent.length > 60);
+    parts.push(...intro);
+    for (const s of secs.filter(s => /overview|history|description|culture|geography|points of interest/i.test(s.title))) {
+      const nodes = toSafe(s.nodes);
+      if (nodes.some(n => n.tagName === 'P')) parts.push(el('h3', { text: s.title }), ...nodes);
+    }
+  }
+  const text = parts.filter(p => !/^For (fictional|the|other) .*(visit|see)/i.test(p.textContent));
+  if (!text.some(p => p.tagName === 'P')) {
+    box.replaceChildren(el('p', { class: 'state', text: t('gr.noAbout') }),
+      el('a', { class: 'btn', href: fandomUrl(u.key, g.page), target: '_blank', rel: 'noopener', text: t('ev.openFandom') }));
+    return;
+  }
+  box.replaceChildren(...text);
+  if (text.length > 6) {
+    box.classList.add('collapsed');
+    const btn = el('button', { class: 'btn', type: 'button', text: t('c.showMore') });
+    btn.onclick = () => { box.classList.remove('collapsed'); btn.remove(); };
+    box.after(btn);
+  }
+  box.parentElement.append(el('p', { class: 'source' }, `${t('c.source')}: `,
+    el('a', { href: fd.url, target: '_blank', rel: 'noopener', text: `${u.label} Fandom – ${fd.title}` }), ' (CC BY-SA 4.0)'));
+  if (lang === 'cs') translateBox(box);
+}
+
+async function loadComics(g) {
+  const res = await loadAppearances(u.key, g.page, 3000).catch(() => null);
+  const list = (res?.list || []).filter(x => / Vol \d+ /.test(x.title));
+  if (!list.length) { $('comics-panel').hidden = true; return; }
+  $('comics-state').hidden = true;
+  comicList(u.key, list, $('comics'), $('sort'));
+  $('comics-source').append(t('ev.comicsCount', { n: g.apps > list.length ? g.apps : list.length }), ` · ${t('c.source')}: `,
+    el('a', { href: fandomUrl(u.key, `Category:${g.page}/Appearances`), target: '_blank', rel: 'noopener', text: `${u.label} Fandom` }));
+}
+
+main().catch(() => { $('state').textContent = t('gr.error'); });

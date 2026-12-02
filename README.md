@@ -13,6 +13,9 @@ Všechny stránky mají stejnou horní lištu (`js/nav.js`) převzatou z původn
 - `event.html?u=…&id=…` – detail události: vlastní shrnutí příběhu, podrobný děj z Fandomu a seznam komiksů s obálkami (hlavní série / navazující sešity)
 - `creators.html?u=…&r=writer|penciler` – spisovatelé / ilustrátoři (fotka, počet napsaných komiksů, hledání a řazení)
 - `creator.html?u=…&r=writer&p=…` – detail spisovatele: údaje a životopis z Fandomu, napsané komiksy s obálkami (abecedně / od nejnovějšího / od nejstaršího)
+- `groups.html?u=…&k=teams|places` – týmy a místa; `group.html?u=…&k=…&id=…` – detail: údaje, popis z Fandomu, vůdci, členové / obyvatelé, výskyty v komiksech
+- `media.html?u=…` – filmy a seriály (druh, franšíza, řazení); `work.html?u=…&w=…` – detail díla: plakát, popis z Wikipedie, postavy
+- hledání v horní liště (zkratka / nebo Ctrl+K) – postavy, týmy, místa, události, filmy, tvůrci
 
 ## Zdroje dat
 Data se vytváří skripty (v tomto pořadí):
@@ -22,6 +25,8 @@ python3 scripts/build_data.py        # Wikidata + filmy/seriály + čeština -> 
 python3 scripts/fetch_official.py    # oficiální ikony hlav z dc.com -> data/official/dc.json
 python3 scripts/build_fandom.py      # všechny postavy z Fandomu s aspoň 10 výskyty -> data/<u>.json + data/<u>/NN.json
 python3 scripts/build_events.py      # hlavní události podle scripts/events.json -> data/events/<u>.json
+python3 scripts/build_groups.py      # týmy a místa podle scripts/groups.json -> data/groups/<u>.json
+python3 scripts/build_media.py       # filmy a seriály ze všech postav (+ franšízy z Wikidat, plakáty) -> data/media/<u>.json
 python3 scripts/build_creators.py writer penciler links   # spisovatelé a ilustrátoři z Fandomu -> data/creators/<role>-<u>.json, propojení s postavami a událostmi -> people-<u>.json (až po build_fandom a build_events)
 ```
 

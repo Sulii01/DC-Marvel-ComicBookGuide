@@ -1,8 +1,9 @@
 // Detail tvůrce (spisovatel): fotka, údaje a životopis z Fandomu, seznam komiksů s obálkami a řazením.
-import { getUniverse, el, initials, loadAll, setImage, nameOf, ALIGNMENT } from './data.js';
+import { getUniverse, el, initials } from './data.js';
+import { charGrid, comicList } from './cards.js';
 import { loadPeople, creatorUrl } from './people.js';
 import { t, lang, translateEnglish, translateBox } from './i18n.js';
-import { loadFandomPage, loadCreatorWorks, loadIssueCovers, issueLabel, fandomUrl, splitSections, toSafe, comicCard } from './fandom.js';
+import { loadFandomPage, loadCreatorWorks, fandomUrl, splitSections, toSafe } from './fandom.js';
 
 const ROLE_CAT = { writer: 'Writer', penciler: 'Penciler' };
 const u = getUniverse();
@@ -56,33 +57,7 @@ async function renderPeople(key) {
     $('badges').append(el('a', { class: 'badge role other-role', href: creatorUrl(u.key, key, r) },
       `${t('cr.alsoRole')}: ${t(`cr.${r}.role`).toLowerCase()} · ${t('cr.works', { n })}`));
   }
-  const ids = people.c[key];
-  if (!ids?.length) return;
-  const all = await loadAll(u.key).catch(() => []);
-  const byId = new Map(all.map(c => [c.id, c]));
-  const list = ids.map(id => byId.get(id)).filter(Boolean);
-  if (!list.length) return;
-  const grid = $('created');
-  const card = c => {
-    const name = nameOf(c);
-    const a = ALIGNMENT[c.align];
-    const avatar = el('div', { class: 'avatar backdrop' });
-    const img = el('img', { alt: name, loading: 'lazy', decoding: 'async', width: 320, height: 320 });
-    avatar.append(img);
-    setImage(img, c, () => img.replaceWith(el('span', { class: 'initials', text: initials(name) })));
-    return el('a', { class: 'card', href: `character.html?u=${u.key}&id=${c.id}` },
-      el('div', { class: 'name', text: name }), avatar,
-      el('div', { class: 'meta' }, a ? el('span', { class: `badge ${a.cls}`, text: a.label }) : null, c.year ? ` · ${c.year}` : ''),
-      c.earth ? el('div', { class: 'earth', text: c.earth }) : null);
-  };
-  const FIRST = 18;
-  grid.append(...list.slice(0, FIRST).map(card));
-  if (list.length > FIRST) {
-    const btn = el('button', { class: 'btn', type: 'button', text: t('cr.createdMore', { n: list.length }) });
-    btn.onclick = () => { grid.append(...list.slice(FIRST).map(card)); btn.remove(); };
-    grid.after(btn);
-  }
-  $('created-panel').hidden = false;
+  if (await charGrid(u.key, $('created'), people.c[key])) $('created-panel').hidden = false;
 }
 
 function renderPhoto(fd, entry, name) {
@@ -153,72 +128,14 @@ function renderBio(fd) {
 
 /* ---------------- Komiksy ---------------- */
 
-const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
-const PAGE = 48;
-
 async function loadComics(entry) {
-  let list;
-  try {
-    list = await loadCreatorWorks(u.key, entry.cat, entry.n);
-  } catch {
-    list = null;
-  }
+  const list = await loadCreatorWorks(u.key, entry.cat, entry.n).catch(() => null);
   if (!list?.length) {
     $('comics-state').textContent = t('cr.noComics');
     return;
   }
   $('comics-state').hidden = true;
-  const ul = $('comics');
-  const more = el('button', { class: 'btn', type: 'button', text: t('c.loadMore') });
-  let sorted = [];
-  let shown = 0;
-  let gen = 0;   // při změně řazení se rozpracované načítání obálek zahodí
-
-  const byTitle = (a, b) => collator.compare(a.title, b.title);
-  const byDate = dir => (a, b) => {
-    if (!a.date && !b.date) return byTitle(a, b);
-    if (!a.date) return 1;
-    if (!b.date) return -1;
-    return dir * a.date.localeCompare(b.date) || byTitle(a, b);
-  };
-
-  const showNext = async () => {
-    const my = gen;
-    const slice = sorted.slice(shown, shown + PAGE);
-    shown += slice.length;
-    const cards = slice.map(x => {
-      const card = comicCard({ title: issueLabel(x.title), note: x.year ? String(x.year) : t('cr.noDate') });
-      const a = el('a', { href: fandomUrl(u.key, x.title), target: '_blank', rel: 'noopener', class: 'comic-link' });
-      a.append(...card.li.childNodes);
-      card.li.append(a);
-      return card;
-    });
-    ul.append(...cards.map(c => c.li));
-    if (shown >= sorted.length) more.remove(); else ul.after(more);
-    const covers = await loadIssueCovers(u.key, slice.map(x => x.title));
-    if (my !== gen) return;
-    slice.forEach((x, i) => {
-      const src = covers.get(x.title);
-      if (!src) return;
-      const img = el('img', { src, alt: `${t('c.cover')} – ${issueLabel(x.title)}`, loading: 'lazy' });
-      img.onerror = () => { img.remove(); cards[i].cover.classList.remove('has-img'); };
-      cards[i].cover.append(img);
-      cards[i].cover.classList.add('has-img');
-    });
-  };
-
-  const render = () => {
-    gen++;
-    const mode = $('sort').value;
-    sorted = [...list].sort(mode === 'new' ? byDate(-1) : mode === 'old' ? byDate(1) : byTitle);
-    shown = 0;
-    ul.replaceChildren();
-    showNext();
-  };
-  more.onclick = async () => { more.disabled = true; await showNext(); more.disabled = false; };
-  $('sort').addEventListener('input', render);
-  render();
-
+  comicList(u.key, list, $('comics'), $('sort'));
   $('comics-source').append(t('ev.comicsCount', { n: list.length }), ` · ${t('c.source')}: `,
     el('a', { href: fandomUrl(u.key, `Category:${entry.cat}`), target: '_blank', rel: 'noopener', text: `${u.label} Fandom` }));
 }

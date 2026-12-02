@@ -28,6 +28,19 @@ function chipRow(target, label, list, tr = false) {
     el('dd', {}, el('div', { class: 'chips' }, list.map(x => el('span', { text: x, class: tr ? 'tr' : null })))));
 }
 
+// Týmy postavy -> stránky týmů (podle názvu, např. „Avengers“, „X-Men“)
+async function linkTeams() {
+  const dt = [...$('specs').querySelectorAll('dt')].find(x => x.textContent === t('s.teams'));
+  if (!dt) return;
+  const groups = await fetch(`data/groups/${u.key}.json`).then(r => r.json()).catch(() => []);
+  const norm = s => s.toLowerCase().replace(/^the /, '').replace(/\s*\(.*\)$/, '').trim();
+  const byName = new Map(groups.filter(g => g.kind === 'teams').map(g => [norm(g.name), g]));
+  for (const chip of dt.nextElementSibling.querySelectorAll('.chips span')) {
+    const g = byName.get(norm(chip.textContent));
+    if (g) chip.replaceWith(el('a', { class: 'chip-link', href: `group.html?u=${u.key}&k=teams&id=${g.id}`, text: chip.textContent }));
+  }
+}
+
 // Tvůrci postavy: Wikidata + Fandom (bez duplicit), odkazy na stránky spisovatelů a ilustrátorů
 async function linkCreators(c) {
   const dt = [...$('specs').querySelectorAll('dt')].find(x => x.textContent === t('s.creators'));
@@ -92,6 +105,7 @@ function renderBase(c) {
   linkCreators(c);
   chipRow($('specs'), t('s.aliases'), [...new Set([...(c.aliases || []), ...(c.aliasesF || []), ...(c.nicknames || [])])].slice(0, 30));
   chipRow($('specs'), t('s.teams'), tv(c.teams?.length ? c.teams : c.affiliation));
+  linkTeams();
   chipRow($('specs'), t('s.abilities'), tv(c.abilities), true);
   chipRow($('specs'), t('s.relatives'), tv(c.relatives?.length ? c.relatives : c.relativesF));
   chipRow($('specs'), t('s.enemies'), tv(c.enemies));
@@ -341,8 +355,7 @@ function mediaCard(m, label) {
     el('small', { text: m.year ? `${label} · ${m.year}` : label }), el('span', { class: 'comic-title', text: title }));
   const li = el('li', {});
   if (m.wiki) {
-    li.append(el('a', { class: 'comic-link', target: '_blank', rel: 'noopener',
-      href: `https://en.wikipedia.org/wiki/${encodeURIComponent(m.wiki.replace(/ /g, '_'))}` }, cover, info));
+    li.append(el('a', { class: 'comic-link', href: `work.html?u=${u.key}&w=${encodeURIComponent(m.wiki)}` }, cover, info));
   } else li.append(cover, info);
   return { li, cover, title };
 }
