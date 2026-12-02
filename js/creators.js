@@ -2,7 +2,7 @@
 import { getUniverse, el, initials } from './data.js';
 import { t, lang } from './i18n.js';
 
-export const ROLES = ['writer'];
+export const ROLES = ['writer', 'penciler'];
 const u = getUniverse();
 const params = new URLSearchParams(location.search);
 const role = ROLES.includes(params.get('r')) ? params.get('r') : 'writer';

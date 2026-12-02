@@ -3,7 +3,7 @@ import { getUniverse, el, initials } from './data.js';
 import { t, lang, translateEnglish, translateBox } from './i18n.js';
 import { loadFandomPage, loadCreatorWorks, loadIssueCovers, issueLabel, fandomUrl, splitSections, toSafe, comicCard } from './fandom.js';
 
-const ROLE_CAT = { writer: 'Writer' };
+const ROLE_CAT = { writer: 'Writer', penciler: 'Penciler' };
 const u = getUniverse();
 const params = new URLSearchParams(location.search);
 const role = ROLE_CAT[params.get('r')] ? params.get('r') : 'writer';

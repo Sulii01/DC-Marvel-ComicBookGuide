@@ -14,7 +14,8 @@ function link(href, content, { cls, title } = {}) {
   a.href = href;
   if (cls) a.className = cls;
   if (title) a.title = title;
-  if (href.split('?')[0] === section && (!u || href.includes(`u=${u}`))) a.setAttribute('aria-current', 'page');
+  const r = params.get('r');
+  if (href.split('?')[0] === section && (!u || href.includes(`u=${u}`)) && (!r || !href.includes('r=') || href.includes(`r=${r}`))) a.setAttribute('aria-current', 'page');
   a.append(content);
   return a;
 }
@@ -39,6 +40,7 @@ if (bar) {
       link(`characters.html?u=${u}`, t('nav.characters')),
       link(`events.html?u=${u}`, t('nav.events')),
       link(`creators.html?u=${u}&r=writer`, t('nav.writers')),
+      link(`creators.html?u=${u}&r=penciler`, t('nav.pencilers')),
       link(`universe.html?u=${other}`, LABELS[other], { cls: 'other', title: t('nav.switch', { u: LABELS[other] }) }),
     );
   }

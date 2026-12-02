@@ -10,6 +10,7 @@ const $ = id => document.getElementById(id);
 $('tile-characters').href = `characters.html?u=${u.key}`;
 $('tile-events').href = `events.html?u=${u.key}`;
 $('tile-writers').href = `creators.html?u=${u.key}&r=writer`;
+$('tile-pencilers').href = `creators.html?u=${u.key}&r=penciler`;
 
 const logo = el('img', { src: `assets/${u.key}-logo.png`, alt: u.label });
 logo.onerror = () => logo.replaceWith(el('span', { class: `logo-text ${u.key}`, text: u.label.toUpperCase() }));
@@ -30,6 +31,8 @@ if (a) {
 fetch(`data/events/${u.key}.json`).then(r => r.json()).then(list => {
   $('tile-events').querySelector('strong').append(el('span', { class: 'hub-count', text: String(list.length) }));
 }).catch(() => {});
-fetch(`data/creators/writer-${u.key}.json`).then(r => r.json()).then(list => {
-  $('tile-writers').querySelector('strong').append(el('span', { class: 'hub-count', text: String(list.length) }));
-}).catch(() => {});
+for (const r of ['writer', 'penciler']) {
+  fetch(`data/creators/${r}-${u.key}.json`).then(x => x.json()).then(list => {
+    $(`tile-${r}s`).querySelector('strong').append(el('span', { class: 'hub-count', text: String(list.length) }));
+  }).catch(() => {});
+}

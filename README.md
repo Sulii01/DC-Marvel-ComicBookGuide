@@ -11,7 +11,7 @@ Všechny stránky mají stejnou horní lištu (`js/nav.js`) převzatou z původn
 - `character.html?u=…&id=…` – detail postavy: obrázek celé postavy, příběh, specifikace, schopnosti, vzhled, komiksy, seriály a filmy
 - `events.html?u=…` – hlavní události (crossovery) univerza
 - `event.html?u=…&id=…` – detail události: vlastní shrnutí příběhu, podrobný děj z Fandomu a seznam komiksů s obálkami (hlavní série / navazující sešity)
-- `creators.html?u=…&r=writer` – spisovatelé (fotka, počet napsaných komiksů, hledání a řazení)
+- `creators.html?u=…&r=writer|penciler` – spisovatelé / ilustrátoři (fotka, počet napsaných komiksů, hledání a řazení)
 - `creator.html?u=…&r=writer&p=…` – detail spisovatele: údaje a životopis z Fandomu, napsané komiksy s obálkami (abecedně / od nejnovějšího / od nejstaršího)
 
 ## Zdroje dat
@@ -22,7 +22,7 @@ python3 scripts/build_data.py        # Wikidata + filmy/seriály + čeština -> 
 python3 scripts/fetch_official.py    # oficiální ikony hlav z dc.com -> data/official/dc.json
 python3 scripts/build_fandom.py      # všechny postavy z Fandomu s aspoň 10 výskyty -> data/<u>.json + data/<u>/NN.json
 python3 scripts/build_events.py      # hlavní události podle scripts/events.json -> data/events/<u>.json
-python3 scripts/build_creators.py    # spisovatelé z Fandomu -> data/creators/writer-<u>.json
+python3 scripts/build_creators.py writer penciler   # spisovatelé a ilustrátoři z Fandomu -> data/creators/<role>-<u>.json
 ```
 
 - **Marvel Database a DC Database (Fandom, CC BY-SA)**: postavy hlavních realit, údaje z infoboxů, obrázky, komiksy a podrobný děj (načítá se živě, vždy s odkazem na zdroj).
