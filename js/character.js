@@ -29,15 +29,38 @@ function chipRow(target, label, list, tr = false) {
 }
 
 // Týmy postavy -> stránky týmů (podle názvu, např. „Avengers“, „X-Men“)
-async function linkTeams() {
-  const dt = [...$('specs').querySelectorAll('dt')].find(x => x.textContent === t('s.teams'));
-  if (!dt) return;
-  const groups = await fetch(`data/groups/${u.key}.json`).then(r => r.json()).catch(() => []);
-  const norm = s => s.toLowerCase().replace(/^the /, '').replace(/\s*\(.*\)$/, '').trim();
-  const byName = new Map(groups.filter(g => g.kind === 'teams').map(g => [norm(g.name), g]));
-  for (const chip of dt.nextElementSibling.querySelectorAll('.chips span')) {
-    const g = byName.get(norm(chip.textContent));
-    if (g) chip.replaceWith(el('a', { class: 'chip-link', href: `group.html?u=${u.key}&k=teams&id=${g.id}`, text: chip.textContent }));
+async function linkTeams(c) {
+  // Wikidata / Fandom uvádí i zbytky jako „Formerly:“ – ty se vynechají
+  const clean = x => String(x).replace(/\s*;?\s*formerly:?\s*$/i, '').replace(/^formerly:?\s*/i, '').trim();
+  const orig = [...new Set((c.teams?.length ? c.teams : c.affiliation || []).map(clean).filter(Boolean))]
+    .filter(x => tv(x));
+  const chips = el('div', { class: 'chips' });
+  const row = [el('dt', { text: t('s.teams') }), el('dd', {}, chips)];
+  const spans = orig.map(o => el('span', { text: tv(o) }));
+  chips.append(...spans);
+  if (spans.length) $('specs').append(...row);
+
+  const groups = (await fetch(`data/groups/${u.key}.json`).then(r => r.json()).catch(() => [])).filter(g => g.kind === 'teams');
+  // jiné názvy týchž týmů, jak je uvádí Wikidata / Fandom
+  const ALIAS = { 'bat-family': 'batman family', 'batfamily': 'batman family', 'justice league of america': 'justice league',
+    'jla': 'justice league', 'jsa': 'justice society of america', 'justice society': 'justice society of america',
+    'new teen titans': 'teen titans', 'guardians of the galaxy (2008 team)': 'guardians of the galaxy',
+    'strategic homeland intervention, enforcement and logistics division': 's.h.i.e.l.d.', 'shield': 's.h.i.e.l.d.',
+    'avengers west coast': 'west coast avengers', 'marvel family': 'shazam family', 'squad k': 'suicide squad', 'task force x': 'suicide squad' };
+  const norm = s => { const n = s.toLowerCase().replace(/^the /, '').replace(/\s*\(.*\)$/, '').trim(); return ALIAS[n] || n; };
+  const byName = new Map();
+  for (const g of groups) for (const n of [g.name, g.page]) byName.set(norm(n), g);
+  const link = (g, text) => el('a', { class: 'chip-link', href: `group.html?u=${u.key}&k=teams&id=${g.id}`, text, title: t('c.openTeam') });
+  const done = new Set();
+  orig.forEach((o, i) => {
+    const g = byName.get(norm(o)) || byName.get(norm(tv(o)));
+    if (g && !done.has(g.id)) { done.add(g.id); spans[i].replaceWith(link(g, spans[i].textContent)); }
+  });
+  // týmy, ve kterých postava je podle stránky týmu, ale v údajích postavy chybí
+  const extra = groups.filter(g => !done.has(g.id) && ['leaders', 'members', 'former'].some(k => g[k]?.includes(c.id)));
+  if (extra.length) {
+    chips.append(...extra.map(g => link(g, g.name)));
+    if (!spans.length) $('specs').append(...row);
   }
 }
 
@@ -104,8 +127,7 @@ function renderBase(c) {
   ]);
   linkCreators(c);
   chipRow($('specs'), t('s.aliases'), [...new Set([...(c.aliases || []), ...(c.aliasesF || []), ...(c.nicknames || [])])].slice(0, 30));
-  chipRow($('specs'), t('s.teams'), tv(c.teams?.length ? c.teams : c.affiliation));
-  linkTeams();
+  linkTeams(c);
   chipRow($('specs'), t('s.abilities'), tv(c.abilities), true);
   chipRow($('specs'), t('s.relatives'), tv(c.relatives?.length ? c.relatives : c.relativesF));
   chipRow($('specs'), t('s.enemies'), tv(c.enemies));
