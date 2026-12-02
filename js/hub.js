@@ -10,6 +10,8 @@ const $ = id => document.getElementById(id);
 const LINKS = { characters: 'characters.html?', teams: 'groups.html?k=teams&', places: 'groups.html?k=places&', events: 'events.html?',
   media: 'media.html?', writers: 'creators.html?r=writer&', pencilers: 'creators.html?r=penciler&' };
 for (const [k, href] of Object.entries(LINKS)) $(`tile-${k}`).href = `${href}u=${u.key}`;
+// popisky s příklady vlastních týmů a míst daného univerza
+for (const k of ['teams', 'places']) $(`tile-${k}`).querySelector('.hub-desc').textContent = t(`hub.${k}Desc.${u.key}`);
 
 const logo = el('img', { src: `assets/${u.key}-logo.png`, alt: u.label });
 logo.onerror = () => logo.replaceWith(el('span', { class: `logo-text ${u.key}`, text: u.label.toUpperCase() }));
