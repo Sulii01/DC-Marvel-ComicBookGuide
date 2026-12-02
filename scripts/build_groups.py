@@ -70,9 +70,33 @@ def resolve(u, names):
     return out
 
 
+def affiliations(c):
+    """Týmy postavy z Fandomu (pole Affiliation): [(název, „c“ současný | „f“ bývalý)].
+    Fandom odděluje bývalé týmy slovem „Formerly:“; týmy z Wikidat nemají stav („u“)."""
+    out, status = [], "c"
+    for raw in c.get("affiliation") or []:
+        raw = str(raw)
+        if re.match(r"^\s*formerly:?", raw, re.I):
+            status = "f"
+        after = bool(re.search(r"formerly:?\s*$", raw, re.I))
+        name = re.sub(r"^\s*formerly:?\s*|\s*formerly:?\s*$", "", raw, flags=re.I)
+        name = re.sub(r"\s*\([^)]*\)", "", name).split(" / ")[-1].strip(" ;,.")
+        name = re.sub(r"^the ", "", name, flags=re.I)
+        if 2 < len(name) < 60 and not re.match(r"(partner|ally|member|leader|agent|student) of\b", name, re.I):
+            out.append((name, status))
+        if after:
+            status = "f"
+    have = {n.lower() for n, _ in out}
+    for n in c.get("teams") or []:
+        n = re.sub(r"^the ", "", str(n), flags=re.I).strip()
+        if n and n.lower() not in have:
+            out.append((n, "u"))
+    return out
+
+
 def characters(u):
-    """Stránka postavy na Fandomu -> ID postavy na webu (+ počet výskytů pro řazení)."""
-    by_page, apps, where = {}, {}, {}
+    """Stránka postavy na Fandomu -> ID postavy na webu (+ počet výskytů pro řazení, místa a týmy postavy)."""
+    by_page, apps, where, aff = {}, {}, {}, {}
     for f in sorted((ROOT / "data" / u).glob("*.json")):
         d = json.loads(f.read_text())
         for c in (d.values() if isinstance(d, dict) else d):
@@ -80,7 +104,51 @@ def characters(u):
                 by_page[c["fandom"]] = c["id"]
                 apps[c["id"]] = c.get("apps") or 0
                 where[c["id"]] = " | ".join(str(c.get(k) or "") for k in ("base", "birthplace", "birthplaceF"))
-    return by_page, apps, where
+            if isinstance(c, dict) and c.get("id"):
+                aff[c["id"]] = affiliations(c)
+                apps.setdefault(c["id"], c.get("apps") or 0)
+    return by_page, apps, where, aff
+
+
+TEAM_TEMPLATE = re.compile(r"\{\{\s*(Marvel|DC) Database:Team Template", re.I)
+
+
+def discover(u, aff, known, min_chars=3):
+    """Další týmy: názvy z údajů postav, které uvádí aspoň `min_chars` postav a mají na Fandomu stránku týmu.
+    Vrací {zobrazovaný název: stránka} a {název z údajů postavy (malými písmeny): stránka}."""
+    count = {}
+    for items in aff.values():
+        for n in {n for n, _ in items}:
+            count[n] = count.get(n, 0) + 1
+    names = sorted(n for n, k in count.items() if k >= min_chars and n.lower() not in known)
+    cand = {n: [n + s for s in SUF[u]] for n in names}
+    titles = sorted({t for c in cand.values() for t in c})
+    found = {}
+    for part in B.chunks(titles, 50):
+        d = api(u, {"action": "query", "titles": "|".join(part), "redirects": "1", "prop": "pageprops", "ppprop": "disambiguation"})
+        q = d.get("query", {})
+        norm = {x["from"]: x["to"] for x in q.get("normalized", [])}
+        redir = {x["from"]: x["to"] for x in q.get("redirects", [])}
+        pages = {p["title"]: p for p in q.get("pages", [])}
+        for t in part:
+            t2 = redir.get(norm.get(t, t), norm.get(t, t))
+            p = pages.get(t2)
+            if p and not p.get("missing") and "disambiguation" not in p.get("pageprops", {}):
+                found[t] = t2
+    name_page = {}
+    for n, cs in cand.items():
+        for c in cs:
+            if c in found:
+                name_page[n.lower()] = found[c]
+                break
+    texts = wikitexts(u, sorted(set(name_page.values())))
+    teams = {p for p in set(name_page.values()) if TEAM_TEMPLATE.search(texts.get(p, "")[:400])}
+    name_page = {n: p for n, p in name_page.items() if p in teams}
+    disp = {}
+    for p in sorted(teams):
+        disp.setdefault(re.sub(r"\s*\((Earth-616|Prime Earth|New Earth)\)$", "", p), p)
+    print(f"[{u}] nalezeno dalších týmů: {len(disp)} (z {len(names)} názvů)", flush=True)
+    return disp, name_page
 
 
 def app_counts(u, titles):
@@ -97,10 +165,19 @@ def slug(s):
 
 
 def build(u, kinds):
-    by_page, apps, where = characters(u)
+    by_page, apps, where, aff = characters(u)
     out = []
+    name_page = {}   # název týmu z údajů postavy -> stránka týmu
     for kind, names in kinds.items():
         pages = resolve(u, names)
+        if kind == "teams":
+            for disp, title in pages.items():
+                name_page[disp.lower()] = title
+                name_page[re.sub(r"\s*\(.*\)$", "", title).lower()] = title
+            more, by_name = discover(u, aff, set(name_page))
+            name_page.update(by_name)
+            have = set(pages.values())
+            pages.update({d: p for d, p in more.items() if p not in have and d not in pages})
         texts = wikitexts(u, list(pages.values()))
         # podstránky se seznamem bývalých členů („See a list of members“)
         sub = {}
@@ -115,11 +192,14 @@ def build(u, kinds):
             links |= {m.group(1).strip() for m in LINK.finditer(t)}
         canon = canonical(u, sorted(l for l in links if l not in by_page))
         cid = lambda link: by_page.get(link) or by_page.get(canon.get(link, ""))
+        curated = {n.partition("=")[0] for n in names}
         cnt = app_counts(u, list(pages.values()))
         imgs = images(u, list(pages.values()), 600)
         for disp, title in pages.items():
             text = texts.get(title, "")
             item = {"id": slug(disp), "kind": kind, "name": disp, "page": title, "apps": cnt.get(title, 0)}
+            if disp in curated:
+                item["curated"] = True
             if imgs.get(title):
                 item["img"] = imgs[title]
             current = set()
@@ -163,7 +243,65 @@ def build(u, kinds):
                 item["creators"] = creators
             out.append(item)
         print(f"[{u}] {kind}: {len(pages)}", flush=True)
-    return out
+    return link_members(u, out, name_page, aff, apps)
+
+
+def link_members(u, out, name_page, aff, apps):
+    """Sloučí členství ze stránek týmů a z údajů postav; zapíše postavám seznam týmů (pole „groups“)."""
+    teams = {g["page"]: g for g in out if g["kind"] == "teams"}
+    member = {}   # postava -> {tým: stav}
+    for g in teams.values():
+        for key, st in (("leaders", "l"), ("former", "f"), ("members", "c")):
+            for cid in g.get(key, []):
+                member.setdefault(cid, {})[g["id"]] = st
+    for cid, items in aff.items():
+        for name, st in items:
+            g = teams.get(name_page.get(name.lower(), ""))
+            if not g:
+                continue
+            m = member.setdefault(cid, {})
+            if st in ("c", "f") or g["id"] not in m:
+                m[g["id"]] = st if st != "u" else m.get(g["id"], "u")
+    by_id = {g["id"]: g for g in teams.values()}
+    for g in by_id.values():
+        for key in ("members", "former", "other"):
+            g.pop(key, None)
+    for cid, m in member.items():
+        for tid, st in m.items():
+            key = {"c": "members", "f": "former", "l": "members", "u": "other"}[st]
+            if st == "l" and cid not in by_id[tid].get("leaders", []):
+                key = "members"
+            by_id[tid].setdefault(key, []).append(cid)
+    for g in by_id.values():
+        for key in ("members", "former", "other"):
+            if g.get(key):
+                g[key] = sorted(set(g[key]), key=lambda i: -apps.get(i, 0))
+    # týmy z automatického hledání jen s aspoň 3 postavami z webu
+    def size(g):
+        return len(set(g.get("members", []) + g.get("former", []) + g.get("other", []) + g.get("leaders", [])))
+    keep = [g for g in out if g["kind"] != "teams" or g.get("curated") or size(g) >= 3]
+    kept = {g["id"] for g in keep}
+    # unikátní id
+    seen = {}
+    for g in keep:
+        if g["id"] in seen:
+            g["id"] = f"{g['id']}-{seen[g['id']] + 1}"
+        seen[g["id"]] = seen.get(g["id"], 0) + 1
+    # postavám: [[id týmu, stav]] – současné týmy první, pak podle počtu výskytů týmu
+    order = {"c": 0, "l": 0, "u": 1, "f": 2}
+    rank = {g["id"]: g.get("apps", 0) for g in keep}
+    groups = {cid: sorted(([tid, st] for tid, st in m.items() if tid in kept), key=lambda x: (order[x[1]], -rank.get(x[0], 0)))
+              for cid, m in member.items()}
+    for f in sorted((ROOT / "data" / u).glob("*.json")):
+        d = json.loads(f.read_text())
+        for c in (d.values() if isinstance(d, dict) else d):
+            if isinstance(c, dict) and c.get("id"):
+                c.pop("groups", None)
+                if groups.get(c["id"]):
+                    c["groups"] = groups[c["id"]]
+        f.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
+    print(f"[{u}] týmů: {sum(g['kind'] == 'teams' for g in keep)}, postav s týmem: {sum(1 for v in groups.values() if v)}", flush=True)
+    return keep
 
 
 def main():

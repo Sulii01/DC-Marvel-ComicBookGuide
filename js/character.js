@@ -30,38 +30,71 @@ function chipRow(target, label, list, tr = false) {
 
 // Týmy postavy -> stránky týmů (podle názvu, např. „Avengers“, „X-Men“)
 async function linkTeams(c) {
-  // Wikidata / Fandom uvádí i zbytky jako „Formerly:“ – ty se vynechají
-  const clean = x => String(x).replace(/\s*;?\s*formerly:?\s*$/i, '').replace(/^formerly:?\s*/i, '').trim();
-  const orig = [...new Set((c.teams?.length ? c.teams : c.affiliation || []).map(clean).filter(Boolean))]
-    .filter(x => tv(x));
-  const chips = el('div', { class: 'chips' });
-  const row = [el('dt', { text: t('s.teams') }), el('dd', {}, chips)];
-  const spans = orig.map(o => el('span', { text: tv(o) }));
-  chips.append(...spans);
-  if (spans.length) $('specs').append(...row);
-
+  // Týmy postavy: současné / bývalé / ostatní (data/groups + pole „groups“ z build_groups.py) jako odkazy,
+  // týmy bez vlastní stránky šedě. Roky podle společných výskytů postavy a týmu v komiksech (Fandom).
   const groups = (await fetch(`data/groups/${u.key}.json`).then(r => r.json()).catch(() => [])).filter(g => g.kind === 'teams');
-  // jiné názvy týchž týmů, jak je uvádí Wikidata / Fandom
-  const ALIAS = { 'bat-family': 'batman family', 'batfamily': 'batman family', 'justice league of america': 'justice league',
-    'jla': 'justice league', 'jsa': 'justice society of america', 'justice society': 'justice society of america',
-    'new teen titans': 'teen titans', 'guardians of the galaxy (2008 team)': 'guardians of the galaxy',
-    'strategic homeland intervention, enforcement and logistics division': 's.h.i.e.l.d.', 'shield': 's.h.i.e.l.d.',
-    'avengers west coast': 'west coast avengers', 'marvel family': 'shazam family', 'squad k': 'suicide squad', 'task force x': 'suicide squad' };
-  const norm = s => { const n = s.toLowerCase().replace(/^the /, '').replace(/\s*\(.*\)$/, '').trim(); return ALIAS[n] || n; };
-  const byName = new Map();
-  for (const g of groups) for (const n of [g.name, g.page]) byName.set(norm(n), g);
-  const link = (g, text) => el('a', { class: 'chip-link', href: `group.html?u=${u.key}&k=teams&id=${g.id}`, text, title: t('c.openTeam') });
-  const done = new Set();
-  orig.forEach((o, i) => {
-    const g = byName.get(norm(o)) || byName.get(norm(tv(o)));
-    if (g && !done.has(g.id)) { done.add(g.id); spans[i].replaceWith(link(g, spans[i].textContent)); }
-  });
-  // týmy, ve kterých postava je podle stránky týmu, ale v údajích postavy chybí
-  const extra = groups.filter(g => !done.has(g.id) && ['leaders', 'members', 'former'].some(k => g[k]?.includes(c.id)));
-  if (extra.length) {
-    chips.append(...extra.map(g => link(g, g.name)));
-    if (!spans.length) $('specs').append(...row);
+  const byId = new Map(groups.map(g => [g.id, g]));
+  const mine = (c.groups || []).map(([id, st]) => [byId.get(id), st]).filter(([g]) => g);
+  const norm = x => String(x).toLowerCase().replace(/formerly:?/gi, '').replace(/\s*\([^)]*\)/g, '').split(' / ').pop()
+    .replace(/^the /, '').replace(/[\s;,.]+$/, '').trim();
+  const linkedNames = new Set(mine.flatMap(([g]) => [norm(g.name), norm(g.page)]));
+  // ostatní názvy z údajů postavy (bez stránky na webu) – rozdělené podle „Formerly:“
+  const rest = { c: [], f: [], u: [] };
+  let st = 'c';
+  for (const raw of c.affiliation || []) {
+    if (/^\s*formerly/i.test(raw)) st = 'f';
+    const n = String(raw).replace(/^\s*formerly:?\s*|\s*formerly:?\s*$/gi, '').trim();
+    if (n && !/^(partner|ally|member|leader|agent|student) of\b/i.test(n) && !linkedNames.has(norm(n)) && tv(n)) rest[st].push(tv(n));
+    if (/formerly:?\s*$/i.test(raw)) st = 'f';
   }
+  if (!c.affiliation?.length) for (const n of c.teams || []) if (!linkedNames.has(norm(n)) && tv(n)) rest.u.push(tv(n));
+
+  const rows = [['c', 'c.teamsNow'], ['f', 'c.teamsFormer'], ['u', 'c.teamsOther']];
+  const chipsOf = {};
+  for (const [key, label] of rows) {
+    const teams = mine.filter(([, s]) => (key === 'c' ? s === 'c' || s === 'l' : s === key));
+    const plain = [...new Set(rest[key])];
+    if (!teams.length && !plain.length) continue;
+    const chips = el('div', { class: 'chips' });
+    for (const [g] of teams) {
+      const a = el('a', { class: 'chip-link', href: `group.html?u=${u.key}&k=teams&id=${g.id}`, title: t('c.openTeam') },
+        el('span', { class: 'chip-name', text: g.name }), el('span', { class: 'chip-years' }));
+      a.dataset.page = g.page;
+      a.dataset.st = key;
+      chips.append(a);
+    }
+    chips.append(...plain.map(n => el('span', { text: n })));
+    chipsOf[key] = chips;
+    $('specs').append(el('dt', { text: t(label) }), el('dd', {}, chips));
+  }
+  if (c.fandom) teamYears(c, Object.values(chipsOf).flatMap(ch => [...ch.querySelectorAll('a.chip-link')]));
+}
+
+// Roky a počet společných výskytů v komiksech (průnik kategorií přes DynamicPageList na Fandomu)
+async function teamYears(c, links) {
+  const tpl = u.key === 'dc' ? 'DC Database:Comic Template' : 'Marvel Database:Comic Template';
+  const one = async a => {
+    const years = [];
+    for (let off = 0; off < 3000; off += 500) {
+      const text = `{{#dpl:category=${a.dataset.page}/Appearances&${c.fandom}/Appearances|namespace=|include={${tpl}}:Year|table=,t,y|count=500|offset=${off}}}`;
+      const p = new URLSearchParams({ action: 'parse', text, prop: 'text', contentmodel: 'wikitext', disablelimitreport: '1', format: 'json', formatversion: '2', origin: '*' });
+      const d = await fetch(`https://${u.key}.fandom.com/api.php?${p}`).then(r => r.json());
+      const html = d.parse?.text || '';
+      const rows = html.match(/<tr>/g)?.length || 0;
+      for (const m of html.matchAll(/<td>\s*(\d{4})\s*<\/td>/g)) years.push(+m[1]);
+      if (rows - 1 < 500) break;
+    }
+    if (!years.length) return;
+    const from = Math.min(...years), to = Math.max(...years);
+    const now = new Date().getFullYear();
+    const span = a.dataset.st === 'c' && to >= now - 2 ? t('c.since', { y: from }) : from === to ? String(from) : `${from}–${to}`;
+    a.querySelector('.chip-years').textContent = span;
+    a.title = `${t('c.openTeam')} · ${t('c.teamApps', { n: years.length })} (${from}–${to})`;
+  };
+  // po čtyřech souběžně
+  let i = 0;
+  const worker = async () => { while (i < links.length) { const a = links[i++]; try { await one(a); } catch { /* bez roků */ } } };
+  await Promise.all(Array.from({ length: Math.min(4, links.length) }, worker));
 }
 
 // Tvůrci postavy: Wikidata + Fandom (bez duplicit), odkazy na stránky spisovatelů a ilustrátorů

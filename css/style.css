@@ -395,11 +395,11 @@ img { max-width: 100%; display: block; }
   .specs dd { border-top: 0; padding-top: 0; }
 }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips span {
+.chips > span {
   background: var(--glass-2); border: 1px solid var(--line); border-radius: 999px;
   padding: 3px 11px; font-size: 13px; transition: border-color .2s;
 }
-.chips span:hover { border-color: var(--line-2); }
+.chips > span:hover { border-color: var(--line-2); }
 
 .stats { display: grid; gap: 14px; }
 .stat { display: grid; grid-template-columns: 110px 1fr 36px; align-items: center; gap: 14px; font-size: 14px; }
@@ -773,3 +773,5 @@ a.badge.other-role:hover { color: var(--accent); }
 .search-hint { margin: 0; padding: 14px 18px; color: var(--faint); font-size: 13px; }
 @media (max-width: 1320px) { .navbar .search-btn { margin-left: auto; } .navbar .search-btn + .lang-switch { margin-left: 6px; } }
 @media (max-width: 480px) { .search-dlg { margin-top: 12px; max-height: calc(100vh - 24px); } }
+
+.chips a.chip-link .chip-years:not(:empty) { font-weight: 500; font-size: 11.5px; color: var(--muted); padding-left: 6px; border-left: 1px solid var(--line-2); }

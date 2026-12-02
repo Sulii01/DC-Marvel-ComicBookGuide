@@ -30,7 +30,7 @@ async function main() {
 
   renderPhoto(g);
   await renderInfo(g);
-  for (const key of ['leaders', 'members', 'former', 'related']) {
+  for (const key of ['leaders', 'members', 'former', 'other', 'related']) {
     if (!g[key]?.length) continue;
     if ($(`${key}-title`)) $(`${key}-title`).textContent = t(`gr.${kind}.${key}`);
     charGrid(u.key, $(key), g[key]).then(n => { if (n) $(`${key}-panel`).hidden = false; });

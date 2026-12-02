@@ -26,7 +26,7 @@ function card(x) {
     img.onerror = () => img.replaceWith(el('span', { class: 'initials', text: initials(x.name) }));
     avatar.append(img);
   } else avatar.append(el('span', { class: 'initials', text: initials(x.name) }));
-  const n = (x.members?.length || 0) + (x.former?.length || 0);
+  const n = new Set([...(x.members || []), ...(x.former || []), ...(x.other || []), ...(x.leaders || [])]).size;
   return el('a', { class: 'card', href: `group.html?u=${u.key}&k=${kind}&id=${x.id}` },
     el('div', { class: 'name', text: x.name }), avatar,
     el('div', { class: 'meta', text: t('gr.apps', { n: x.apps }) }),
