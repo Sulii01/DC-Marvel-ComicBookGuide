@@ -22,7 +22,7 @@ python3 scripts/build_data.py        # Wikidata + filmy/seriály + čeština -> 
 python3 scripts/fetch_official.py    # oficiální ikony hlav z dc.com -> data/official/dc.json
 python3 scripts/build_fandom.py      # všechny postavy z Fandomu s aspoň 10 výskyty -> data/<u>.json + data/<u>/NN.json
 python3 scripts/build_events.py      # hlavní události podle scripts/events.json -> data/events/<u>.json
-python3 scripts/build_creators.py writer penciler   # spisovatelé a ilustrátoři z Fandomu -> data/creators/<role>-<u>.json
+python3 scripts/build_creators.py writer penciler links   # spisovatelé a ilustrátoři z Fandomu -> data/creators/<role>-<u>.json, propojení s postavami a událostmi -> people-<u>.json (až po build_fandom a build_events)
 ```
 
 - **Marvel Database a DC Database (Fandom, CC BY-SA)**: postavy hlavních realit, údaje z infoboxů, obrázky, komiksy a podrobný děj (načítá se živě, vždy s odkazem na zdroj).

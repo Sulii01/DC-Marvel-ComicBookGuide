@@ -712,3 +712,10 @@ img { max-width: 100%; display: block; }
 
 /* jen hledání + řazení (tvůrci): řazení na celou šířku, ať se text neusekne */
 @media (max-width: 640px) { .toolbar label:nth-child(2):last-child { grid-column: 1 / -1; } }
+
+/* odkazy na tvůrce u postav a událostí */
+.person-link { color: var(--text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent); text-underline-offset: 3px; }
+.person-link:hover { color: var(--accent); }
+a.badge.other-role { color: var(--muted); text-decoration: none; }
+a.badge.other-role:hover { color: var(--accent); }
+.created-grid { margin-top: 6px; }

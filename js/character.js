@@ -1,5 +1,6 @@
 import { getUniverse, loadOne, ALIGNMENT, overrideFor, galleryFor, galleryOnly, clean, el, setImage, nameOf, descOf } from './data.js';
 import { t, tv, lang, loadDictionary, translateEnglish, translateBox } from './i18n.js';
+import { loadPeople, creatorLinks } from './people.js';
 import { loadFandomPage, loadAppearances, loadIssueCovers, issueLabel, fandomUrl, splitSections, toSafe, comicCard, loadGallery, loadVariants } from './fandom.js';
 
 const u = getUniverse();
@@ -25,6 +26,19 @@ function chipRow(target, label, list, tr = false) {
   if (!list?.length) return;
   target.append(el('dt', { text: label }),
     el('dd', {}, el('div', { class: 'chips' }, list.map(x => el('span', { text: x, class: tr ? 'tr' : null })))));
+}
+
+// Tvůrci postavy: Wikidata + Fandom (bez duplicit), odkazy na stránky spisovatelů a ilustrátorů
+async function linkCreators(c) {
+  const dt = [...$('specs').querySelectorAll('dt')].find(x => x.textContent === t('s.creators'));
+  if (!dt) return;
+  const names = [...(c.creators || [])];
+  for (const n of c.creatorsF || []) {
+    // „John Romita“ (Fandom) je stejný člověk jako „John Romita Sr.“ (Wikidata)
+    if (!names.some(m => m === n || m.startsWith(n + ' ') || n.startsWith(m + ' '))) names.push(n);
+  }
+  const people = await loadPeople(u.key);
+  dt.nextElementSibling.replaceChildren(...creatorLinks(u.key, people, names));
 }
 
 function renderBase(c) {
@@ -75,6 +89,7 @@ function renderBase(c) {
     [t('s.base'), fx(c.base)],
     [t('s.marital'), fx(c.marital), true],
   ]);
+  linkCreators(c);
   chipRow($('specs'), t('s.aliases'), [...new Set([...(c.aliases || []), ...(c.aliasesF || []), ...(c.nicknames || [])])].slice(0, 30));
   chipRow($('specs'), t('s.teams'), tv(c.teams?.length ? c.teams : c.affiliation));
   chipRow($('specs'), t('s.abilities'), tv(c.abilities), true);

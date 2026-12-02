@@ -1,6 +1,7 @@
 // Detail hlavní události: vlastní shrnutí příběhu, podrobný děj z Fandomu a seznam komiksů s obálkami.
 import { getUniverse, el } from './data.js';
 import { t, lang, translateBox } from './i18n.js';
+import { loadPeople, creatorLinks } from './people.js';
 import { loadFandomPage, fandomUrl, issueLabel, splitSections, toSafe, comicCard } from './fandom.js';
 
 const u = getUniverse();
@@ -32,7 +33,17 @@ async function main() {
   $('content').hidden = false;
 
   renderComics(e);
+  renderPeople(e);
   loadDetail(e);
+}
+
+// Scenáristé a kreslíři hlavní série s odkazy na jejich stránky
+async function renderPeople(e) {
+  const rows = [['ev.writers', e.writers], ['ev.pencilers', e.pencilers]].filter(([, l]) => l?.length);
+  if (!rows.length) return;
+  const people = await loadPeople(u.key);
+  for (const [k, list] of rows) $('people').append(el('dt', { text: t(k) }), el('dd', {}, creatorLinks(u.key, people, list)));
+  $('people-panel').hidden = false;
 }
 
 function renderComics(e) {

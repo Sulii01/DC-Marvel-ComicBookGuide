@@ -8,7 +8,7 @@ Komiksy události = čísla v kategorii události na Fandomu (např. Category:Ci
 seřazená podle data vydání. „Hlavní série“ je řada, ve které událost začíná (pole First v infoboxu).
 Ukládají se jen fakta a odkazy na obrázky; podrobný děj se načítá živě z Fandomu.
 """
-import json, re, sys
+import html, json, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -88,6 +88,14 @@ def build(key, events):
         issues = [t for t in members if ISSUE.match(t) and not COLLECTION.search(t)]
         info = wikitexts(sub, issues)
         rows = []
+        people = {"writers": {}, "pencilers": {}}   # tvůrci hlavní série (kolikrát se objevili)
+        for t in issues:
+            if ISSUE.match(t).group(1) in core:
+                for role, key2 in (("Writer", "writers"), ("Penciler", "pencilers")):
+                    for v in re.findall(r"\|\s*" + role + r"\d+_\d+\s*=\s*([^\n|]+)", info.get(t, "")):
+                        v = html.unescape(re.sub(r"\[\[|\]\]|\{\{[^}]*\}\}|<[^>]+>", "", v)).strip()
+                        if v and v.lower() not in ("uncredited", "unknown"):
+                            people[key2][v] = people[key2].get(v, 0) + 1
         for t in issues:
             w = info.get(t, "")
             y = re.search(r"\d{4}", field(w, "Year") or field(w, "ReleaseDate") or "")
@@ -113,7 +121,9 @@ def build(key, events):
                 del r["main"]
         img = images(sub, [page], 600).get(page)
         ev = {k: v for k, v in ev.items() if k not in ("core", "full")}
-        out.append({**ev, "img": img, "count": len(issues), "comics": rows})
+        top = lambda d, n: [k for k, _ in sorted(d.items(), key=lambda x: -x[1])[:n]]
+        out.append({**ev, "img": img, "count": len(issues), "writers": top(people["writers"], 3),
+                    "pencilers": top(people["pencilers"], 4), "comics": rows})
         print(f"[{key}] {page}: {len(issues)} sešitů (hlavní série {', '.join(core) or '–'}: {len(main)})", flush=True)
     return out
 

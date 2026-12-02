@@ -1,5 +1,6 @@
 // Detail tvůrce (spisovatel): fotka, údaje a životopis z Fandomu, seznam komiksů s obálkami a řazením.
-import { getUniverse, el, initials } from './data.js';
+import { getUniverse, el, initials, loadAll, setImage, nameOf, ALIGNMENT } from './data.js';
+import { loadPeople, creatorUrl } from './people.js';
 import { t, lang, translateEnglish, translateBox } from './i18n.js';
 import { loadFandomPage, loadCreatorWorks, loadIssueCovers, issueLabel, fandomUrl, splitSections, toSafe, comicCard } from './fandom.js';
 
@@ -40,10 +41,48 @@ async function main() {
   $('content').hidden = false;
 
   loadComics(entry);
+  renderPeople(person);
   const fd = entry.page ? await loadFandomPage(u.key, entry.page, FIELDS.map(f => f[0])).catch(() => null) : null;
   renderPhoto(fd, entry, name);
   renderInfo(fd, name);
   renderBio(fd);
+}
+
+// Druhá role (spisovatel i ilustrátor) a postavy, které tvůrce vytvořil
+async function renderPeople(key) {
+  const people = await loadPeople(u.key);
+  for (const [r, n] of people.r[key] || []) {
+    if (r === role) continue;
+    $('badges').append(el('a', { class: 'badge role other-role', href: creatorUrl(u.key, key, r) },
+      `${t('cr.alsoRole')}: ${t(`cr.${r}.role`).toLowerCase()} · ${t('cr.works', { n })}`));
+  }
+  const ids = people.c[key];
+  if (!ids?.length) return;
+  const all = await loadAll(u.key).catch(() => []);
+  const byId = new Map(all.map(c => [c.id, c]));
+  const list = ids.map(id => byId.get(id)).filter(Boolean);
+  if (!list.length) return;
+  const grid = $('created');
+  const card = c => {
+    const name = nameOf(c);
+    const a = ALIGNMENT[c.align];
+    const avatar = el('div', { class: 'avatar backdrop' });
+    const img = el('img', { alt: name, loading: 'lazy', decoding: 'async', width: 320, height: 320 });
+    avatar.append(img);
+    setImage(img, c, () => img.replaceWith(el('span', { class: 'initials', text: initials(name) })));
+    return el('a', { class: 'card', href: `character.html?u=${u.key}&id=${c.id}` },
+      el('div', { class: 'name', text: name }), avatar,
+      el('div', { class: 'meta' }, a ? el('span', { class: `badge ${a.cls}`, text: a.label }) : null, c.year ? ` · ${c.year}` : ''),
+      c.earth ? el('div', { class: 'earth', text: c.earth }) : null);
+  };
+  const FIRST = 18;
+  grid.append(...list.slice(0, FIRST).map(card));
+  if (list.length > FIRST) {
+    const btn = el('button', { class: 'btn', type: 'button', text: t('cr.createdMore', { n: list.length }) });
+    btn.onclick = () => { grid.append(...list.slice(FIRST).map(card)); btn.remove(); };
+    grid.after(btn);
+  }
+  $('created-panel').hidden = false;
 }
 
 function renderPhoto(fd, entry, name) {
