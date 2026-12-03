@@ -775,3 +775,4 @@ a.badge.other-role:hover { color: var(--accent); }
 @media (max-width: 480px) { .search-dlg { margin-top: 12px; max-height: calc(100vh - 24px); } }
 
 .chips a.chip-link .chip-years:not(:empty) { font-weight: 500; font-size: 11.5px; color: var(--muted); padding-left: 6px; border-left: 1px solid var(--line-2); }
+.hub-tiles .hub-tile:last-child:nth-child(even) { grid-column: 1 / -1; }

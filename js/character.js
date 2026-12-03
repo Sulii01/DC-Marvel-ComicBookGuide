@@ -33,7 +33,7 @@ function chipRow(target, label, list, tr = false) {
 async function linkTeams(c) {
   // Týmy postavy: současné / bývalé / ostatní (data/groups + pole „groups“ z build_groups.py) jako odkazy,
   // týmy bez vlastní stránky šedě. Roky podle společných výskytů postavy a týmu v komiksech (Fandom).
-  const groups = (await fetch(`data/groups/${u.key}.json`).then(r => r.json()).catch(() => [])).filter(g => g.kind === 'teams');
+  const groups = await fetch(`data/groups/${u.key}-teams.json`).then(r => r.json()).catch(() => []);
   const byId = new Map(groups.map(g => [g.id, g]));
   const mine = (c.groups || []).map(([id, st]) => [byId.get(id), st]).filter(([g]) => g);
   const norm = x => String(x).toLowerCase().replace(/formerly:?/gi, '').replace(/\s*\([^)]*\)/g, '').split(' / ').pop()

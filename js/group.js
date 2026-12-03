@@ -25,10 +25,10 @@ async function main() {
   document.title = `${g.name} – ${u.label} – Comic Book Guide`;
   $('kicker').append(el('a', { href: `groups.html?u=${u.key}&k=${kind}`, text: t(`gr.${kind}.title`, { u: u.label }) }));
   $('name').textContent = g.name;
-  $('badges').append(el('span', { class: 'badge role', text: t(`gr.${kind}.kind`) }),
+  $('badges').append(...[el('span', { class: 'badge role', text: t(`gr.${kind}.kind`) }),
     g.apps ? el('span', { class: 'badge count', text: t('gr.apps', { n: g.apps }) }) : null,
     g.chars ? el('span', { class: 'badge count', text: t('gr.chars', { n: g.chars }) }) : null,
-    g.type ? el('a', { class: 'badge count other-role', href: `groups.html?u=${u.key}&k=places&type=${g.type}`, text: t(`gr.type.${g.type}`) }) : null);
+    g.type ? el('a', { class: 'badge count other-role', href: `groups.html?u=${u.key}&k=places&type=${g.type}`, text: t(`gr.type.${g.type}`) }) : null].filter(Boolean));
   $('about-title').textContent = t(`gr.${kind}.about`);
   $('state').hidden = true;
   $('content').hidden = false;

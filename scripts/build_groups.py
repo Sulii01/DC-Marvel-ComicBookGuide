@@ -177,9 +177,9 @@ PLACE_TYPES = [
     ("dimension", r"Dimensions|Realms|Pocket Dimensions|Planes of Existence|Afterlife"),
     ("planet", r"^Planets$|Moons|Asteroids|Homeworlds"),
     ("country", r"^Countries$|Fictional Countries|Nations|Kingdoms|Empires"),
-    ("city", r"^Cities$|Towns|Villages|Fictional Cities|Capitals|Neighborhoods|Boroughs|Districts"),
-    ("building", r"Bases|Headquarters|Buildings|Prisons|Schools|Laboratories|Mansions|Towers|Hospitals|Asylums|Castles|Temples|Businesses|Restaurants|Bars|Hotels|Churches|Museums|Universities|Facilities|Penitentiar"),
-    ("region", r"Islands|Continents|Regions|Mountains|Forests|Deserts|Oceans|Seas|Rivers|Lakes|Valleys|States|Provinces|Counties"),
+    ("city", r"^Cities$|Towns|Villages|Fictional Cities|Capitals|Neighborhoods|Boroughs|Districts|^Locales$|Streets"),
+    ("building", r"Bases|Headquarters|Buildings|Prisons|Schools|Laboratories|Mansions|Towers|Hospitals|Asylums|Castles|Temples|Businesses|Restaurants|Bars|Hotels|Churches|Museums|Universities|Facilities|Penitentiar|^Landmarks$|^Companies$|Newspapers|^Parks$|Stadiums|Bridges"),
+    ("region", r"^(Islands|Continents|Regions|Mountains|Forests|Deserts|Oceans|Seas|Rivers|Lakes|Valleys|States|Provinces|Counties|Jungles|Caves|Swamps|Bodies of Water)$"),
     ("space", r"Galaxies|Star Systems|Space Stations|Spacecraft|Starships"),
 ]
 
@@ -424,6 +424,9 @@ def main():
     for u, kinds in src.items():
         data = build(u, kinds)
         (OUT / f"{u}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+        # malý seznam týmů pro odkazy na stránce postavy
+        (OUT / f"{u}-teams.json").write_text(json.dumps([{"id": g["id"], "name": g["name"], "page": g["page"]} for g in data if g["kind"] == "teams"],
+                                                        ensure_ascii=False, separators=(",", ":")))
 
 
 if __name__ == "__main__":
