@@ -1,6 +1,7 @@
-import { getUniverse, loadOne, ALIGNMENT, overrideFor, galleryFor, galleryOnly, clean, el, setImage, nameOf, descOf } from './data.js';
+import { getUniverse, loadOne, shardOf, ALIGNMENT, overrideFor, galleryFor, galleryOnly, clean, el, setImage, nameOf, descOf } from './data.js';
 import { t, tv, lang, loadDictionary, translateEnglish, translateBox } from './i18n.js';
 import { loadPeople, creatorLinks } from './people.js';
+import { loadValues, csValue, csNote, isFemale } from './values.js';
 import { loadFandomPage, loadAppearances, loadIssueCovers, issueLabel, fandomUrl, splitSections, toSafe, comicCard, loadGallery, loadVariants } from './fandom.js';
 
 const u = getUniverse();
@@ -121,10 +122,9 @@ function renderBase(c) {
   const desc = GENERIC.test((descOf(c) || '').trim()) ? null : descOf(c);
   if (desc) $('real').after(el('p', { class: 'desc', text: desc }));
   else if (lang === 'cs' && c.desc && !GENERIC.test(c.desc.trim()) && !/^fictional/i.test(c.desc)) {
-    // český popis chybí – přeložit anglický, jinak nezobrazovat
-    const p = el('p', { class: 'desc', text: c.desc, hidden: '' });
-    $('real').after(p);
-    translateEnglish([p]).then(r => { if (r === 'done') p.hidden = false; });
+    // český popis z Wikidat chybí – předem přeložený (cs-auto), jinak nezobrazovat
+    const d = csValue('desc', c.desc);
+    if (d && d !== c.desc) $('real').after(el('p', { class: 'desc', text: d }));
   }
 
   const a = ALIGNMENT[c.align];
@@ -141,39 +141,41 @@ function renderBase(c) {
 
   // údaje z Wikidat mají přednost, chybějící doplní pole z infoboxu Fandomu (klíče s „F“)
   const fx = v => Array.isArray(v) ? v.map(fx).filter(Boolean) : (v ? fandomWords(tv(v) || '') : v);
+  const fem = isFemale(c);
+  const cv = (field, v) => csValue(field, v, fem);
   const first = c.firstApp || c.firstF;
   specRows($('specs'), [
     [t('s.realName'), fandomWords(c.realName || '')],
     [t('s.currentAlias'), c.alias && c.alias !== name ? c.alias : ''],
-    [t('s.identity'), fx(c.identity), true],
-    [t('s.birthplace'), fx(c.birthplace || c.birthplaceF)],
-    [t('s.citizenship'), fx(c.citizenship), true],
+    [t('s.identity'), cv('identity', c.identity)],
+    [t('s.birthplace'), c.birthplace ? fx(c.birthplace) : cv('place', c.birthplaceF)],
+    [t('s.citizenship'), cv('citizenship', c.citizenship)],
     [t('s.universe'), c.universe],
-    [t('s.origin'), fx(c.origin), true],
+    [t('s.origin'), cv('origin', c.origin)],
     [t('s.firstApp'), first ? `${first}${c.year && !String(first).includes(c.year) ? ` (${c.year})` : ''}` : (c.year ? String(c.year) : '')],
     [t('s.publisher'), u.publisher],
     [t('s.creators'), c.creators?.length ? c.creators : c.creatorsF],
-    [t('s.occupation'), fx(c.occupation?.length ? c.occupation : c.occupationF), true],
-    [t('s.education'), fx(c.education), true],
-    [t('s.base'), fx(c.base)],
-    [t('s.marital'), fx(c.marital), true],
+    [t('s.occupation'), cv('occupation', c.occupation?.length ? c.occupation : c.occupationF)],
+    [t('s.education'), cv('education', c.education)],
+    [t('s.base'), cv('base', c.base)],
+    [t('s.marital'), cv('marital', c.marital)],
   ]);
   linkCreators(c);
   chipRow($('specs'), t('s.aliases'), [...new Set([...(c.aliases || []), ...(c.aliasesF || []), ...(c.nicknames || [])])].slice(0, 30));
   linkTeams(c);
-  chipRow($('specs'), t('s.abilities'), tv(c.abilities), true);
+  chipRow($('specs'), t('s.abilities'), tv(c.abilities));
   chipRow($('specs'), t('s.relatives'), tv(c.relatives?.length ? c.relatives : c.relativesF));
   chipRow($('specs'), t('s.enemies'), tv(c.enemies));
 
   specRows($('appearance'), [
-    [t('s.gender'), fx(c.gender || c.genderF)],
+    [t('s.gender'), c.gender ? fx(c.gender) : cv('gender', c.genderF)],
     [t('s.species'), tv(c.species)],
-    [t('s.height'), fandomWords(metric(c.height))],
-    [t('s.weight'), fandomWords(metric(c.weight))],
-    [t('s.eyes'), String(fx(c.eyes || c.eyesF) || '').replace(/\s*oči\b/i, '')],
-    [t('s.hair'), String(fx(c.hair || c.hairF) || '').replace(/\s*vlasy\b/i, '')],
-    [t('s.skin'), fx(c.skin), true],
-    [t('s.features'), c.features, true],
+    [t('s.height'), csNote(fandomWords(metric(c.height)))],
+    [t('s.weight'), csNote(fandomWords(metric(c.weight)))],
+    [t('s.eyes'), cv('eyes', c.eyesF || String(c.eyes || '').replace(/\s*eyes?$/i, ''))],
+    [t('s.hair'), cv('hair', c.hairF || String(c.hair || '').replace(/\s*hair$/i, ''))],
+    [t('s.skin'), cv('skin', c.skin)],
+    [t('s.features'), cv('features', c.features)],
   ]);
   if (!$('appearance').children.length) $('appearance').closest('.panel').hidden = true;
 
@@ -191,13 +193,6 @@ function renderBase(c) {
   $('state').hidden = true;
   $('content').hidden = false;
 
-  // zbylé anglické hodnoty (povolání, původ, schopnosti…) strojově do češtiny
-  if (lang === 'cs') {
-    const english = [...document.querySelectorAll('dd.tr, span.tr')]
-      .filter(e => /[a-z]{3}/i.test(e.textContent) &&
-        (!/[á-žÁ-Ž]/.test(e.textContent) || /\b(the|and|of|in|an?|with|at|from|for|human|mutant|formerly)\b/i.test(e.textContent)));
-    translateEnglish(english);
-  }
 }
 
 /* ---------------- Wikipedie ---------------- */
@@ -213,6 +208,8 @@ async function loadWiki(c) {
   const origin = $('origin');
   const comics = $('comics');
 
+  // Předem připravené texty (data/text, scripts/build_texts.py) – česky i anglicky, bez živého překladu
+  const txt = c.fandom ? await loadText(c.id) : null;
   // Jediný zdroj informací o postavě: Fandom (DC Database / Marvel Database)
   const fd = c.fandom ? await loadFandomPage(u.key, c.fandom).catch(() => null) : null;
   const searchUrl = `${u.fandom}/wiki/Special:Search?query=${encodeURIComponent(c.baseName || c.name)}`;
@@ -259,7 +256,11 @@ async function loadWiki(c) {
 
   // ---- Příběh postavy (sekce „History“ na Fandomu), česky strojový překlad
   let story = null;
-  if (fd) {
+  const pre = txt?.[lang === 'cs' ? 'cs' : 'en'];
+  if (pre?.story?.length) {
+    story = { parts: toEls(pre.story), url: fandomUrl(u.key, txt.src), title: txt.src, site: `${u.label} Fandom`, static: true,
+      cut: txt.cut?.includes('story') };
+  } else if (fd) {
     const secs = splitSections(fd.doc);
     const hist = secs.filter(s => /^(history|biography|origin)/i.test(s.title));
     const parts = [];
@@ -271,14 +272,14 @@ async function loadWiki(c) {
   }
   if (story) {
     showStory(origin, story, c);
-    translateStory(origin, story);
+    if (!story.static) translateStory(origin, story);
   } else {
     origin.replaceChildren(el('p', { class: 'state', text: t('c.noStory') }),
       el('a', { class: 'btn', href: searchUrl, target: '_blank', rel: 'noopener', text: t('c.searchFandom') }));
   }
 
   // ---- Další sekce z Fandomu: schopnosti a slabiny, vybavení, zajímavosti; varianty z jiných realit
-  if (fd) renderFandomExtras(fd, c);
+  if (fd) renderFandomExtras(fd, c, pre, txt?.cut);
 
   // ---- Komiksy: konkrétní čísla s obálkami z Fandomu
   if (fd && await renderFandomComics(c, fd).catch(() => false)) return;
@@ -385,8 +386,30 @@ async function renderFandomComics(c, fd) {
 }
 
 
+// Předem připravené texty postavy (data/text/<u>/NN.json)
+async function loadText(id) {
+  const n = String(shardOf(id)).padStart(2, '0');
+  const d = await fetch(`data/text/${u.key}/${n}.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+  return d[id] || null;
+}
+const toEls = blocks => {
+  const out = [];
+  let list = null;
+  for (const [tag, text] of blocks) {
+    if (tag === 'li') {
+      if (!list) out.push(list = el('ul'));
+      list.append(el('li', { text }));
+    } else {
+      list = null;
+      out.push(el(tag, { text }));
+    }
+  }
+  return out;
+};
+
 function showStory(origin, story, c) {
   origin.replaceChildren(...story.parts);
+  if (story.cut) origin.append(el('p', { class: 'state', text: t('c.storyCut') }));
   if (story.parts.length > 6) {
     origin.classList.add('collapsed');
     const btn = el('button', { class: 'btn', type: 'button', text: t('c.showAll') });
@@ -464,9 +487,10 @@ $('full').addEventListener('load', () => {
 
 /* ---------------- Další sekce z Fandomu ---------------- */
 
-function renderFandomExtras(fd, c) {
+function renderFandomExtras(fd, c, pre = null, cut = []) {
   const secs = splitSections(fd.doc);
-  const pick = re => secs.filter(s => re.test(s.title)).flatMap(s => toSafe(s.nodes));
+  // předem přeložené sekce mají přednost před živým načtením a překladem
+  const pick = (re, key) => pre ? toEls(pre[key] || []) : secs.filter(s => re.test(s.title)).flatMap(s => toSafe(s.nodes));
   const fill = (id, parts) => {
     if (!parts.some(p => p.tagName === 'P' || p.tagName === 'UL')) return;
     const box = $(id);
@@ -478,12 +502,14 @@ function renderFandomExtras(fd, c) {
       btn.onclick = () => { box.classList.remove('collapsed'); btn.remove(); };
       box.after(btn);
     }
-    if (lang === 'cs') translateBox(box);
+    if (cut?.includes(id)) box.parentElement.append(el('p', { class: 'source' }, `${t('c.moreOnFandom')} `,
+      el('a', { href: fd.url, target: '_blank', rel: 'noopener', text: `${u.label} Fandom` })));
+    if (lang === 'cs' && !pre) translateBox(box);
   };
-  fill('persona', pick(/^personality/i));
-  fill('abil', pick(/^(attributes|powers|abilities|weakness)/i));
-  fill('gear', pick(/^(paraphernalia|equipment|weapons|transportation)/i));
-  fill('trivia', pick(/^(trivia|notes)$/i));
+  fill('persona', pick(/^personality/i, 'persona'));
+  fill('abil', pick(/^(attributes|powers|abilities|weakness)/i, 'abil'));
+  fill('gear', pick(/^(paraphernalia|equipment|weapons|transportation)/i, 'gear'));
+  fill('trivia', pick(/^(trivia|notes)$/i, 'trivia'));
 
   loadVariants(u.key, fd.title).then(list => {
     if (!list.length) return;
@@ -562,7 +588,7 @@ async function setupGallery(c, firstSrc, firstCustom) {
 document.documentElement.style.setProperty('--topbar-h', `${document.querySelector('.topbar')?.offsetHeight || 62}px`);
 
 try {
-  await loadDictionary();
+  await Promise.all([loadDictionary(), loadValues()]);
   const c = await loadOne(u.key, id);
   renderBase(c);
   renderMedia(c);

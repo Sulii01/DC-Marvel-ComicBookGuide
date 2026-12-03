@@ -3,6 +3,7 @@ import { getUniverse, el } from './data.js';
 import { t, lang, translateBox } from './i18n.js';
 import { charGrid } from './cards.js';
 import { franchisesOf } from './franchise.js';
+import { textFor } from './texts.js';
 
 const u = getUniverse();
 const params = new URLSearchParams(location.search);
@@ -42,6 +43,13 @@ async function main() {
 
 async function loadAbout(m) {
   const box = $('bio');
+  const pre = await textFor(u.key, 'media', m.w);
+  if (pre) {
+    box.replaceChildren(...pre.parts);
+    box.parentElement.append(el('p', { class: 'source' }, `${t('c.source')}: `,
+      el('a', { href: wikiUrl(m.w), target: '_blank', rel: 'noopener', text: `${t('md.wiki')} – ${m.w}` }), ' (CC BY-SA 4.0)'));
+    return;
+  }
   try {
     const p = new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', origin: '*', prop: 'extracts',
       exintro: '1', explaintext: '1', redirects: '1', titles: m.w });

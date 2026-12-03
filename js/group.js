@@ -4,6 +4,8 @@ import { t, lang, translateEnglish, translateBox } from './i18n.js';
 import { loadFandomPage, loadAppearances, fandomUrl, issueLabel, splitSections, toSafe } from './fandom.js';
 import { charGrid, comicList } from './cards.js';
 import { loadPeople, creatorLinks } from './people.js';
+import { textFor } from './texts.js';
+import { loadValues, csValue } from './values.js';
 
 const u = getUniverse();
 const params = new URLSearchParams(location.search);
@@ -16,6 +18,7 @@ const $ = x => document.getElementById(x);
 const TRANSLATE = new Set(['Status', 'Identity', 'Government', 'Language', 'Population']);
 
 async function main() {
+  await loadValues();
   const list = await fetch(`data/groups/${u.key}.json`).then(r => r.json());
   const g = list.find(x => x.id === id);
   if (!g) throw new Error('not found');
@@ -36,6 +39,8 @@ async function main() {
     charGrid(u.key, $(key), g[key]).then(n => { if (n) $(`${key}-panel`).hidden = false; });
   }
   loadComics(g);
+  const pre = await textFor(u.key, 'groups', g.id);
+  if (pre) return showBio(pre.parts, fandomUrl(u.key, g.page), g.page, false);
   const fd = await loadFandomPage(u.key, g.page, []).catch(() => null);
   if (fd?.image && !g.img) renderPhoto({ ...g, img: fd.image });
   renderBio(fd, g);
@@ -71,7 +76,7 @@ async function renderInfo(g) {
     dl.append(el('dt', { text: t('gr.creators') }), el('dd', {}, creatorLinks(u.key, people, g.creators)));
   }
   if (dl.children.length) $('info-panel').hidden = false;
-  if (lang === 'cs') translateEnglish(tr);
+  if (lang === 'cs') for (const dd of tr) dd.textContent = csValue('identity', dd.textContent);
 }
 
 function renderBio(fd, g) {
@@ -92,6 +97,11 @@ function renderBio(fd, g) {
       el('a', { class: 'btn', href: fandomUrl(u.key, g.page), target: '_blank', rel: 'noopener', text: t('ev.openFandom') }));
     return;
   }
+  showBio(text, fd.url, fd.title, lang === 'cs');
+}
+
+function showBio(text, url, title, live) {
+  const box = $('bio');
   box.replaceChildren(...text);
   if (text.length > 6) {
     box.classList.add('collapsed');
@@ -100,8 +110,8 @@ function renderBio(fd, g) {
     box.after(btn);
   }
   box.parentElement.append(el('p', { class: 'source' }, `${t('c.source')}: `,
-    el('a', { href: fd.url, target: '_blank', rel: 'noopener', text: `${u.label} Fandom – ${fd.title}` }), ' (CC BY-SA 4.0)'));
-  if (lang === 'cs') translateBox(box);
+    el('a', { href: url, target: '_blank', rel: 'noopener', text: `${u.label} Fandom – ${title}` }), ' (CC BY-SA 4.0)'));
+  if (live) translateBox(box);
 }
 
 async function loadComics(g) {

@@ -2,6 +2,7 @@
 import { getUniverse, el, initials } from './data.js';
 import { charGrid, comicList } from './cards.js';
 import { loadPeople, creatorUrl } from './people.js';
+import { textFor, csDate } from './texts.js';
 import { t, lang, translateEnglish, translateBox } from './i18n.js';
 import { loadFandomPage, loadCreatorWorks, fandomUrl, splitSections, toSafe } from './fandom.js';
 
@@ -46,7 +47,9 @@ async function main() {
   const fd = entry.page ? await loadFandomPage(u.key, entry.page, FIELDS.map(f => f[0])).catch(() => null) : null;
   renderPhoto(fd, entry, name);
   renderInfo(fd, name);
-  renderBio(fd);
+  const pre = await textFor(u.key, 'creators', person);
+  if (pre) showBio(pre.parts, fandomUrl(u.key, pre.rec.src), pre.rec.src, false);
+  else renderBio(fd);
 }
 
 // Druhá role (spisovatel i ilustrátor) a postavy, které tvůrce vytvořil
@@ -91,7 +94,7 @@ function renderInfo(fd, name) {
   }
   if (dl.children.length) {
     $('info-panel').hidden = false;
-    if (lang === 'cs') translateEnglish(tr);
+    if (lang === 'cs') for (const dd of tr) dd.textContent = csDate(dd.textContent).replace(/\bUnited States of America\b/g, 'USA');
   }
 }
 
@@ -114,6 +117,11 @@ function renderBio(fd) {
     if (fd) box.append(el('a', { class: 'btn', href: fd.url, target: '_blank', rel: 'noopener', text: t('ev.openFandom') }));
     return;
   }
+  showBio(text, fd.url, fd.title, lang === 'cs');
+}
+
+function showBio(text, url, title, live) {
+  const box = $('bio');
   box.replaceChildren(...text);
   if (text.length > 6) {
     box.classList.add('collapsed');
@@ -122,8 +130,8 @@ function renderBio(fd) {
     box.after(btn);
   }
   box.parentElement.append(el('p', { class: 'source' }, `${t('c.source')}: `,
-    el('a', { href: fd.url, target: '_blank', rel: 'noopener', text: `${u.label} Fandom – ${fd.title}` }), ' (CC BY-SA 4.0)'));
-  if (lang === 'cs') translateBox(box);
+    el('a', { href: url, target: '_blank', rel: 'noopener', text: `${u.label} Fandom – ${title}` }), ' (CC BY-SA 4.0)'));
+  if (live) translateBox(box);
 }
 
 /* ---------------- Komiksy ---------------- */

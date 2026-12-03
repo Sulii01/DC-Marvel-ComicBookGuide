@@ -2,6 +2,7 @@
 import { getUniverse, el } from './data.js';
 import { t, lang, translateBox } from './i18n.js';
 import { loadPeople, creatorLinks } from './people.js';
+import { textFor } from './texts.js';
 import { loadFandomPage, fandomUrl, issueLabel, splitSections, toSafe, comicCard } from './fandom.js';
 
 const u = getUniverse();
@@ -80,6 +81,8 @@ function renderComics(e) {
 // Podrobný děj události z Fandomu (sekce Synopsis / Summary / Plot), česky strojový překlad
 async function loadDetail(e) {
   const box = $('detail');
+  const pre = await textFor(u.key, 'events', e.id);
+  if (pre) return showDetail(box, pre.parts, fandomUrl(u.key, pre.rec.src), pre.rec.src, false);
   const fd = await loadFandomPage(u.key, e.page).catch(() => null);
   const parts = [];
   if (fd) {
@@ -92,14 +95,18 @@ async function loadDetail(e) {
       el('a', { class: 'btn', href: fandomUrl(u.key, e.page), target: '_blank', rel: 'noopener', text: t('ev.openFandom') }));
     return;
   }
+  showDetail(box, parts, fd.url, fd.title, lang === 'cs');
+}
+
+function showDetail(box, parts, url, title, live) {
   box.replaceChildren(...parts);
   box.classList.add('collapsed');
   const btn = el('button', { class: 'btn', type: 'button', text: t('c.showAll') });
   btn.onclick = () => { box.classList.remove('collapsed'); btn.remove(); };
   box.after(btn);
   btn.after(el('p', { class: 'source' }, `${t('c.source')}: `,
-    el('a', { href: fd.url, target: '_blank', rel: 'noopener', text: `${u.label} Fandom – ${fd.title}` }), ' (CC BY-SA 4.0)'));
-  if (lang === 'cs') translateBox(box);
+    el('a', { href: url, target: '_blank', rel: 'noopener', text: `${u.label} Fandom – ${title}` }), ' (CC BY-SA 4.0)'));
+  if (live) translateBox(box);
 }
 
 main().catch(() => { $('state').textContent = t('ev.error'); });
