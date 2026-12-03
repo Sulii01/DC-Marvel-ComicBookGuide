@@ -210,8 +210,11 @@ async function loadWiki(c) {
 
   // Předem připravené texty (data/text, scripts/build_texts.py) – česky i anglicky, bez živého překladu
   const txt = c.fandom ? await loadText(c.id) : null;
-  // Jediný zdroj informací o postavě: Fandom (DC Database / Marvel Database)
-  const fd = c.fandom ? await loadFandomPage(u.key, c.fandom).catch(() => null) : null;
+  // Údaje z Fandomu uložené na webu (data/fandom, scripts/build_static.py); jinak živě z Fandomu
+  const st = c.fandom ? await loadStatic(c.id) : null;
+  staticData = st;
+  const fd = st ? { title: c.fandom, url: fandomUrl(u.key, c.fandom), doc: document.implementation.createHTMLDocument(''), fields: st.fields || {}, image: st.img, st }
+    : c.fandom ? await loadFandomPage(u.key, c.fandom).catch(() => null) : null;
   const searchUrl = `${u.fandom}/wiki/Special:Search?query=${encodeURIComponent(c.baseName || c.name)}`;
 
   // ---- Obrázek celé postavy: vlastní > Fandom
@@ -343,7 +346,10 @@ async function translateStory(origin) {
 // Seznam čísel komiksů z Fandomu – chronologicky, s obálkami, po 48 kusech
 async function renderFandomComics(c, fd) {
   const comics = $('comics');
-  const { list, complete } = await loadAppearances(u.key, fd.title);
+  const { list, complete } = fd.st
+    ? { list: (fd.st.apps || []).map(([title, date]) => ({ title, date, year: date ? +date.slice(0, 4) : null })), complete: !fd.st.more }
+    : await loadAppearances(u.key, fd.title);
+  if (fd.st) list.sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || a.title.localeCompare(b.title));
   if (!list.length) return false;
   const PAGE = 48;
   let shown = 0;
@@ -386,11 +392,29 @@ async function renderFandomComics(c, fd) {
 }
 
 
+// Údaje z Fandomu uložené na webu (data/fandom/<u>/NN.json)
+let staticData = null;
+async function loadStatic(id) {
+  const n = String(shardOf(id)).padStart(2, '0');
+  const d = await fetch(`data/fandom/${u.key}/${n}.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+  return d[id] || null;
+}
+
 // Předem připravené texty postavy (data/text/<u>/NN.json)
 async function loadText(id) {
   const n = String(shardOf(id)).padStart(2, '0');
-  const d = await fetch(`data/text/${u.key}/${n}.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
-  return d[id] || null;
+  const [d, idx] = await Promise.all([
+    fetch(`data/text/${u.key}/${n}.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+    lang === 'cs' ? fetch('data/manual/index.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})) : {},
+  ]);
+  const rec = d[id] || null;
+  // ruční český překlad (data/manual/<u>/<id>.json) má přednost před strojovým
+  if (rec && idx[u.key]?.includes(id)) {
+    const man = await fetch(`data/manual/${u.key}/${id}.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+    for (const [k, v] of Object.entries(man)) if (!k.startsWith('_') && Array.isArray(v)) rec.cs[k] = v;
+    rec.manual = true;
+  }
+  return rec;
 }
 const toEls = blocks => {
   const out = [];
@@ -440,8 +464,10 @@ function mediaCard(m, label) {
 
 // Plakáty: obrázek z infoboxu článku o filmu/seriálu (oficiální plakát nebo titulní karta)
 async function loadPosters(list, cards) {
-  const titles = [...new Set(list.filter(m => !m.thumb).map(m => m.wiki).filter(Boolean))];
-  const thumbs = new Map();
+  // plakáty uložené na webu (data/media, scripts/build_media.py); Wikipedie jen pro chybějící
+  const stored = await fetch(`data/media/${u.key}.json`).then(r => (r.ok ? r.json() : [])).catch(() => []);
+  const thumbs = new Map(stored.filter(m => m.img).map(m => [m.w, m.img]));
+  const titles = [...new Set(list.filter(m => !m.thumb && !thumbs.has(m.wiki)).map(m => m.wiki).filter(Boolean))];
   for (let i = 0; i < titles.length; i += 50) {
     try {
       const d = await wiki({ action: 'query', titles: titles.slice(i, i + 50).join('|'), redirects: '1',
@@ -511,7 +537,8 @@ function renderFandomExtras(fd, c, pre = null, cut = []) {
   fill('gear', pick(/^(paraphernalia|equipment|weapons|transportation)/i, 'gear'));
   fill('trivia', pick(/^(trivia|notes)$/i, 'trivia'));
 
-  loadVariants(u.key, fd.title).then(list => {
+  (fd.st ? Promise.resolve((fd.st.variants || []).map(([title, reality, img]) => ({ title, reality, img, url: fandomUrl(u.key, title) })))
+    : loadVariants(u.key, fd.title)).then(list => {
     if (!list.length) return;
     $('variants').replaceChildren(...list.map(v => {
       const cover = el('div', { class: 'v-img backdrop' });
@@ -532,7 +559,7 @@ function renderFandomExtras(fd, c, pre = null, cut = []) {
 
 // Další obrázky z Fandomu ve velkém rámečku: šipky, náhledy, na mobilu posun prstem
 async function setupGallery(c, firstSrc, firstCustom) {
-  const more = !c.fandom || galleryOnly(c) ? [] : await loadGallery(u.key, c.fandom, [c.baseName || c.name, c.alias, ...(c.aliases || []).slice(0, 3)]).catch(() => []);
+  const more = !c.fandom || galleryOnly(c) ? [] : staticData ? (staticData.gallery || []).map(([src, title]) => ({ src, title })) : await loadGallery(u.key, c.fandom, [c.baseName || c.name, c.alias, ...(c.aliases || []).slice(0, 3)]).catch(() => []);
   const own = galleryFor(c).map(src => ({ src, custom: true }));
   const list = [{ src: firstSrc, custom: firstCustom }, ...own, ...more.filter(x => x.src !== firstSrc)];
   if (list.length < 2) return;

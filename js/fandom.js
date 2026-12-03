@@ -1,4 +1,4 @@
-import { el } from './data.js';
+import { el, shardOf } from './data.js';
 // Načítání dat z Fandom wiki (dc.fandom.com = DC Database, marvel.fandom.com = Marvel Database).
 // Texty se načítají živě, vždy s odkazem na zdroj (licence CC BY-SA).
 
@@ -76,11 +76,29 @@ export async function loadAppearances(u, title, max = 2000) {
 }
 
 /** Obálky pro zadaná čísla komiksů (po 50). */
-export async function loadIssueCovers(u, titles) {
+// Obálky uložené na webu (data/covers/<u>/NN.json, scripts/build_static.py) – adresa bez „https://static.wikia.nocookie.net/“
+const coverShards = {};
+async function staticCovers(u, titles) {
   const out = new Map();
-  for (let i = 0; i < titles.length; i += 50) {
+  const groups = new Map();
+  for (const t of titles) {
+    const n = String(shardOf(t)).padStart(2, '0');
+    if (!groups.has(n)) groups.set(n, []);
+    groups.get(n).push(t);
+  }
+  await Promise.all([...groups].map(async ([n, ts]) => {
+    const d = await (coverShards[`${u}/${n}`] ??= fetch(`data/covers/${u}/${n}.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({})));
+    for (const t of ts) if (d[t]) out.set(t, `https://static.wikia.nocookie.net/${d[t]}`);
+  }));
+  return out;
+}
+
+export async function loadIssueCovers(u, titles) {
+  const out = await staticCovers(u, titles);
+  const rest = titles.filter(t => !out.has(t));
+  for (let i = 0; i < rest.length; i += 50) {
     try {
-      const d = await api(u, { action: 'query', titles: titles.slice(i, i + 50).join('|'),
+      const d = await api(u, { action: 'query', titles: rest.slice(i, i + 50).join('|'),
         prop: 'pageimages', piprop: 'thumbnail', pithumbsize: '400' });
       for (const p of d.query?.pages || []) if (p.thumbnail) out.set(p.title, sized(p.thumbnail.source, 400));
     } catch { /* bez obálek */ }
