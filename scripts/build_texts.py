@@ -143,19 +143,21 @@ def fix(cs):
 
 def gt(texts):
     q = "\n".join(texts)
-    for i in range(8):
+    r = None
+    for i in range(40):
         try:
             r = B.S.get(GT, params={"client": "gtx", "sl": "en", "tl": "cs", "dt": "t", "q": q}, timeout=60)
             if r.status_code == 200:
                 out = "".join(x[0] for x in r.json()[0]).split("\n")
-                time.sleep(0.3)
+                time.sleep(1.5)
                 return out if len(out) == len(texts) else None
             print(f"  ! překlad HTTP {r.status_code}", flush=True)
             if r.status_code in (400, 413, 414):   # příliš dlouhý text – neopakovat
                 return None
         except Exception as e:  # noqa: BLE001
             print("  !", e, flush=True)
-        time.sleep(min(20 * (i + 1), 120))
+        # 429 = dočasná blokace za příliš mnoho požadavků – čekat déle (až 15 min)
+        time.sleep(min(60 * (i + 1), 900) if r is not None and getattr(r, "status_code", 0) == 429 else min(20 * (i + 1), 120))
     raise RuntimeError("překladač nedostupný")
 
 
