@@ -43,8 +43,4 @@ Ulož obrázek do `assets/characters/` a přidej řádek do `IMAGE_OVERRIDES` v 
 ## Loga
 Oficiální loga do repa nejsou přiložená. Ulož je jako `assets/marvel-logo.png` a `assets/dc-logo.png` a úvodní stránka je automaticky použije (jinak se zobrazí textová náhrada).
 
-## Spuštění
-```bash
-python3 -m http.server 8000
-```
 a otevři https://sulii01.github.io/DC-Marvel-ComicBookGuide/
