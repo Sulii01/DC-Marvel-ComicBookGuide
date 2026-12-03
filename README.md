@@ -1,5 +1,7 @@
 # DC-Marvel-ComicBookGuide
 
+https://sulii01.github.io/DC-Marvel-ComicBookGuide/
+
 Neoficiální fanouškovský průvodce postavami Marvelu a DC. Čistě statický web (HTML + CSS + JS), bez buildu.
 
 ## Stránky
@@ -42,5 +44,3 @@ Ulož obrázek do `assets/characters/` a přidej řádek do `IMAGE_OVERRIDES` v 
 
 ## Loga
 Oficiální loga do repa nejsou přiložená. Ulož je jako `assets/marvel-logo.png` a `assets/dc-logo.png` a úvodní stránka je automaticky použije (jinak se zobrazí textová náhrada).
-
-a otevři https://sulii01.github.io/DC-Marvel-ComicBookGuide/
