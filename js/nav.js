@@ -43,6 +43,7 @@ if (bar) {
       link(`characters.html?u=${u}`, t('nav.characters')),
       link(`groups.html?u=${u}&k=teams`, t('nav.teams')),
       link(`groups.html?u=${u}&k=places`, t('nav.places')),
+      link(`groups.html?u=${u}&k=realities`, t('nav.realities')),
       link(`events.html?u=${u}`, t('nav.eventsShort'), { title: t('nav.events') }),
       link(`media.html?u=${u}`, t('nav.media')),
       link(`creators.html?u=${u}&r=writer`, t('nav.creators')),

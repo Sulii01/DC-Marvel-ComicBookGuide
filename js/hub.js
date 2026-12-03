@@ -7,11 +7,11 @@ if (!u) location.replace('index.html');
 document.body.classList.add(u.key);
 
 const $ = id => document.getElementById(id);
-const LINKS = { characters: 'characters.html?', teams: 'groups.html?k=teams&', places: 'groups.html?k=places&', events: 'events.html?',
+const LINKS = { characters: 'characters.html?', teams: 'groups.html?k=teams&', places: 'groups.html?k=places&', realities: 'groups.html?k=realities&', events: 'events.html?',
   media: 'media.html?', writers: 'creators.html?r=writer&', pencilers: 'creators.html?r=penciler&' };
 for (const [k, href] of Object.entries(LINKS)) $(`tile-${k}`).href = `${href}u=${u.key}`;
 // popisky s příklady vlastních týmů a míst daného univerza
-for (const k of ['teams', 'places']) $(`tile-${k}`).querySelector('.hub-desc').textContent = t(`hub.${k}Desc.${u.key}`);
+for (const k of ['teams', 'places', 'realities']) $(`tile-${k}`).querySelector('.hub-desc').textContent = t(`hub.${k}Desc.${u.key}`);
 
 const logo = el('img', { src: `assets/${u.key}-logo.png`, alt: u.label });
 logo.onerror = () => logo.replaceWith(el('span', { class: `logo-text ${u.key}`, text: u.label.toUpperCase() }));
@@ -38,7 +38,7 @@ for (const r of ['writer', 'penciler']) {
   }).catch(() => {});
 }
 fetch(`data/groups/${u.key}.json`).then(r => r.json()).then(list => {
-  for (const k of ['teams', 'places'])
+  for (const k of ['teams', 'places', 'realities'])
     $(`tile-${k}`).querySelector('strong').append(el('span', { class: 'hub-count', text: String(list.filter(x => x.kind === k).length) }));
 }).catch(() => {});
 fetch(`data/media/${u.key}.json`).then(r => r.json()).then(list => {

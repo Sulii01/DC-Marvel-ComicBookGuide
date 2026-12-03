@@ -24,7 +24,8 @@ SUF = {"marvel": [" (Earth-616)", ""], "dc": ["", " (Prime Earth)", " (New Earth
 LINK = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]")
 MEMBER_FIELDS = {"leaders": ("Leaders", "TeamLeaders", "Ruler"), "members": ("CurrentMembers", "Residents"),
                  "former": ("FormerMembers",)}
-FACTS = {"teams": ("Status", "Identity", "BaseOfOperations", "PlaceOfFormation", "Universe", "Reality"),
+FACTS = {"realities": ("Title", "EarthNumber", "Status"),
+         "teams": ("Status", "Identity", "BaseOfOperations", "PlaceOfFormation", "Universe", "Reality"),
          "places": ("Universe", "Reality", "Galaxy", "Planet", "Country", "Capital", "Government", "Population",
                     "Language", "Demonym")}
 
@@ -94,9 +95,13 @@ def affiliations(c):
     return out
 
 
+EARTH_OF = {}
+
+
 def characters(u):
     """Stránka postavy na Fandomu -> ID postavy na webu (+ počet výskytů pro řazení, místa a týmy postavy)."""
     by_page, apps, where, aff = {}, {}, {}, {}
+    EARTH_OF.clear()
     for f in sorted((ROOT / "data" / u).glob("*.json")):
         d = json.loads(f.read_text())
         for c in (d.values() if isinstance(d, dict) else d):
@@ -106,6 +111,9 @@ def characters(u):
                 where[c["id"]] = " | ".join(str(c.get(k) or "") for k in ("base", "birthplace", "birthplaceF"))
             if isinstance(c, dict) and c.get("id"):
                 aff[c["id"]] = affiliations(c)
+                m = re.search(r"\(([^()]*)\)$", c.get("fandom") or "")
+                if m:
+                    EARTH_OF[c["id"]] = m.group(1)
                 apps.setdefault(c["id"], c.get("apps") or 0)
     return by_page, apps, where, aff
 
@@ -160,6 +168,95 @@ def app_counts(u, titles):
     return out
 
 
+# ---------------- automatické doplnění lokalit a paralelních Zemí ----------------
+
+LOC_CATS = {"marvel": ["Category:Earth-616/Locations"], "dc": ["Category:Prime Earth Locations", "Category:New Earth Locations"]}
+MIN_PLACE_APPS = 10
+# typ lokality podle kategorií na Fandomu (první shoda vyhrává)
+PLACE_TYPES = [
+    ("dimension", r"Dimensions|Realms|Pocket Dimensions|Planes of Existence|Afterlife"),
+    ("planet", r"^Planets$|Moons|Asteroids|Homeworlds"),
+    ("country", r"^Countries$|Fictional Countries|Nations|Kingdoms|Empires"),
+    ("city", r"^Cities$|Towns|Villages|Fictional Cities|Capitals|Neighborhoods|Boroughs|Districts"),
+    ("building", r"Bases|Headquarters|Buildings|Prisons|Schools|Laboratories|Mansions|Towers|Hospitals|Asylums|Castles|Temples|Businesses|Restaurants|Bars|Hotels|Churches|Museums|Universities|Facilities|Penitentiar"),
+    ("region", r"Islands|Continents|Regions|Mountains|Forests|Deserts|Oceans|Seas|Rivers|Lakes|Valleys|States|Provinces|Counties"),
+    ("space", r"Galaxies|Star Systems|Space Stations|Spacecraft|Starships"),
+]
+
+
+def category_pages(u, cat):
+    out, cont = [], {}
+    while True:
+        d = api(u, {"action": "query", "list": "categorymembers", "cmtitle": cat, "cmlimit": "500", "cmtype": "page", "cmprop": "title", **cont})
+        out += [m["title"] for m in d.get("query", {}).get("categorymembers", [])]
+        if "continue" not in d:
+            return out
+        cont = {"cmcontinue": d["continue"]["cmcontinue"]}
+
+
+def page_types(u, pages):
+    out = {}
+    for part in B.chunks(pages, 50):
+        cont = {}
+        cats = {}
+        while True:
+            d = api(u, {"action": "query", "titles": "|".join(part), "prop": "categories", "cllimit": "max", "clshow": "!hidden", **cont})
+            for p in d.get("query", {}).get("pages", []):
+                cats.setdefault(p["title"], []).extend(c["title"][9:] for c in p.get("categories", []))
+            if "continue" not in d:
+                break
+            cont = {k: v for k, v in d["continue"].items()}
+        for t, cs in cats.items():
+            for typ, rx in PLACE_TYPES:
+                if any(re.search(rx, c) for c in cs):
+                    out[t] = typ
+                    break
+    return out
+
+
+def discover_places(u, have):
+    """Všechny lokality hlavní reality s aspoň MIN_PLACE_APPS výskyty: {zobrazovaný název: stránka}."""
+    pages = sorted({p for cat in LOC_CATS[u] for p in category_pages(u, cat)} - set(have))
+    cnt = app_counts(u, pages)
+    keep = [p for p in pages if cnt.get(p, 0) >= MIN_PLACE_APPS]
+    disp = {}
+    for p in sorted(keep, key=lambda p: -cnt.get(p, 0)):
+        d = re.sub(r"\s*\((Earth-616|Prime Earth|New Earth)\)$", "", p)
+        if d not in disp:
+            disp[d] = p
+    print(f"[{u}] lokalit na Fandomu: {len(pages)}, s aspoň {MIN_PLACE_APPS} výskyty: {len(disp)}", flush=True)
+    return disp
+
+
+REALITY_CHARS = {"marvel": "Category:{}/Characters", "dc": "Category:{} Characters"}
+
+
+def discover_realities(u, earth_of, limit=80):
+    """Paralelní Země: reality s nejvíce postavami na Fandomu + všechny, ze kterých pochází postava na webu."""
+    pages = [p for p in category_pages(u, "Category:Realities") if not re.search(r"/|Listing|Defunct|Beta$", p)]
+    size = {}
+    for part in B.chunks(pages, 50):
+        d = api(u, {"action": "query", "prop": "categoryinfo", "titles": "|".join(REALITY_CHARS[u].format(p) for p in part)})
+        for x in d.get("query", {}).get("pages", []):
+            size[x["title"]] = x.get("categoryinfo", {}).get("pages", 0)
+    chars = {p: size.get(REALITY_CHARS[u].format(p), 0) for p in pages}
+    on_site = set(earth_of.values())
+    top = sorted(pages, key=lambda p: -chars[p])[:limit]
+    keep = [p for p in pages if p in top or (p in on_site and chars[p] >= 5)]
+    print(f"[{u}] realit: {len(pages)}, vybráno: {len(keep)}", flush=True)
+    return {p: p for p in sorted(keep, key=lambda p: -chars[p])}, chars
+
+
+def residents(u, page, n=36):
+    """Nejznámější postavy reality na Fandomu (pro reality, ze kterých na webu skoro nikdo není)."""
+    d = api(u, {"action": "query", "list": "categorymembers", "cmtitle": REALITY_CHARS[u].format(page), "cmlimit": "300", "cmtype": "page", "cmprop": "title"})
+    titles = [m["title"] for m in d.get("query", {}).get("categorymembers", [])]
+    cnt = app_counts(u, titles)
+    best = sorted(titles, key=lambda t: -cnt.get(t, 0))[:n]
+    img = images(u, best, 300)
+    return [[t, img.get(t), cnt.get(t, 0)] for t in best if cnt.get(t, 0) > 0]
+
+
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", B.unidecode(s).lower() if hasattr(B, "unidecode") else s.lower()).strip("-")
 
@@ -168,8 +265,16 @@ def build(u, kinds):
     by_page, apps, where, aff = characters(u)
     out = []
     name_page = {}   # název týmu z údajů postavy -> stránka týmu
+    kinds = {"realities": [], **kinds}
     for kind, names in kinds.items():
         pages = resolve(u, names)
+        ptype = {}
+        rchars = {}
+        if kind == "places":
+            pages.update({d: p for d, p in discover_places(u, pages.values()).items() if d not in pages})
+            ptype = page_types(u, list(pages.values()))
+        if kind == "realities":
+            pages, rchars = discover_realities(u, EARTH_OF)
         if kind == "teams":
             for disp, title in pages.items():
                 name_page[disp.lower()] = title
@@ -200,6 +305,15 @@ def build(u, kinds):
             item = {"id": slug(disp), "kind": kind, "name": disp, "page": title, "apps": cnt.get(title, 0)}
             if disp in curated:
                 item["curated"] = True
+            if ptype.get(title):
+                item["type"] = ptype[title]
+            if kind == "realities":
+                item["chars"] = rchars.get(title, 0)
+                ids = sorted((i for i, e in EARTH_OF.items() if e == title), key=lambda i: -apps.get(i, 0))
+                if ids:
+                    item["related"] = ids[:240]
+                if len(ids) < 12:
+                    item["residents"] = residents(u, title)
             if imgs.get(title):
                 item["img"] = imgs[title]
             current = set()
@@ -221,7 +335,7 @@ def build(u, kinds):
                 if ids:
                     item[key] = ids
             # místo: postavy, které tam mají základnu nebo se tam narodily
-            if kind == "places":
+            if kind == "places" and (disp in curated or cnt.get(title, 0) >= 40):
                 pat = re.compile(r"(?<![\w-])(" + "|".join(re.escape(n) for n in {disp, re.sub(r" \(.*\)$", "", title)}) + r")(?![\w-])")
                 linked = set(item.get("members", [])) | set(item.get("leaders", []))
                 extra = sorted((i for i, w in where.items() if i not in linked and pat.search(w)), key=lambda i: -apps.get(i, 0))

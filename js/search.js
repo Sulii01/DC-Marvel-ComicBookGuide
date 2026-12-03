@@ -24,7 +24,7 @@ async function loadIndex(u) {
   return items;
 }
 
-const GROUPS = [['characters', 'nav.characters', 8], ['teams', 'nav.teams', 5], ['places', 'nav.places', 5], ['events', 'nav.events', 5],
+const GROUPS = [['characters', 'nav.characters', 8], ['teams', 'nav.teams', 5], ['places', 'nav.places', 5], ['realities', 'nav.realities', 4], ['events', 'nav.events', 5],
   ['media', 'nav.media', 6], ['writers', 'nav.writers', 5], ['pencilers', 'nav.pencilers', 5]];
 
 function score(it, q) {

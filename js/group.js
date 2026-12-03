@@ -9,7 +9,7 @@ import { loadValues, csValue } from './values.js';
 
 const u = getUniverse();
 const params = new URLSearchParams(location.search);
-const kind = params.get('k') === 'places' ? 'places' : 'teams';
+const kind = ['places', 'realities'].includes(params.get('k')) ? params.get('k') : 'teams';
 const id = params.get('id');
 if (!u || !id) location.replace('index.html');
 document.body.classList.add(u.key);
@@ -26,16 +26,32 @@ async function main() {
   $('kicker').append(el('a', { href: `groups.html?u=${u.key}&k=${kind}`, text: t(`gr.${kind}.title`, { u: u.label }) }));
   $('name').textContent = g.name;
   $('badges').append(el('span', { class: 'badge role', text: t(`gr.${kind}.kind`) }),
-    g.apps ? el('span', { class: 'badge count', text: t('gr.apps', { n: g.apps }) }) : null);
+    g.apps ? el('span', { class: 'badge count', text: t('gr.apps', { n: g.apps }) }) : null,
+    g.chars ? el('span', { class: 'badge count', text: t('gr.chars', { n: g.chars }) }) : null,
+    g.type ? el('a', { class: 'badge count other-role', href: `groups.html?u=${u.key}&k=places&type=${g.type}`, text: t(`gr.type.${g.type}`) }) : null);
   $('about-title').textContent = t(`gr.${kind}.about`);
   $('state').hidden = true;
   $('content').hidden = false;
 
   renderPhoto(g);
   await renderInfo(g);
+  if (kind === 'realities') $('related-title').textContent = t('gr.realities.related');
+  if (g.residents?.length) {
+    $('residents').replaceChildren(...g.residents.map(([title, img, n]) => {
+      const cover = el('div', { class: 'v-img backdrop' });
+      if (img) {
+        const im = el('img', { src: img, alt: title, loading: 'lazy' });
+        im.onerror = () => im.remove();
+        cover.append(im);
+      }
+      return el('li', {}, el('a', { href: fandomUrl(u.key, title), target: '_blank', rel: 'noopener' },
+        cover, el('strong', { text: title.replace(/\s*\([^()]*\)$/, '') }), el('span', { text: t('gr.apps', { n }) })));
+    }));
+    $('residents-panel').hidden = false;
+  }
   for (const key of ['leaders', 'members', 'former', 'other', 'related']) {
     if (!g[key]?.length) continue;
-    if ($(`${key}-title`)) $(`${key}-title`).textContent = t(`gr.${kind}.${key}`);
+    if (key !== 'related' && $(`${key}-title`)) $(`${key}-title`).textContent = t(`gr.${kind}.${key}`);
     charGrid(u.key, $(key), g[key]).then(n => { if (n) $(`${key}-panel`).hidden = false; });
   }
   loadComics(g);
