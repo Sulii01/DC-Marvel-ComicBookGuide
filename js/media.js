@@ -51,7 +51,9 @@ function render() {
   for (const [k, v, d] of [['q', q, ''], ['kind', kind, ''], ['fr', fr, ''], ['sort', mode, 'new']]) if (v && v !== d) p.set(k, v);
   history.replaceState(null, '', `?${p}`);
   const byName = (a, b) => collator.compare(a.name, b.name);
-  const byYear = dir => (a, b) => (a.y == null) - (b.y == null) || dir * ((a.y || 0) - (b.y || 0)) || byName(a, b);
+  // stejný rok: podle data vydání (díla bez data až za ostatní z daného roku)
+  const byYear = dir => (a, b) => (a.y == null) - (b.y == null) || dir * ((a.y || 0) - (b.y || 0))
+    || (!a.d) - (!b.d) || dir * (a.d || '').localeCompare(b.d || '') || byName(a, b);
   shown = all.filter(m => (!kind || m.k === kind) && (!fr || m.fr.includes(fr)) && (!q || m.search.includes(q)))
     .sort(mode === 'az' ? byName : byYear(mode === 'old' ? 1 : -1));
   $('count').textContent = t('md.count', { n: shown.length });
