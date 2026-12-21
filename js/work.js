@@ -69,6 +69,7 @@ async function showSource(m) {
     const c = byName.get(norm(label)) || byName.get(norm((page || '').replace(/\s*\(.*\)$/, '')));
     return c ? el('a', { class: 'person-link', href: `character.html?u=${u.key}&id=${c.id}`, text: label }) : wiki(label, page);
   }))]);
+  if (b.chars && !b.o?.length) rows.push(['md.basedOn', [t('md.charsOf', { u: u.label })]]);
   if (b.by?.length) rows.push(['md.basedBy', creatorLinks(u.key, people, b.by)]);
   if (b.s?.length) rows.push(['md.stories', join(b.s.map(([label, page, year]) => {
     const e = evByName.get(norm(label)) || evByName.get(norm(page));

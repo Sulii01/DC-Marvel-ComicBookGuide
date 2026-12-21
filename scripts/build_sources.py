@@ -26,7 +26,7 @@ COMIC_CAT = re.compile(r"(storylines|graphic novels|limited series|comics titles
                        r"comics by |comic book series|comics adapted)", re.I)
 NOT_COMIC = re.compile(r"(characters introduced|^\d{4} films$|film series|television series|video games|births|deaths|"
                        r"living people|actors|people$|comics writers|comics artists|companies|imprints|terminology|"
-                       r"superheroes$|supervillains$)", re.I)
+                       r"superheroes$|supervillains$|comics formats|comics terminology|^comics$)", re.I)
 
 
 def wikitext(titles):
@@ -178,7 +178,7 @@ def based_on(t):
     works = [[plain(m.group(2) or m.group(1)), m.group(1).strip()] for m in LINK.finditer(work)]
     if not works and plain(work):
         works = [[plain(work), None]]
-    works = [w for w in works if not re.search(r"(?i)^(dc|marvel)( comics)?$|^talk:", w[0])]
+    works = [w for w in works if not re.search(r"(?i)^talk:", w[0])]
     return works, list(dict.fromkeys(by))
 
 
@@ -252,6 +252,10 @@ def run(u):
             continue
         works, by, cand_ = found[m["w"]]
         b = {}
+        generic = [w for w in works if re.match(r"(?i)characters?\b|(dc|marvel)( comics)?$", w[0]) or (w[1] or "").startswith("List")]
+        works = [w for w in works if w not in generic]
+        if generic:
+            b["chars"] = True          # „podle postav z komiksů Marvel / DC“ bez konkrétní postavy
         if works:
             b["o"] = [[w[0], cats.get(w[1], [w[1]])[0] if w[1] and cats.get(w[1]) else w[1]] for w in works]
         if by:
@@ -264,7 +268,7 @@ def run(u):
             if real in seen:
                 continue
             seen.add(real)
-            name = re.sub(r"\s*\((comics?|storyline|comic book|graphic novel|Marvel Comics|DC Comics)[^)]*\)$", "", real)
+            name = re.sub(r"\s*\((?:\d{4} )?(comics?|storyline|story arc|comic book|graphic novel|Marvel Comics|DC Comics)[^)]*\)$", "", real)
             st.append([name, real, year_of(cats[tgt][1])])
         if st:
             b["s"] = st[:8]
