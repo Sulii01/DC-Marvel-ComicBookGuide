@@ -22,10 +22,11 @@ API = "https://en.wikipedia.org/w/api.php"
 KEY = re.compile(r"\b(based (?:up)?on|inspired|inspiration|adapt\w*|draws? (?:from|on|upon)|drew (?:from|on|upon)|loosely|"
                  r"storyline|story ?arc|comic book series|miniseries|graphic novel|elements (?:of|from)|influenced|"
                  r"influences|borrows?|took cues|takes cues|source material)\b", re.I)
-COMIC_CAT = re.compile(r"(storylines|graphic novels|limited series|comics titles|one-shots|crossover|comics debuts|"
+COMIC_CAT = re.compile(r"(storylines|graphic novels|limited series|comics titles|one-shots|crossover (?:comics|events)|comics debuts|"
                        r"comics by |comic book series|comics adapted)", re.I)
-NOT_COMIC = re.compile(r"(characters introduced|films|television|video games|fictional |superheroes|supervillains|"
-                       r"births|deaths|people|comics writers|comics artists|companies|imprints|novels\b)", re.I)
+NOT_COMIC = re.compile(r"(characters introduced|^\d{4} films$|film series|television series|video games|births|deaths|"
+                       r"living people|actors|people$|comics writers|comics artists|companies|imprints|terminology|"
+                       r"superheroes$|supervillains$)", re.I)
 
 
 def wikitext(titles):
@@ -161,7 +162,7 @@ def people(s):
 
 
 def based_on(t):
-    v = infobox_param(t, "based_on")
+    v = infobox_param(strip_refs(t), "based_on")
     if not v or not v.strip():
         return [], []
     v = v.strip()
@@ -177,7 +178,7 @@ def based_on(t):
     works = [[plain(m.group(2) or m.group(1)), m.group(1).strip()] for m in LINK.finditer(work)]
     if not works and plain(work):
         works = [[plain(work), None]]
-    works = [w for w in works if not re.search(r"(?i)^(dc|marvel)( comics)?$", w[0])]
+    works = [w for w in works if not re.search(r"(?i)^(dc|marvel)( comics)?$|^talk:", w[0])]
     return works, list(dict.fromkeys(by))
 
 
@@ -197,7 +198,7 @@ def candidates(t, self_title):
 
 
 def year_of(cats):
-    ys = [int(m.group(1)) for c in cats for m in [re.match(r"(\d{4}) comics debuts", c)] if m]
+    ys = [int(m.group(1)) for c in cats for m in [re.match(r"(\d{4}) (?:comics debuts|in comics)$", c)] if m]
     return min(ys) if ys else None
 
 
@@ -241,8 +242,8 @@ def run(u):
         c = cats.get(tgt)
         if not c:
             return False
-        return any(COMIC_CAT.search(x) for x in c[1]) and not any(re.search(r"(?i)characters introduced|films$|film series|television series", x) for x in c[1]) \
-            and c[0].lower() not in media_titles
+        return any(COMIC_CAT.search(x) for x in c[1]) and not any(NOT_COMIC.search(x) for x in c[1]) \
+            and c[0].lower() not in media_titles and not c[0].startswith("List of")
 
     n = 0
     for m in media:
