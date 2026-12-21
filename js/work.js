@@ -1,5 +1,6 @@
 // Detail filmu nebo seriálu: plakát, rok, franšíza, popis z Wikipedie a postavy z webu, které v díle vystupují.
-import { getUniverse, el } from './data.js';
+import { getUniverse, el, loadAll } from './data.js';
+import { loadPeople, creatorLinks } from './people.js';
 import { t, lang, translateBox } from './i18n.js';
 import { charGrid } from './cards.js';
 import { franchisesOf } from './franchise.js';
@@ -39,6 +40,44 @@ async function main() {
 
   charGrid(u.key, $('chars'), m.c, 24).then(n => { if (n) $('chars-panel').hidden = false; });
   loadAbout(m);
+  showSource(m).catch(() => {});
+}
+
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^the /, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
+/** Komiksová předloha (data/media – pole b, generuje scripts/build_sources.py) s odkazy na postavy, události a tvůrce webu. */
+async function showSource(m) {
+  const b = m.b;
+  if (!b) return;
+  const [chars, events, people] = await Promise.all([
+    b.o ? loadAll(u.key).catch(() => []) : [],
+    b.s ? fetch(`data/events/${u.key}.json`).then(r => r.json()).catch(() => []) : [],
+    b.by ? loadPeople(u.key) : null]);
+  // postava z předlohy: nejdřív mezi postavami díla, pak podle jména v celé databázi
+  const inWork = new Set(m.c);
+  const byName = new Map();
+  for (const c of chars) {
+    const k = norm(c.name);
+    const prev = byName.get(k);
+    if (!prev || (inWork.has(c.id) && !inWork.has(prev.id)) || (inWork.has(c.id) === inWork.has(prev.id) && (c.apps || 0) > (prev.apps || 0))) byName.set(k, c);
+  }
+  const evByName = new Map(events.flatMap(e => [[norm(e.title.en), e], [norm(e.page || ''), e]]));
+  const wiki = (label, page) => page ? el('a', { href: wikiUrl(page), target: '_blank', rel: 'noopener', text: label }) : label;
+  const join = items => items.flatMap((x, i) => i ? [', ', x] : [x]);
+  const rows = [];
+  if (b.o?.length) rows.push(['md.basedOn', join(b.o.map(([label, page]) => {
+    const c = byName.get(norm(label)) || byName.get(norm((page || '').replace(/\s*\(.*\)$/, '')));
+    return c ? el('a', { class: 'person-link', href: `character.html?u=${u.key}&id=${c.id}`, text: label }) : wiki(label, page);
+  }))]);
+  if (b.by?.length) rows.push(['md.basedBy', creatorLinks(u.key, people, b.by)]);
+  if (b.s?.length) rows.push(['md.stories', join(b.s.map(([label, page, year]) => {
+    const e = evByName.get(norm(label)) || evByName.get(norm(page));
+    const a = e ? el('a', { class: 'person-link', href: `event.html?u=${u.key}&id=${e.id}`, text: label }) : wiki(label, page);
+    return year ? el('span', {}, a, ` (${year})`) : a;
+  }))]);
+  if (!rows.length) return;
+  $('source').replaceChildren(...rows.flatMap(([k, v]) => [el('dt', { text: t(k) }), el('dd', {}, ...v)]));
+  $('source-panel').hidden = false;
 }
 
 async function loadAbout(m) {
